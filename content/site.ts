@@ -46,26 +46,26 @@ export function usedIn(skill: string): string[] {
 export function heroStats(): Stat[] {
   return [
     {
-      value: rupees(metric("xl_payments", "portal_collected")),
-      label: `in fees recorded across ${metric("xl_payments", "portal_payments")} payments on the platform I own`,
+      value: rupees(metric("xl_platform_revenue", "revenue")),
+      label: `in annual fees run through the ERP platform I own, used by ${metric("xl_platform_revenue", "users")} staff`,
     },
     {
-      value: rupees(metric("xl_payments", "collected_online")),
-      label: "collected online in the first two months of the payment apps I built",
+      value: metric("xl_collection_rates", "hostel_after"),
+      label: `hostel fee collection, up from ${metric("xl_collection_rates", "hostel_before")} a year earlier (courses: ${metric("xl_collection_rates", "course_before")} to ${metric("xl_collection_rates", "course_after")})`,
     },
     {
-      value: metric("xl_portal", "staff"),
-      label: "staff across admissions, accounts and hostels work in the portal I launched",
+      value: metric("xl_infinity", "uplift"),
+      label: "more online revenue per customer after launching Infinity, plan-based pricing",
     },
   ];
 }
 
 export function proofStrip(): Stat[] {
   return [
-    { value: metric("xl_platform_scale", "platform_enrollments"), label: "enrollment records on the platform" },
-    { value: metric("xa_brds_vendor", "brds"), label: "requirement documents written" },
-    { value: metric("xl_reports", "reports"), label: "SQL reports and data pulls" },
-    { value: metric("xl_request_volume", "threads"), label: "stakeholder request threads resolved" },
+    { value: metric("xl_portal", "handling_after"), label: `per admission, down from ${metric("xl_portal", "handling_before")}` },
+    { value: rupees(metric("xl_collection_rates", "collected_online")), label: "collected online in the first two months of the payment apps" },
+    { value: metric("xl_platform_revenue", "brds"), label: "product specs written" },
+    { value: metric("xl_platform_revenue", "team"), label: "people on the team I lead" },
   ];
 }
 
@@ -73,7 +73,7 @@ export function howIWork() {
   return [
     {
       step: "Find it in the data",
-      text: `${metric("xl_reports", "reports")} SQL reports, payment reconciliation across app, CRM and ERP, and root-cause analyses that turn a complaint into a fixable cause.`,
+      text: `Payment reconciliation across app, CRM and ERP, ${metric("xl_reports", "reports")} SQL reports, and root-cause analyses that turn a complaint into a problem worth solving.`,
     },
     {
       step: "Spec it",
@@ -85,7 +85,7 @@ export function howIWork() {
     },
     {
       step: "Launch and land it",
-      text: `Go-live plans, training sessions, launch notes and a support-ticket queue, so the thing actually gets used, then the data to show it worked.`,
+      text: `Go-live plans, training and launch notes so it actually gets used, then the number that shows it worked: collection rates, revenue per customer, minutes per admission.`,
     },
   ];
 }
@@ -97,13 +97,13 @@ export function caseStudies(): CaseStudy[] {
       short: "Admission Portal",
       kicker: "Product ownership · Xylem Learning",
       title: "One portal for admissions, payments, approvals and hostels",
-      summary: bullet("xl_portal", 2),
+      summary: bullet("xl_portal", 0),
       period: `Launched ${metric("xl_portal", "launch")}`,
       role: "Product owner and builder: requirements, specs, build, launch, training",
       stack: ["Frappe/ERPNext", "Python", "JavaScript", "SQL (MariaDB)", "Role-based access"],
       stats: [
+        { value: metric("xl_portal", "handling_after"), label: `per conversion, down from ${metric("xl_portal", "handling_before")}` },
         { value: metric("xl_portal", "staff"), label: "staff using it" },
-        { value: metric("xl_portal", "api_endpoints"), label: "API endpoints" },
         { value: metric("xl_portal", "launch"), label: "go-live" },
       ],
       problem: [
@@ -112,33 +112,33 @@ export function caseStudies(): CaseStudy[] {
       ],
       did: [
         bullet("xl_portal", 1),
-        bullet("xl_portal", 0),
+        bullet("xl_portal", 2),
         bullet("xl_modules", 0),
         bullet("xl_academics_analytics", 0),
         bullet("xl_self_serve", 0),
         bullet("xl_meal_tracker", 0),
       ],
-      outcome: [bullet("xl_portal_feedback", 0), bullet("xl_portal", 2)],
+      outcome: [bullet("xl_portal", 0)],
     },
     {
       slug: "payments",
-      short: "Payments",
-      kicker: "Payments · Xylem Learning",
-      title: "Building the fee-collection pillars: a parent app and SMS payment links",
-      summary: bullet("xl_payments", 0),
+      short: "Collections",
+      kicker: "Payments & collections · Xylem Learning",
+      title: "Lifting fee collection to 93-94% with a parent app and SMS payment links",
+      summary: bullet("xl_collection_rates", 0),
       period: `Live since ${metric("xl_parent_app", "launch")}`,
       role: "Built and launched end to end",
       stack: ["Razorpay", "Webhooks", "Frappe/ERPNext", "JavaScript", "Python"],
       stats: [
-        { value: rupees(metric("xl_payments", "collected_online")), label: "collected online, first two months" },
-        { value: metric("xl_payments", "online_payments"), label: "online payments in that window" },
-        { value: rupees(metric("xl_payments", "portal_collected")), label: `recorded across ${metric("xl_payments", "portal_payments")} payments since` },
+        { value: metric("xl_collection_rates", "hostel_after"), label: `hostel fee collection (was ${metric("xl_collection_rates", "hostel_before")})` },
+        { value: metric("xl_collection_rates", "course_after"), label: `course fee collection (was ${metric("xl_collection_rates", "course_before")})` },
+        { value: rupees(metric("xl_collection_rates", "collected_online")), label: "collected online, first two months" },
       ],
       problem: [
         "Parents had no self-serve way to see what was due for each child and pay it, and every payment that didn't post itself against the right fee head became a matching task for accounts.",
       ],
       did: [bullet("xl_parent_app", 0), bullet("xl_parent_app", 1), bullet("xl_collections_reporting", 0), bullet("xl_money_movement", 1)],
-      outcome: [bullet("xl_payments", 0), bullet("xl_payments", 1)],
+      outcome: [bullet("xl_collection_rates", 1)],
     },
     {
       slug: "refunds-approvals",
@@ -163,7 +163,7 @@ export function caseStudies(): CaseStudy[] {
         bullet("xl_refund_app", 0),
         bullet("xl_money_movement", 0),
         bullet("xl_hostel_billing", 0),
-        bullet("xl_process_design", 0),
+        bullet("xl_approvals", 0),
       ],
       outcome: [bullet("xl_refunds", 1)],
     },
@@ -179,7 +179,7 @@ export function caseStudies(): CaseStudy[] {
       stats: [
         { value: metric("xl_reports", "reports"), label: "SQL reports and data pulls" },
         { value: metric("xl_trust_data", "doctypes"), label: "record types locked down" },
-        { value: metric("xl_scale", "imports"), label: "bulk data imports run" },
+        { value: metric("xl_dashboards", "enrollment_rows"), label: "enrollment records queried daily" },
       ],
       problem: [
         "Payments travel from the app to the CRM to the ERP, and some went missing on the way. Finance reports are only as good as the weakest hand-off, and student records needed tighter control over who could export them.",
@@ -262,7 +262,6 @@ export function caseStudies(): CaseStudy[] {
 
 /** Which bullets the experience timeline shows per role, in order (first variant each). */
 export const TIMELINE_BULLETS: Record<string, string[]> = {
-  xylem_lead: ["xl_portal", "xl_payments", "xl_refunds", "xl_trust_data", "xl_team"],
-  xylem_analyst: ["xa_brds_vendor", "xa_reconciliation", "xa_plan_flow", "xa_builds"],
+  xylem_lead: ["xl_platform_revenue", "xl_collection_rates", "xl_infinity", "xl_portal", "xl_approvals", "xa_reconciliation"],
   outlier: ["ol_training"],
 };

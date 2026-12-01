@@ -40,10 +40,22 @@
 #   vendor/PII data-flow mapping, 2025 RCAs, pre-git builds, training; Rivlo readiness score,
 #   question quality, CAT vertical
 # - Core bullets (`core: true`) appear on every CV that includes their section and are never
-#   dropped by the page fitter: xl_portal, xl_payments, and rv_build (Rivlo's anchor, only when
+#   dropped by the page fitter (as of 2026-11-30: xl_collection_rates, xl_portal), and rv_build (Rivlo's anchor, only when
 #   Rivlo is on the CV). Kept to 2 on the current role so its other 2-4 slots stay tailored;
 #   everything else relies on rank. xl_payments now merges the former xl_portal_volume;
 #   xl_modules is new (rank 75); the static-QR RCA is left out; xa_reconciliation rank 95 -> 70
+
+# Changes 2026-11-30 (APM positioning; all new figures STATED by Rayan 2026-11-30):
+# - Title: both Xylem roles merged into one entry, "Associate Product Manager", Nov 2024-present
+#   (HR designation change in progress). APM headline, summary and targeting angle added.
+# - Staff 500+ -> 800+ users (~200 active every hour); platform revenue ~Rs 350 Cr/yr, all through the ERP
+# - New: collection-rate gains (core), Infinity +~30% revenue per customer, admission handling 10 -> 3 min,
+#   ERPNext finance & procurement rollout, campaign microsites, program change revamp (email 2025-11-13);
+#   projects: AI Tutor, SAACO Global / VIRAZ freelance sites
+# - Audit pass: merged overlapping stories (collection, approvals, platform, pricing) into one default
+#   bullet each; deleted xl_payments, xl_platform_scale, xl_portal_feedback, xl_program_change,
+#   xl_process_design; task bullets (request volume, imports) off by default; title shows progression;
+#   locations add Delhi NCR
 
 # The wording rules above, as data: every prompt (CV, fit analysis, cover letter) includes
 # these, since YAML comments never reach the model.
@@ -54,20 +66,60 @@ wording_rules:
 
 contact:
   name: Mohammed Rayan A
-  headline_default: Product Analyst, Team Lead
+  headline_default: Associate Product Manager
   headlines:
+    apm: Associate Product Manager · Internal Platforms & Payments
     product-analyst: Product & Data Analyst
     business-analyst: Business Analyst
-    payments-product: Product Analyst · Payments & Internal Platforms
+    payments-product: Associate Product Manager · Payments & Internal Platforms
     bizops: Business Operations Analyst
   email: therayanmohammed@gmail.com
   phone: "+91 7356080604"
-  location: Calicut, relocating to Bangalore
+  location: Bengaluru / Delhi NCR (relocating)
   availability: 30-day notice
   linkedin: linkedin.com/in/rayanmohammed
   website: rivlo.live
 
+# What Rayan wants next (STATED by Rayan 2026-10-09). Form answers about goals, motivation and
+# career aspirations may only use this section.
+career:
+  goals:
+    - Lead a product at a top company in the industry and spearhead its execution, end to end.
+  domains:
+    - Fintech, because the stakes are higher and so are the challenges.
+  team:
+    - People who are willing to work hard and put their heart into work they love.
+  learning:
+    now: [Embedded systems]
+    next: [Machine coding, Linux systems]
+    aim: Become an all-rounder across technology.
+
+# Fixed answers to factual form questions, filled in without AI when a question contains one of
+# the `match` phrases. Keep them in sync with contact.availability and contact.location.
+standard_answers:
+  - id: notice_period
+    match: [notice period, how soon can you join, when can you join, joining date, start date, earliest start]
+    answer: I'm on a 30-day notice period.
+  - id: relocation
+    match: [relocate, relocation, willing to move, current location, where are you based, open to working from bangalore]
+    answer: I'm based in Calicut and relocating, so I can work from Bangalore or Delhi NCR.
+  # TODO(Rayan): add your figures before using these; the app never guesses salaries.
+  # - id: current_ctc
+  #   match: [current ctc, current salary, current compensation]
+  #   answer: My current CTC is Rs X LPA.
+  # - id: expected_ctc
+  #   match: [expected ctc, expected salary, salary expectation]
+  #   answer: I'm looking for Rs X LPA, open to discussion based on the role.
+
 summaries:
+  - id: sum_apm
+    angle: apm
+    text: >-
+      Associate Product Manager who owns the internal ERP platform behind ~Rs 350 Cr in
+      annual fees at Xylem Learning (Physics Wallah), used by 800+ staff. Lead a team of 5
+      and ship end to end: find the problem in the data, write the spec, build, launch.
+      Lifted fee collection to 93-94% and online revenue per customer by ~30%. Hands-on
+      with SQL, Python and Frappe/ERPNext. NIT Calicut.
   - id: sum_data
     angle: product-analyst
     text: >-
@@ -82,15 +134,15 @@ summaries:
       Business analyst with 2.5 years' experience, the last two turning finance and
       operations rules into working systems at Xylem Learning (Physics Wallah). Wrote 15+
       requirement documents, managed an external development team against them, and
-      launched the admissions and payments platform used by 500+ staff. Strong in
+      launched the admissions and payments platform used by 800+ staff. Strong in
       payments, approvals, refunds and reconciliation. NIT Calicut.
   - id: sum_payments
     angle: payments-product
     text: >-
-      Product analyst and team lead who owns Xylem Learning's (Physics Wallah) admissions
+      Associate product manager who owns Xylem Learning's (Physics Wallah) admissions
       and payments platform: find the problem in the data, write the spec, build it,
       launch it. Shipped online payments that collected Rs 4 Cr+ in their first two
-      months, plus refund and approval workflows, on a platform used by 500+ staff.
+      months, plus refund and approval workflows, on a platform used by 800+ staff.
       Solo-built Rivlo, a ranked exam-prep app. NIT Calicut.
   - id: sum_ops
     angle: bizops
@@ -104,57 +156,104 @@ summaries:
 
 experience:
   - id: xylem_lead
-    title: Product Analyst, Team Lead
+    title: Associate Product Manager (prev. Product Analyst, Team Lead)
     company: Xylem Learning (a Physics Wallah company)
-    start: 2026-01
+    start: 2024-11
     end: present
     location: Calicut, Kerala
     bullets:
-      - id: xl_portal
-        tags: [product-ownership, platform, launch, admissions]
+      - id: xl_platform_revenue
+        tags: [product-ownership, platform, scale, payments, finance, fintech]
         metrics:
-          staff: "500+"            # VERIFIED: confirmed by Rayan 2026-10-07 (earlier stated 100+)
-          api_endpoints: "170+"    # VERIFIED: git, 174 whitelisted functions
-          launch: "Apr 2026"       # VERIFIED: go-live email Apr 25 2026 (Sahbir); first git commit Apr 21 2026
+          revenue: "~Rs 350 Cr"   # STATED by Rayan 2026-11-30: last year's fees, all recorded through the ERP
+          offline: "Rs 150 Cr"
+          online: "Rs 100 Cr"
+          hostel: "Rs 100 Cr"
+          users: "800+"
+          hourly: "~200"
+          team: "5"               # VERIFIED 2026-10-07
+          brds: "15+"             # STATED by Rayan (~12 verified in Drive)
+        rank: 99
+        default: true
+        variants:
+          - "Own the internal ERP platform (Frappe/ERPNext) processing ~Rs 350 Cr in annual fees for 800+ staff; lead a team of 5 and an external development vendor, writing 15+ specs from discovery to rollout."
+          - "Own the internal ERP platform (Frappe/ERPNext) that processes ~Rs 350 Cr in annual fees (Rs 150 Cr offline courses, Rs 100 Cr online, Rs 100 Cr hostel), used by 800+ staff with ~200 active every hour."
+          - "Own the ERP platform behind ~Rs 350 Cr in annual fees, used by 800+ staff with ~200 active every hour."
+
+      - id: xl_collection_rates
+        tags: [payments, fintech, collections, automation, impact, finance]
+        metrics:
+          hostel_before: "75%"   # STATED by Rayan 2026-11-30: hostel fee collection, last year vs this year to date
+          hostel_after: "94%"
+          course_before: "85%"   # STATED by Rayan 2026-11-30: course fee collection, same comparison
+          course_after: "93%"
+          collected_online: "Rs 4 Cr+"   # VERIFIED: Razorpay exports, first two months (Jul-Aug 2026), from the former xl_payments
         rank: 100
         default: true
         core: true
         variants:
-          - "Owned the Admission Portal from spec to launch: enrollment, payment collection, approvals, hostel management, dashboards and support tickets in one role-based app, launched in Apr 2026."
-          - "Gathered requirements, wrote specs and delivered the Admission Portal: enrollment, payments, approvals, hostel and reports in one screen, launched to all admissions, accounts and hostel staff with training material."
-          - "Moved admissions, payment collection, approvals and hostel management into one portal used by 500+ staff, with role-based access and a support-ticket queue."
+          - "Lifted fee collection year on year from 75% to 94% (hostel) and 85% to 93% (courses) by launching a parent payment app and SMS payment links with automated reminders (Rs 4 Cr+ online in the first two months)."
+          - "Automated fee collection end to end (parent app, SMS payment links, Razorpay, fee schedules and reminders), raising collection rates year on year from 75% to 94% for hostel fees and from 85% to 93% for course fees."
+          - "Lifted fee collection year on year from 75% to 94% (hostel) and 85% to 93% (courses) by automating payments and reminders."
 
-      - id: xl_portal_feedback
-        tags: [launch, stakeholder-management, admissions]
-        metrics: {}
-        rank: 55
+      - id: xl_infinity
+        tags: [monetization, pricing, growth, launch, product-ownership]
+        metrics:
+          uplift: "~30%"   # STATED by Rayan 2026-11-30: his own measurement, online revenue per customer
+        rank: 95
+        default: true
+        variants:
+          - "Launched Infinity, plan-based pricing in the student app, building on a Base/Pro data flow across app, CRM and ERP; lifted online revenue per customer by ~30%."
+          - "Launched Infinity, plan-based pricing in the student app, lifting online revenue per customer by ~30%."
+          - "Introduced the Infinity program in the Xylem app, raising online revenue per customer by ~30%."
+
+      - id: xl_erpnext_finance
+        tags: [finance, erp, procurement, receivables, functional-consulting]
+        metrics: {}  # STATED by Rayan 2026-11-30
+        rank: 67
         default: false
         variants:
-          - "After launch, the admissions team reported faster student verification than the previous module, and Physics Wallah tech product management recognised the portal."
+          - "Leading the ERPNext finance and procurement rollout as functional owner: receivables, accounts, and material request to purchase order."
 
-      # Merged with the former xl_portal_volume (2026-10-07). The parent web app and SMS payment
-      # links are Xylem's two fee-collection pillars (Rayan).
-      - id: xl_payments
-        tags: [payments, fintech, product-ownership, platform, scale]
+      - id: xl_microsites
+        tags: [zero-to-one, growth, campaigns, supabase, automation]
+        metrics: {}  # STATED by Rayan 2026-11-30
+        rank: 59
+        default: false
+        variants:
+          - "Built fast-turnaround campaign microsites with their own backends (e.g. early registration for a programme) on Supabase, Vercel and Google Apps Script."
+
+      - id: xl_portal
+        tags: [product-ownership, platform, launch, admissions]
         metrics:
-          collected_online: "Rs 4 Cr+"    # VERIFIED by Rayan 2026-10-07: Rs 4 Cr+ in Razorpay exports (parent app + payment links, Jul-Aug 2026) plus the second receivables portal, checked by hand (not connected)
-          online_payments: "2,500+"       # VERIFIED: 2,533 captured payments excl. 9 test txns
-          period: "first two months"
-          portal_collected: "Rs 100 Cr+"  # VERIFIED by Rayan 2026-10-07: Rs 100 Cr+ from the main portal plus the second receivables portal, checked by hand. Main portal: prod Query Report 2026-10-05, portal-mode payments (Razorpay, card, cash, G-Pay, cheque) Apr 21-Oct 5 2026; excludes PW app imports
-          portal_payments: "100,000+"     # VERIFIED by Rayan 2026-10-07: 78,773 in the main portal (same query) plus the second receivables portal, checked by hand
-        rank: 98
+          staff: "800+"            # STATED by Rayan 2026-11-30: 800+ users, ~200 active every hour (was 500+, VERIFIED 2026-10-07)
+          handling_before: "10 min" # STATED by Rayan: his own measurement, per-conversion handling time
+          handling_after: "3 min"
+          api_endpoints: "170+"    # VERIFIED: git, 174 whitelisted functions
+          launch: "Apr 2026"       # VERIFIED: go-live email Apr 25 2026 (Sahbir); first git commit Apr 21 2026
+        rank: 94
         default: true
         core: true
         variants:
-          - "Built Xylem's two fee-collection pillars, a parent web app and SMS payment links: Rs 4 Cr+ collected online in the first two months; fee collection has since recorded Rs 100 Cr+ across 100,000+ payments."
-          - "Shipped the parent web app and SMS payment links that now carry fee collection: Rs 4 Cr+ across 2,500+ online payments in the first two months."
-          - "Payments platform: Rs 100 Cr+ recorded across 100,000+ fee payments, with the parent web app and SMS payment links as the main collection channels."
+          - "Launched a role-based Admission Portal for 800+ staff that puts enrollment, payment collection, hostel allotment, approvals and analytics on one screen, cutting per-conversion handling time from 10 min to 3 min."
+          - "Owned the Admission Portal from spec to launch: enrollment, payment collection, approvals, hostel management, dashboards and support tickets in one role-based app, launched in Apr 2026."
+          - "Gathered requirements, wrote specs and delivered the Admission Portal: enrollment, payments, approvals, hostel and reports in one screen, launched to all admissions, accounts and hostel staff with training material."
+
+      - id: xl_approvals
+        tags: [payments, fintech, workflows, approvals, refunds, retention, product-ownership]
+        metrics:
+          approval_levels: "L1/L2/L3"  # VERIFIED: git
+        rank: 90
+        default: true
+        variants:
+          - "Designed the post-enrollment money-movement lifecycle (discounts, refunds, fee transfers, drops and program changes) with L1/L2/L3 approvals, audit trails and a retention step that closes refund requests when the student stays."
+          - "Built approvals for every change to what a student owes: discounts, refunds, transfers, drops and program changes, with L1/L2/L3 sign-off, audit trails and a retention step before any refund."
 
       - id: xl_modules
         tags: [product-ownership, payments, workflows, approvals, finance]
         metrics: {}  # VERIFIED: git — Discount and Concessions (Dec 2025-Mar 2026), hostel management (Feb 2026 on), refunds and fee transfers (Jul-Sep 2026)
-        rank: 75  # was 96; at 96 it won every finance-adjacent JD, including AI product roles
-        default: true
+        rank: 60 # was 96; at 96 it won every finance-adjacent JD, including AI product roles
+        default: false
         variants:
           - "Built the platform's core finance modules end to end: discounts and concessions, hostel allotment and billing, refunds, and fee transfers between course, hostel and transport heads, each with role-based approvals."
           - "Owned the major ERP modules from spec to go-live: discounts and concessions, hostel management, refunds and fee transfers."
@@ -163,8 +262,8 @@ experience:
         tags: [payments, product-ownership, launch, mobile, fintech]
         metrics:
           launch: "Apr 2026"  # VERIFIED: go-live email Apr 29 2026; offline batches May 27 2026. Built by Rayan, committed from Ganu's device
-        rank: 92
-        default: true
+        rank: 62
+        default: false
         variants:
           - "Built the parent web app: OTP login by parent mobile, attendance, exam results and hostel details per child, and Razorpay payment per fee head, with webhook reconciliation that posts each fee automatically."
           - "Built the parent fee app behind online collections, live since Apr 2026: OTP login, single and bulk Razorpay payments across course and hostel fees, automatic posting via webhook, and invoice download."
@@ -173,7 +272,7 @@ experience:
       - id: xl_collections_reporting
         tags: [analytics, reporting, payments, finance]
         metrics: {}
-        rank: 68
+        rank: 55
         default: false
         variants:
           - "Built month-on-month collection reporting from Razorpay exports, split by channel (parent app vs payment link), fee component and week of month, to track how reminders drive payments."
@@ -182,8 +281,8 @@ experience:
         tags: [payments, workflows, approvals, refunds, retention]
         metrics:
           approval_levels: "L1/L2/L3"  # VERIFIED: git
-        rank: 90
-        default: true
+        rank: 64
+        default: false
         variants:
           - "Refunds and approvals: built policy-based refunds (amount from days since joining), L1/L2/L3 approvals, a retention step that closes requests when the student stays, and one-time bank-detail links."
           - "Designed multi-level approval workflows (L1/L2/L3) for discounts, drops, fee transfers and refunds, with mandatory remarks, retention capture and secure bank-detail collection."
@@ -193,7 +292,7 @@ experience:
         tags: [refunds, workflows, approvals, launch]
         metrics:
           live: "Sep 2026"  # VERIFIED: go-live email Sep 26 2026; rollout session Oct 7 2026
-        rank: 66
+        rank: 56
         default: false
         variants:
           - "Took refunds live in the Xylem Learning App in Sep 2026: the policy is detected and the amount locked automatically, out-of-policy cases need documents, routed centre head, category head, then refunds team."
@@ -201,7 +300,7 @@ experience:
       - id: xl_money_movement
         tags: [payments, fintech, workflows]
         metrics: {}
-        rank: 60
+        rank: 55
         default: false
         variants:
           - "Money movement: fee transfers between course, hostel and transport heads capped at amount paid; month-wise transport fee slabs; capped fee waivers."
@@ -237,6 +336,15 @@ experience:
           - "Designed a fee-sanity check that reconciles paid amounts against fee, transfer and refund records, with one-click correction and an audit trail."
           - "Built a fee-sanity check with one-click correction and an audit trail, catching paid-amount mismatches before they reach finance reports."
 
+      - id: xl_python_ops
+        tags: [python, data-quality, reconciliation, automation, analytics]
+        metrics: {}  # VERIFIED: Colab notebooks in work Drive, Jan-Oct 2026 (Hostel Fee Comparison 2026-27, Fee Paid & Balance Sanity, Hostel Fee Recalculation, Hostel Management Operations)
+        rank: 68
+        default: false
+        variants:
+          - "Wrote Python (pandas) jobs against the ERP's REST API to reconcile ERP hostel dues with the accounts team's Google Sheet and to recalculate fees in batches, correcting mismatches in place with a log of every change."
+          - "Automated fee reconciliation and batch recalculation in Python (pandas, ERP REST API, Google Sheets), flagging and correcting mismatches with a change log."
+
       - id: xl_reports
         tags: [sql, reporting, analytics, finance]
         metrics:
@@ -248,13 +356,16 @@ experience:
           - "Wrote 150+ SQL reports and data pulls for finance, centre and hostel teams."
 
       - id: xl_dashboards
-        tags: [dashboards, analytics, bi, kpis]
-        metrics: {}
+        tags: [dashboards, analytics, bi, kpis, sql, large-data]
+        metrics:
+          enrollment_rows: "1.2M"  # VERIFIED by Rayan 2026-10-10: row count of the prod enrollment table, queried in full daily in Metabase
+          fee_rows: "800k"         # VERIFIED by Rayan 2026-10-10: row count of the prod fee table
         rank: 72
         default: false
         variants:
           - "Built analytics dashboards with drill-down for enrollments, revenue, hostel occupancy, discounts, refunds, attendance and exam results, reconciling centre and vertical KPI definitions."
           - "Built drill-down dashboards for enrollments, revenue, hostel occupancy, discounts and refunds, with KPI definitions reconciled across centre and vertical views."
+          - "Queried full production tables daily in SQL and Metabase (1.2M enrollment and 800k fee records) to build dashboards for enrollments, revenue, hostel occupancy and refunds."
 
       - id: xl_scale
         tags: [data-ops, erp, data-quality]
@@ -263,8 +374,8 @@ experience:
           # dropped from CV text by Rayan's choice (2026-10-07), summaries lead with the 1M+ platform
           imports: "1,100+"              # VERIFIED: prod, 1,159 Data Imports
           active_students: "59,109"      # VERIFIED: prod Query Report 2026-10-05 (moved from xl_portal_volume)
-        rank: 80
-        default: true
+        rank: 57
+        default: false
         variants:
           - "Since 2025, ran 1,100+ bulk data imports and maintained enrollment records in production."
           - "Maintained enrollment records in production and ran 1,100+ bulk data imports since 2025."
@@ -274,21 +385,11 @@ experience:
         metrics:
           threads: "750+"     # VERIFIED: work Gmail in:sent, 2026-10-07: 762 threads replied in (excl. self), 4,176 messages in those threads
           since: "Nov 2024"   # first sent work mail Nov 2024
-        rank: 82
-        default: true
+        rank: 58
+        default: false
         variants:
           - "Resolved requests from centres, accounts, hostel and admissions teams across 750+ email threads since Nov 2024: enrollment and program changes, fee and dues corrections, refunds, approvals and data pulls."
           - "Handled 750+ email request threads from centres, accounts and hostel teams since Nov 2024, alongside the product work."
-
-      - id: xl_platform_scale
-        tags: [data-ops, erp, scale]
-        metrics:
-          platform_enrollments: "1M+"  # VERIFIED: prod Query Report 2026-10-05, 1,212,958 enrollment records all-time
-          records: "10M+"              # STATED by Rayan: attendance, results, TC and enrollment rows
-        rank: 50
-        default: false
-        variants:
-          - "Worked across a platform holding 1M+ enrollment records and 10M+ attendance, result and enrollment records."
 
       - id: xl_meal_tracker
         tags: [product-ownership, workflows, approvals, launch, ops]
@@ -325,14 +426,6 @@ experience:
         variants:
           - "Supplied data packs for internal audit, including revenue samples built from online programme and coupon creation data."
 
-      - id: xl_process_design
-        tags: [process-design, approvals, sop, stakeholder-management]
-        metrics: {}
-        rank: 56
-        default: false
-        variants:
-          - "Proposed a zone-based L1/L2 approval structure for portal approvals and walked the accounts team through the new process for dropped students."
-
       - id: xl_data_flow_mapping
         tags: [compliance, data-security, vendor-management, integrations]
         metrics: {}
@@ -348,25 +441,19 @@ experience:
           ops: "2"
           developers: "2"
           analyst: "1"
-        rank: 85
-        default: true
+        rank: 50
+        default: false
         variants:
           - "Lead a team of 5 (2 ops, 2 developers, 1 analyst)."
           - "Lead a team of 5 (2 ops, 2 developers, 1 analyst) handling enrollment changes, fee corrections, scholarships and hostel requests from centres, accounts and vertical heads."
 
-  - id: xylem_analyst
-    title: Product Analyst
-    company: Xylem Learning
-    start: 2024-11
-    end: 2025-12
-    location: Calicut, Kerala
-    bullets:
+      # Former "Product Analyst" entry (Nov 2024-Dec 2025), merged into xylem_lead 2026-11-30.
       - id: xa_brds_vendor
         tags: [requirements, brd, vendor-management, product-ownership]
         metrics:
           brds: "15+"  # STATED by Rayan (~12 verified in Drive)
-        rank: 90
-        default: true
+        rank: 70
+        default: false
         variants:
           - "Wrote 15+ BRDs and ran the external development vendor against a costed task list."
           - "Wrote 15+ BRDs covering hostel allotment, discounts, refunds, program change, fee transfer and lead scoring; scoped six as a costed task list for the external vendor and tracked delivery."
@@ -375,7 +462,7 @@ experience:
       - id: xa_discount_revamp
         tags: [product-ownership, launch, approvals]
         metrics: {}
-        rank: 60
+        rank: 55
         default: false
         variants:
           - "Led the discount module revamp to go-live: separate discount records, year-wise split, multiple discounts per enrollment and L1/L2 approvals."
@@ -387,7 +474,7 @@ experience:
         # 939 missing payments traced (reco thread Oct 2025), 279 pushed through, 214 app purchases
         # imported (Apr 2025), 545 stuck at applicant stage (Jan 98 + Feb 447, Mar 2025). All VERIFIED.
         metrics: {}
-        rank: 70  # was 95; Rayan rates it minor next to the 2026 work
+        rank: 80 # was 95; Rayan rates it minor next to the 2026 work
         default: true
         variants:
           - "Reconciled payments across App, CRM (LeadSquared) and ERP: traced payments missing over six months and pushed them through, imported missing app purchases, flagged payments stuck at the applicant stage, then automated the check in Metabase."
@@ -443,7 +530,7 @@ experience:
       - id: xa_academics_dashboard
         tags: [dashboards, bi, reporting, analytics]
         metrics: {}
-        rank: 65
+        rank: 55
         default: false
         variants:
           - "Built the weekly Academics Performance dashboard for the academic head (Looker Studio, then Power BI)."
@@ -460,7 +547,7 @@ experience:
       - id: xa_retention_proposal
         tags: [product-thinking, kpis, retention, documentation]
         metrics: {}
-        rank: 70
+        rank: 80
         default: false
         variants:
           - "Proposed a retention team with KPIs (refund retention rate, response time, churn) that became the retention step in refund approvals."
@@ -469,8 +556,8 @@ experience:
       - id: xa_plan_flow
         tags: [product-thinking, pricing, data-flow]
         metrics: {}
-        rank: 75
-        default: true
+        rank: 55
+        default: false
         variants:
           - "Defined the Base/Pro plan data flow from app to CRM to ERP, later the basis for plan-based pricing (Infinity) built in 2026."
           - "Designed the data flow for plan-based enrollment (Base/Pro) across app, CRM and ERP, which became the Infinity pricing logic."
@@ -500,6 +587,33 @@ experience:
           - "Wrote and evaluated code to train and improve large language models."
 
 projects:
+  - id: ai_tutor
+    name: AI Tutor
+    tagline: AI-first learning product (co-founding, in progress)
+    role: Co-founder, product
+    stack: [Next.js, Supabase, LLM APIs]
+    bullets:
+      - id: at_build
+        tags: [ai, llm, zero-to-one, product-ownership, edtech]
+        metrics: {}  # STATED by Rayan: shortlisted at a buildathon, Nov 2026
+        rank: 62
+        default: false
+        variants:
+          - "Co-founding an AI tutor product; shortlisted at a buildathon."
+  - id: saaco_sites
+    name: SAACO Global & VIRAZ
+    tagline: Freelance bilingual websites for an export and beauty brand
+    role: Freelance builder
+    stack: [Next.js, TypeScript, Tailwind CSS, Vercel]
+    url: github.com/themohammedrayan/saaco-global
+    bullets:
+      - id: sg_sites
+        tags: [freelance, web, client-delivery, i18n]
+        metrics: {}  # VERIFIED: saaco-global and viraz repos (README)
+        rank: 45
+        default: false
+        variants:
+          - "Built bilingual (English/Arabic) B2B export and D2C brand websites for a client, with language-aware routing and WhatsApp/email enquiries (Next.js, Vercel)."
   - id: rivlo
     name: Rivlo
     tagline: Ranked 1v1 Exam-Prep Battle App
@@ -717,3 +831,27 @@ certificates:  # VERIFIED: confirmed by Rayan 2026-10-07
     issuer: HackerRank
   - id: cert_azure
     name: "Microsoft Certified: Azure AI Fundamentals"
+
+# Job feed: which open roles suit this profile. Hand-edited; the app never adds to these lists.
+# Phrases match whole words, case-insensitive ("intern" does not match "International").
+targeting:
+  locations:
+    include: [Bengaluru, Bangalore, Delhi, New Delhi, Gurugram, Gurgaon, Noida, NCR, India, Remote - India, Kochi, Calicut]
+    exclude_remote_outside_india: true
+  experience:
+    years: 2.5
+    fit_max_years: 3        # JD asks <= 3 yrs -> fit
+    stretch_max_years: 5    # 3-5 yrs -> stretch; more -> drop
+  angles:                   # same ids as summaries[].angle; title phrases per angle
+    product-analyst: [product analyst, data analyst, analytics, business intelligence, insights, growth analyst]
+    business-analyst: [business analyst, systems analyst, functional analyst]
+    apm: [associate product manager, apm, product manager, product owner, product management, platform product, internal tools]
+    payments-product: [product operations, payments operations, collections, payments product, fintech product]
+    bizops: [business operations, strategy and operations, strategy & analytics, revenue operations, monetization operations,
+             growth management, program strategy, founder's office, chief of staff]
+  exclude_titles: [engineer, developer, sde, scientist, designer, sales, account executive, business development,
+                   partnerships, recruiter, hrbp, legal, counsel, audit, accounting, tax, marketing, content,
+                   copywriter, customer experience, support, intern, executive assistant, total rewards]
+  too_senior: [director, vp, vice president, head of, principal, staff, group product manager, general manager]
+  stretch_words: [senior, sr, lead, manager ii]
+  max_age_days: 60

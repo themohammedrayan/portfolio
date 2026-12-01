@@ -3,7 +3,7 @@ import { heroStats } from "@/content/site";
 import { loadProfile } from "@/lib/profile";
 
 export const dynamic = "force-static";
-export const alt = "Mohammed Rayan A, Product Analyst";
+export const alt = "Mohammed Rayan A, Associate Product Manager";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,7 +28,7 @@ export default function OgImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 28, color: "#c2451a", letterSpacing: 2 }}>{p.contact.name.toUpperCase()}</div>
           <div style={{ fontSize: 66, lineHeight: 1.08, marginTop: 24, maxWidth: 980 }}>
-            Product analyst who finds the problem, writes the spec, builds it and launches it.
+            Associate product manager who finds the problem, writes the spec, builds it and launches it.
           </div>
         </div>
         <div style={{ display: "flex", gap: 64, borderTop: "2px solid #e2ddd2", paddingTop: 28 }}>
