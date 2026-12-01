@@ -89,9 +89,9 @@ export default function Home() {
               </span>
             </h1>
             <p className={s.lede} data-reveal style={delay(700)}>
-              I&rsquo;m a product analyst and team lead at {p.experience[0].company}. For the last two years I&rsquo;ve
-              worked on the admissions and payments platform behind its Kerala centres, and today I own it: from the
-              first SQL query to the training session on launch day.
+              I&rsquo;m an associate product manager at {p.experience[0].company}. I own the ERP platform that runs
+              admissions, fees and hostels across its Kerala centres, and I take problems from the first SQL query to
+              the number that proves the fix worked.
             </p>
             <div className={s.ctas} data-reveal style={delay(850)}>
               <a className={s.primary} href={CV_PATH} download data-magnetic>
@@ -211,7 +211,7 @@ export default function Home() {
         <div className={`wrap ${s.section}`}>
           <div className={s.head} data-reveal>
             <p className={s.label}>How I work</p>
-            <h2 className={s.h2}>An analyst who doesn&rsquo;t stop at the dashboard.</h2>
+            <h2 className={s.h2}>A product manager who starts in the data.</h2>
           </div>
           <div className={s.pipeline} data-progress data-steps="4">
             <div className={s.rail} aria-hidden="true">
@@ -322,7 +322,7 @@ export default function Home() {
             building the fixes myself.
           </p>
           <p>
-            Today I lead a team of 5, own the platform end to end, and still build side products: a ranked exam-prep
+            Today I&rsquo;m the associate product manager for that platform, lead a team of 5, and still build side products: a ranked exam-prep
             app, a WhatsApp bot for a local e-Centre, and the tool that tailors my CV.
           </p>
           <div className={s.edu}>
