@@ -3,10 +3,9 @@
 // tests/fact-check.test.ts fails the build if a number on any page is not in the YAML.
 import { bullet, loadProfile, metric, rupees } from "@/lib/profile";
 
-// Vercel sets VERCEL_PROJECT_PRODUCTION_URL at build time to the project's production domain.
-export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://portfolio-lime-three-nn4etos41v.vercel.app";
+// The custom domain. Pinned so canonical links, the sitemap and link previews never fall back
+// to the *.vercel.app address.
+export const SITE_URL = "https://rayan.rivlo.live";
 export const GITHUB = "github.com/themohammedrayan";
 export const CV_PATH = "/Mohammed-Rayan-CV.pdf";
 
