@@ -111,6 +111,11 @@ export function caseStudies(): CaseStudy[] {
       period: `Launched ${metric("xl_portal", "launch")}`,
       role: "Product owner and builder: requirements, specs, build, launch, training",
       stack: ["Frappe/ERPNext", "Python", "JavaScript", "SQL (MariaDB)", "Role-based access"],
+      image: { src: "/work/xylem-portal-home.webp", alt: "Xylem student portal home: tiles for dashboard, admissions, collections, academics, hostel and more", url: "Xylem ERP · Student Portal" },
+      gallery: [
+        { src: "/work/xylem-portal-home.webp", alt: "Student portal home with module tiles", url: "Xylem ERP · Student Portal", caption: "Portal home: every daily task one click away" },
+        { src: "/work/xylem-enrollment.webp", alt: "Enrollment detail with fee progress and actions", url: "Xylem ERP · Enrollment Detail", caption: "Enrollment detail: fees, payments and actions on one screen (sensitive data blurred)" },
+      ],
       stats: [
         { value: metric("xl_portal", "handling_after"), label: `per conversion, down from ${metric("xl_portal", "handling_before")}` },
         { value: metric("xl_portal", "staff"), label: "staff using it" },
@@ -139,6 +144,11 @@ export function caseStudies(): CaseStudy[] {
       period: `Live since ${metric("xl_parent_app", "launch")}`,
       role: "Built and launched end to end",
       stack: ["Razorpay", "Webhooks", "Frappe/ERPNext", "JavaScript", "Python"],
+      image: { src: "/work/xylem-fee-components.webp", alt: "Fee components for an enrollment, every installment paid", url: "Xylem ERP · Fee Components" },
+      gallery: [
+        { src: "/work/xylem-fee-components.webp", alt: "Fee components table with installments, GST and paid status", url: "Xylem ERP · Fee Components", caption: "Fee schedule with GST, installments and paid status (sensitive data blurred)" },
+        { src: "/work/xylem-enrollment.webp", alt: "Enrollment detail showing payment on track", url: "Xylem ERP · Enrollment Detail", caption: "Payment status a counsellor sees at a glance (sensitive data blurred)" },
+      ],
       stats: [
         { value: metric("xl_collection_rates", "hostel_after"), label: `hostel fee collection (was ${metric("xl_collection_rates", "hostel_before")})` },
         { value: metric("xl_collection_rates", "course_after"), label: `course fee collection (was ${metric("xl_collection_rates", "course_before")})` },
@@ -186,6 +196,10 @@ export function caseStudies(): CaseStudy[] {
       period: "2024 – present",
       role: "Analyst, then owner of the data layer",
       stack: ["SQL", "Metabase", "Power BI", "LeadSquared CRM", "Python (pandas)"],
+      image: { src: "/work/xylem-dashboard.webp", alt: "Enrollment analytics dashboard with filters and KPI cards", url: "Xylem ERP · Dashboard" },
+      gallery: [
+        { src: "/work/xylem-dashboard.webp", alt: "Enrollment analytics dashboard", url: "Xylem ERP · Dashboard", caption: "Leadership dashboard: vertical, centre, hostel, discounts, refunds, attendance and exam views (figures blurred)" },
+      ],
       stats: [
         { value: metric("xl_reports", "reports"), label: "SQL reports and data pulls" },
         { value: metric("xl_trust_data", "doctypes"), label: "record types locked down" },
