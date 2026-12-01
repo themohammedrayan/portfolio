@@ -289,6 +289,13 @@ export function caseStudies(): CaseStudy[] {
       period: "2026",
       role: "Solo builder",
       stack: ["Next.js", "TypeScript", "Supabase", "WhatsApp Cloud API", "OpenAI API", "Playwright"],
+      live: true,
+      image: { src: "/work/akshaya-site.webp", alt: "Akshaya e-Centre website with request and tracking", url: "Akshaya e-Centre" },
+      gallery: [
+        { src: "/work/akshaya-site.webp", alt: "Akshaya e-Centre website", url: "Akshaya e-Centre", caption: "Website: start a request online and track it with a code" },
+        { src: "/work/akshaya-followups.webp", alt: "Staff follow-up queue in Malayalam", url: "Akshaya staff app", caption: "Follow-up queue fed by the WhatsApp bot (customer details blurred)" },
+        { src: "/work/akshaya-billing.webp", alt: "Counter billing screen in Malayalam", url: "Akshaya staff app", caption: "Counter billing: tap a service, take cash, UPI or card" },
+      ],
       link: { href: "https://github.com/themohammedrayan/job-portal", label: "Job Portal on GitHub" },
       stats: [
         { value: "Live", label: "WhatsApp bot in production" },
