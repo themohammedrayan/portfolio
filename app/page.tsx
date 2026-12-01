@@ -345,8 +345,12 @@ export default function Home() {
             building the fixes myself.
           </p>
           <p>
-            Today I&rsquo;m the associate product manager for that platform, lead a team of 5, and still build side products: a ranked exam-prep
-            app, a WhatsApp bot for a local e-Centre, and the tool that tailors my CV.
+            Today I&rsquo;m the associate product manager for that platform and lead a team of 5. On the side I run{" "}
+            <a href="https://rivlo.live" target="_blank" rel="noopener">
+              Rivlo
+            </a>
+            , my software studio that builds websites, apps and WhatsApp bots for small businesses, and I&rsquo;m co-founding Vidya, a
+            voice AI tutor for coaching institutes.
           </p>
           <div className={s.edu}>
             <p className={s.eduDeg}>{edu.degree}</p>
