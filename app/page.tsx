@@ -58,7 +58,7 @@ export default function Home() {
           <div>
             <p className={s.eyebrow} data-reveal>
               <span className={s.dot} aria-hidden="true" />
-              Open to product roles in Bangalore<span className={s.hideSm}>&nbsp;· {c.availability}</span>
+              Open to product roles in Bangalore &amp; Delhi NCR<span className={s.hideSm}>&nbsp;· {c.availability}</span>
             </p>
             <p className={s.whoami} data-reveal style={delay(80)}>
               {c.name} <span className={s.slash}>/</span> <RoleTicker roles={roles()} />
