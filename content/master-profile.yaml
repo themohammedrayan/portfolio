@@ -52,6 +52,8 @@
 # - New: collection-rate gains (core), Infinity +~30% revenue per customer, admission handling 10 -> 3 min,
 #   ERPNext finance & procurement rollout, campaign microsites, program change revamp (email 2025-11-13);
 #   projects: AI Tutor, SAACO Global / VIRAZ freelance sites (2026-12-01: expanded to all 4 client sites)
+# - 2026-12-01: Rivlo the quiz app removed (still in git history). Rivlo is now Rayan's software studio (rivlo.live):
+#   the freelance project is presented under it and the website field points to it. AI Tutor is the default project
 # - Audit pass: merged overlapping stories (collection, approvals, platform, pricing) into one default
 #   bullet each; deleted xl_payments, xl_platform_scale, xl_portal_feedback, xl_program_change,
 #   xl_process_design; task bullets (request volume, imports) off by default; title shows progression;
@@ -76,9 +78,9 @@ contact:
   email: therayanmohammed@gmail.com
   phone: "+91 7356080604"
   location: Bengaluru / Delhi NCR (relocating)
+  website: rivlo.live
   availability: 30-day notice
   linkedin: linkedin.com/in/rayanmohammed
-  website: rivlo.live
 
 # What Rayan wants next (STATED by Rayan 2026-10-09). Form answers about goals, motivation and
 # career aspirations may only use this section.
@@ -143,7 +145,7 @@ summaries:
       and payments platform: find the problem in the data, write the spec, build it,
       launch it. Shipped online payments that collected Rs 4 Cr+ in their first two
       months, plus refund and approval workflows, on a platform used by 800+ staff.
-      Solo-built Rivlo, a ranked exam-prep app. NIT Calicut.
+      Co-founding a voice AI tutor startup. NIT Calicut.
   - id: sum_ops
     angle: bizops
     text: >-
@@ -588,34 +590,57 @@ experience:
 
 projects:
   - id: ai_tutor
-    name: AI Tutor
-    tagline: AI-first learning product (co-founding, in progress)
-    role: Co-founder, product
-    stack: [Next.js, Supabase, LLM APIs]
+    name: AI Tutor (Vidya)
+    tagline: Voice AI tutor for coaching institutes (co-founding, in progress)
+    role: Co-founder, product and GTM; built the buildathon prototype
+    stack: [React, TypeScript, FastAPI, Gemini Live, SymPy, Cloud Run]
     bullets:
       - id: at_build
-        tags: [ai, llm, zero-to-one, product-ownership, edtech]
-        metrics: {}  # STATED by Rayan: shortlisted at a buildathon, Nov 2026
+        tags: [ai, llm, zero-to-one, product-ownership, edtech, startup]
+        metrics:
+          placement: "Top 15"   # STATED by Rayan: Kochi city round, Startup Buildathon India 2026 (Nov 21 2026); no denominator by his choice
         rank: 62
+        default: true
+        variants:
+          - "Co-founding a voice AI tutor for coaching institutes; built the prototype and placed Top 15 at the Kochi round of Startup Buildathon India 2026."
+          - "Co-founding an AI tutor startup; Top 15 at the Kochi round of Startup Buildathon India 2026."
+      - id: at_product
+        tags: [ai, llm, voice, edtech, product-design]
+        metrics: {}  # VERIFIED: aitutorv2-buildathon repo (PLAN.md, api/verify.py)
+        rank: 61
+        default: true
+        variants:
+          - "Students ask a doubt by voice or text; the tutor explains in a live voice while drawing each step on a whiteboard, can be interrupted mid-sentence, and checks every number with SymPy before it is shown."
+      - id: at_b2b
+        tags: [b2b, gtm, edtech, product-strategy]
+        metrics: {}  # VERIFIED: PLAN.md; first segment (mid-size NEET/JEE institutes) STATED by Rayan
+        rank: 60
         default: false
         variants:
-          - "Co-founding an AI tutor product; shortlisted at a buildathon."
+          - "Designed for institutes: they bring their own notes and teaching method, teachers approve AI-drafted lessons that are voiced once and replayed at almost no cost, and the data shows where students get stuck."
+      - id: at_scaler
+        tags: [ai, hackathon, startup]
+        metrics: {}  # STATED by Rayan: cleared Round 1 solo, Nov 27 2026
+        rank: 40
+        default: false
+        variants:
+          - "Cleared Round 1 of the Scaler x Wispr Flow hackathon with the same idea."
   - id: saaco_sites
-    name: Freelance client websites
-    tagline: Four live websites for the SAACO group of companies (Kerala and Jeddah)
-    role: Freelance builder, solo
-    stack: [Next.js, TypeScript, Tailwind CSS, HTML/CSS, Vercel]
-    url: saacoglobal.com
+    name: Rivlo, software studio
+    tagline: My studio building websites, apps, dashboards and WhatsApp bots for small businesses in India and the Gulf
+    role: Founder
+    stack: [Next.js, TypeScript, Tailwind CSS, Supabase, Vercel]
+    url: rivlo.live
     bullets:
       - id: sg_sites
         tags: [freelance, web, client-delivery, i18n]
         metrics:
-          sites: "4"   # VERIFIED 2026-12-01: saacoglobal.com, viraz.in, viracoffee.com, saaco.tech, all live; client OK'd naming them
+          sites: "4"   # VERIFIED 2026-12-01: saacoglobal.com, viraz.in, viracoffee.com, saaco.tech, all live; client OK'd naming them. Rivlo (rivlo.live) is Rayan's studio, STATED 2026-12-01
         rank: 45
         default: false
         variants:
-          - "Designed, built and launched 4 live websites for the SAACO group as a solo freelancer: a bilingual B2B export site, a bilingual perfume and soap shop, a coffee brand page and an IT company profile."
-          - "Built and shipped 4 client websites end to end, from brand system to hosting, for one group of companies."
+          - "Founded Rivlo, a software studio; designed, built and launched 4 live websites for the SAACO group: a bilingual B2B export site, a bilingual perfume and soap shop, a coffee brand page and an IT company profile."
+          - "Run Rivlo, my software studio: shipped 4 client websites end to end, from brand system to hosting, for one group of companies."
       - id: sg_export
         tags: [freelance, web, b2b, export, i18n, whatsapp]
         metrics:
@@ -642,68 +667,6 @@ projects:
         default: false
         variants:
           - "VIRA Coffee (viracoffee.com) and SAACO IT & Security Solutions, Jeddah (saaco.tech): a coffee brand page with WhatsApp ordering and a multi-page company profile with services, projects, brands and trading catalogue."
-  - id: rivlo
-    name: Rivlo
-    tagline: Ranked 1v1 Exam-Prep Battle App
-    role: Solo builder & product owner
-    stack: [React Native, FastAPI, Supabase]
-    url: rivlo.live
-    bullets:
-      - id: rv_build
-        tags: [product-ownership, zero-to-one, mobile]
-        metrics:
-          endpoints: "30+"  # VERIFIED: QuizzoV1/backend, 32 FastAPI routes
-        rank: 80
-        default: true
-        core: true
-        variants:
-          - "Designed and built a 1v1 ranked exam-prep battle app (JEE, NEET and CAT) end-to-end, from problem definition through matchmaking, adaptive learning engine and a beta release."
-          - "Took it from problem definition to beta: live 1v1 battles, practice paths, daily challenges and leaderboards (React Native, FastAPI, Supabase)."
-          - "Built to beta: live 1v1 battles, daily and friend challenges, six rank tiers and a past-paper question bank, on a FastAPI backend with 30+ endpoints."
-
-      - id: rv_readiness
-        tags: [product-design, analytics, adaptive-learning]
-        metrics: {}
-        rank: 58
-        default: false
-        variants:
-          - "Designed a live readiness score that combines topic coverage, mastery, ELO percentile and momentum, mapped to JEE, NEET and CAT rank bands."
-
-      - id: rv_question_quality
-        tags: [data-quality, algorithms, ai]
-        metrics:
-          questions: "1,800+"  # STATED: rivlo.live landing page, "1800+ questions at launch"
-        rank: 55
-        default: false
-        variants:
-          - "Kept the 1,800+ question bank clean: difficulty recalibrated automatically from answer accuracy, and duplicate questions caught with embedding similarity."
-
-      - id: rv_engine
-        tags: [algorithms, adaptive-learning, product-design]
-        metrics: {}
-        rank: 60
-        default: false
-        variants:
-          - "Designed the core adaptive learning system: subject-scoped ELO with dynamic K-factors, per-topic mastery scoring and exam-weightage-based question selection."
-          - "Designed topic mastery scoring that weights accuracy, difficulty, recency decay and consistency, driving which questions each player sees next."
-
-      - id: rv_bots
-        tags: [cold-start, marketplace, matchmaking]
-        metrics: {}
-        rank: 70
-        default: true
-        variants:
-          - "Solved cold-start matchmaking with ELO-tiered bots as fallback, so users never wait for a live opponent."
-          - "Solved cold-start matchmaking with skill-tiered bots so players never wait for an opponent."
-
-  # VERIFIED: akshaya-website commit 18ce889 "WhatsApp enquiry bot + staff follow-ups (#17)",
-  # docs/WHATSAPP_BOT.md, src/lib/whatsapp/*, src/app/dashboard/followups/*, migration
-  # 20261009000029_whatsapp_followups.sql.
-  # Live in production: VERIFIED in the Akshaya Supabase project (checked 2026-10-08). The old
-  # `whatsapp-bot` Edge Function was last called 15:29 UTC; the new webhook has logged messages
-  # since 16:06 UTC (replies sent, enquiries created, staff calls recorded on Follow-ups).
-  # TODO: add an enquiries/callbacks count as a metric once real volume builds up (launch-day
-  # traffic was only a handful of numbers, likely tests).
   - id: akshaya_wa
     name: WhatsApp Enquiry Bot
     tagline: Malayalam enquiry and callback bot for an Akshaya e-Centre

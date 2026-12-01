@@ -186,21 +186,43 @@ export default function Home() {
                   <p className={s.cardTop}>
                     <span className={`num ${s.cardIndex}`}>{String(i + 1).padStart(2, "0")}</span>
                     <span className={s.kicker}>{w.kicker}</span>
+                    {w.live ? <span className={s.live}>Live</span> : null}
                   </p>
                   <h3 className={s.cardTitle}>{w.title}</h3>
                   <p className={s.cardText}>{w.summary}</p>
+                  {w.image ? (
+                    <p className={s.cardInline}>
+                      {w.stats.slice(0, 2).map((st) => (
+                        <span key={st.label}>
+                          <b className="num">{st.value}</b> {st.label}
+                        </span>
+                      ))}
+                    </p>
+                  ) : null}
                   <span className={s.more}>
                     Read the case study <span className={s.arrow}>→</span>
                   </span>
                 </div>
-                <dl className={s.cardStats}>
-                  {w.stats.slice(0, 3).map((st) => (
-                    <div key={st.label}>
-                      <dt className="num">{st.value}</dt>
-                      <dd>{st.label}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {w.image ? (
+                  <figure className={s.shot}>
+                    <span className={s.shotBar} aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                      {w.image.url ? <em>{w.image.url}</em> : null}
+                    </span>
+                    <img src={w.image.src} alt={w.image.alt} loading="lazy" decoding="async" />
+                  </figure>
+                ) : (
+                  <dl className={s.cardStats}>
+                    {w.stats.slice(0, 3).map((st) => (
+                      <div key={st.label}>
+                        <dt className="num">{st.value}</dt>
+                        <dd>{st.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </Link>
             </div>
           ))}
@@ -323,8 +345,12 @@ export default function Home() {
             building the fixes myself.
           </p>
           <p>
-            Today I&rsquo;m the associate product manager for that platform, lead a team of 5, and still build side products: a ranked exam-prep
-            app, a WhatsApp bot for a local e-Centre, and the tool that tailors my CV.
+            Today I&rsquo;m the associate product manager for that platform and lead a team of 5. On the side I run{" "}
+            <a href="https://rivlo.live" target="_blank" rel="noopener">
+              Rivlo
+            </a>
+            , my software studio that builds websites, apps and WhatsApp bots for small businesses, and I&rsquo;m co-founding Vidya, a
+            voice AI tutor for coaching institutes.
           </p>
           <div className={s.edu}>
             <p className={s.eduDeg}>{edu.degree}</p>

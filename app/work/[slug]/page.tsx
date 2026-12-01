@@ -35,7 +35,7 @@ export default async function CaseStudyPage({ params }: Params) {
           ← All work
         </Link>
         <p className={s.kicker} data-reveal>
-          {c.kicker}
+          {c.kicker}{c.live ? " · Live" : ""}
         </p>
         <h1 className={s.title} data-reveal>
           {c.title}
@@ -86,6 +86,23 @@ export default async function CaseStudyPage({ params }: Params) {
           ))}
         </div>
       </section>
+
+      {c.gallery || c.image ? (
+        <section className={`wrap ${s.gallery}`} aria-label="Screenshots">
+          {(c.gallery ?? [c.image!]).map((g) => (
+            <figure key={g.src} className={s.shot} data-reveal>
+              <span className={s.shotBar} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                {g.url ? <em>{g.url}</em> : null}
+              </span>
+              <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+              {g.caption ? <figcaption>{g.caption}</figcaption> : null}
+            </figure>
+          ))}
+        </section>
+      ) : null}
 
       <div className={`wrap ${s.body}`}>
         <aside className={s.toc} aria-label="On this page">
