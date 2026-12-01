@@ -51,7 +51,7 @@
 # - Staff 500+ -> 800+ users (~200 active every hour); platform revenue ~Rs 350 Cr/yr, all through the ERP
 # - New: collection-rate gains (core), Infinity +~30% revenue per customer, admission handling 10 -> 3 min,
 #   ERPNext finance & procurement rollout, campaign microsites, program change revamp (email 2025-11-13);
-#   projects: AI Tutor, SAACO Global / VIRAZ freelance sites
+#   projects: AI Tutor, SAACO Global / VIRAZ freelance sites (2026-12-01: expanded to all 4 client sites)
 # - Audit pass: merged overlapping stories (collection, approvals, platform, pricing) into one default
 #   bullet each; deleted xl_payments, xl_platform_scale, xl_portal_feedback, xl_program_change,
 #   xl_process_design; task bullets (request volume, imports) off by default; title shows progression;
@@ -601,19 +601,47 @@ projects:
         variants:
           - "Co-founding an AI tutor product; shortlisted at a buildathon."
   - id: saaco_sites
-    name: SAACO Global & VIRAZ
-    tagline: Freelance bilingual websites for an export and beauty brand
-    role: Freelance builder
-    stack: [Next.js, TypeScript, Tailwind CSS, Vercel]
-    url: github.com/themohammedrayan/saaco-global
+    name: Freelance client websites
+    tagline: Four live websites for the SAACO group of companies (Kerala and Jeddah)
+    role: Freelance builder, solo
+    stack: [Next.js, TypeScript, Tailwind CSS, HTML/CSS, Vercel]
+    url: saacoglobal.com
     bullets:
       - id: sg_sites
         tags: [freelance, web, client-delivery, i18n]
-        metrics: {}  # VERIFIED: saaco-global and viraz repos (README)
+        metrics:
+          sites: "4"   # VERIFIED 2026-12-01: saacoglobal.com, viraz.in, viracoffee.com, saaco.tech, all live; client OK'd naming them
         rank: 45
         default: false
         variants:
-          - "Built bilingual (English/Arabic) B2B export and D2C brand websites for a client, with language-aware routing and WhatsApp/email enquiries (Next.js, Vercel)."
+          - "Designed, built and launched 4 live websites for the SAACO group as a solo freelancer: a bilingual B2B export site, a bilingual perfume and soap shop, a coffee brand page and an IT company profile."
+          - "Built and shipped 4 client websites end to end, from brand system to hosting, for one group of companies."
+      - id: sg_export
+        tags: [freelance, web, b2b, export, i18n, whatsapp]
+        metrics:
+          products: "22"     # VERIFIED: saaco-global README
+          categories: "7"
+        rank: 44
+        default: false
+        variants:
+          - "SAACO Global (saacoglobal.com): English/Arabic export site with a searchable catalogue of 22 products in 7 categories, a quote basket that sends one RFQ by WhatsApp or email with a reference ID, and a PDF catalogue rebuilt on every deploy."
+      - id: sg_viraz
+        tags: [freelance, web, d2c, ecommerce, i18n, whatsapp]
+        metrics:
+          products: "18"     # VERIFIED: viraz README (10 perfumes + 8 soaps)
+          perfumes: "10"
+          soaps: "8"
+        rank: 43
+        default: false
+        variants:
+          - "VIRAZ (viraz.in): English/Arabic shop for 18 products (10 perfumes, 8 Ayurvedic soaps) with a shopping bag saved on the device and WhatsApp checkout that creates an order reference."
+      - id: sg_small_sites
+        tags: [freelance, web, static, client-delivery]
+        metrics: {}  # VERIFIED: saaco-website and vira_coffee repos, live at saaco.tech and viracoffee.com
+        rank: 42
+        default: false
+        variants:
+          - "VIRA Coffee (viracoffee.com) and SAACO IT & Security Solutions, Jeddah (saaco.tech): a coffee brand page with WhatsApp ordering and a multi-page company profile with services, projects, brands and trading catalogue."
   - id: rivlo
     name: Rivlo
     tagline: Ranked 1v1 Exam-Prep Battle App

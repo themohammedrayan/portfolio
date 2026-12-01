@@ -56,13 +56,18 @@ export default async function CaseStudyPage({ params }: Params) {
             <dt>Stack</dt>
             <dd>{c.stack.join(" · ")}</dd>
           </div>
-          {c.link ? (
+          {(c.links ?? (c.link ? [c.link] : [])).length > 0 ? (
             <div>
-              <dt>Link</dt>
+              <dt>{c.links && c.links.length > 1 ? "Links" : "Link"}</dt>
               <dd>
-                <a href={c.link.href} target="_blank" rel="noopener">
-                  {c.link.label} ↗
-                </a>
+                {(c.links ?? (c.link ? [c.link] : [])).map((l, n) => (
+                  <span key={l.href}>
+                    {n > 0 ? " · " : null}
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label} ↗
+                    </a>
+                  </span>
+                ))}
               </dd>
             </div>
           ) : null}
