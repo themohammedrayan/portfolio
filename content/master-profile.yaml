@@ -588,18 +588,41 @@ experience:
 
 projects:
   - id: ai_tutor
-    name: AI Tutor
-    tagline: AI-first learning product (co-founding, in progress)
-    role: Co-founder, product
-    stack: [Next.js, Supabase, LLM APIs]
+    name: AI Tutor (Vidya)
+    tagline: Voice AI tutor for coaching institutes (co-founding, in progress)
+    role: Co-founder, product and GTM; built the buildathon prototype
+    stack: [React, TypeScript, FastAPI, Gemini Live, SymPy, Cloud Run]
     bullets:
       - id: at_build
-        tags: [ai, llm, zero-to-one, product-ownership, edtech]
-        metrics: {}  # STATED by Rayan: shortlisted at a buildathon, Nov 2026
+        tags: [ai, llm, zero-to-one, product-ownership, edtech, startup]
+        metrics:
+          placement: "Top 15"   # STATED by Rayan: Kochi city round, Startup Buildathon India 2026 (Nov 21 2026); no denominator by his choice
         rank: 62
         default: false
         variants:
-          - "Co-founding an AI tutor product; shortlisted at a buildathon."
+          - "Co-founding a voice AI tutor for coaching institutes; built the prototype and placed Top 15 at the Kochi round of Startup Buildathon India 2026."
+          - "Co-founding an AI tutor startup; Top 15 at the Kochi round of Startup Buildathon India 2026."
+      - id: at_product
+        tags: [ai, llm, voice, edtech, product-design]
+        metrics: {}  # VERIFIED: aitutorv2-buildathon repo (PLAN.md, api/verify.py)
+        rank: 61
+        default: false
+        variants:
+          - "Students ask a doubt by voice or text; the tutor explains in a live voice while drawing each step on a whiteboard, can be interrupted mid-sentence, and checks every number with SymPy before it is shown."
+      - id: at_b2b
+        tags: [b2b, gtm, edtech, product-strategy]
+        metrics: {}  # VERIFIED: PLAN.md; first segment (mid-size NEET/JEE institutes) STATED by Rayan
+        rank: 60
+        default: false
+        variants:
+          - "Designed for institutes: they bring their own notes and teaching method, teachers approve AI-drafted lessons that are voiced once and replayed at almost no cost, and the data shows where students get stuck."
+      - id: at_scaler
+        tags: [ai, hackathon, startup]
+        metrics: {}  # STATED by Rayan: cleared Round 1 solo, Nov 27 2026
+        rank: 40
+        default: false
+        variants:
+          - "Cleared Round 1 of the Scaler x Wispr Flow hackathon with the same idea."
   - id: saaco_sites
     name: Freelance client websites
     tagline: Four live websites for the SAACO group of companies (Kerala and Jeddah)

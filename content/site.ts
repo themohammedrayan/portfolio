@@ -12,6 +12,8 @@ export const CV_PATH = "/Mohammed-Rayan-CV.pdf";
 
 export type Stat = { value: string; label: string };
 
+export type Shot = { src: string; alt: string; url?: string; caption?: string };
+
 export type CaseStudy = {
   slug: string;
   /** Short name for chips and tooltips. */
@@ -25,6 +27,12 @@ export type CaseStudy = {
   link?: { href: string; label: string };
   /** More than one link (shown instead of `link`). */
   links?: { href: string; label: string }[];
+  /** Shows a "Live" badge on the card and the case study. */
+  live?: boolean;
+  /** Screenshot on the card (and atop the case study). `url` is shown in the browser-frame bar. */
+  image?: Shot;
+  /** More screenshots on the case study. */
+  gallery?: Shot[];
   stats: Stat[];
   problem: string[];
   did: string[];
@@ -199,32 +207,27 @@ export function caseStudies(): CaseStudy[] {
       outcome: [bullet("xl_fee_sanity", 1), bullet("xl_trust_data", 0)],
     },
     {
-      slug: "rivlo",
-      short: "Rivlo",
-      kicker: "Zero to one · Side project",
-      title: "Rivlo: a ranked 1v1 exam-prep battle app, built solo",
-      summary: bullet("rv_build", 0),
-      period: "Beta",
-      role: "Solo builder and product owner",
-      stack: ["React Native", "FastAPI", "Supabase"],
-      link: { href: "https://rivlo.live", label: "rivlo.live" },
+      slug: "ai-tutor",
+      short: "AI Tutor",
+      kicker: "Zero to one · Startup",
+      title: "Vidya: a voice AI tutor that draws while it explains",
+      summary: bullet("at_product", 0),
+      period: "Nov 2026 – now",
+      role: "Co-founder, product and GTM; built the buildathon prototype",
+      stack: ["React", "TypeScript", "FastAPI", "Gemini Live", "SymPy", "Cloud Run"],
+      image: { src: "/work/ai-tutor.webp", alt: "Vidya, the AI tutor: a doubt box with voice input and a how-it-works panel", url: "aitutor" },
       stats: [
-        { value: metric("rv_build", "endpoints"), label: "FastAPI endpoints" },
-        { value: metric("rv_question_quality", "questions"), label: "question bank" },
-        { value: "JEE · NEET · CAT", label: "exams covered" },
+        { value: metric("at_build", "placement"), label: "Kochi round, Startup Buildathon India 2026" },
+        { value: "SymPy", label: "checks every number before it's shown" },
+        { value: "Voice", label: "live, interruptible, draws as it talks" },
       ],
       problem: [
-        "Exam prep is lonely and repetitive. Students grind question banks with no sense of where they stand, and practice apps don't adapt to what a student actually knows.",
+        "Coaching institutes can't give every student a teacher when a doubt hits late at night, and generic AI answers don't match how the institute teaches or get numbers reliably right.",
       ],
-      did: [
-        bullet("rv_build", 2),
-        bullet("rv_engine", 0),
-        bullet("rv_engine", 1),
-        bullet("rv_bots", 0),
-        bullet("rv_readiness", 0),
-        bullet("rv_question_quality", 0),
+      did: [bullet("at_product", 0), bullet("at_b2b", 0), bullet("at_build", 0), bullet("at_scaler", 0)],
+      outcome: [
+        "A working prototype built in two days that placed Top 15 at the Kochi buildathon. Now building it into a product with my co-founders: they lead engineering, I lead product, ops and go-to-market.",
       ],
-      outcome: [bullet("rv_build", 1)],
     },
     {
       slug: "freelance",
@@ -235,6 +238,14 @@ export function caseStudies(): CaseStudy[] {
       period: "2026",
       role: "Freelance builder, solo",
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "HTML/CSS", "Vercel"],
+      live: true,
+      image: { src: "/work/saaco-global.webp", alt: "SAACO Global home page", url: "saacoglobal.com" },
+      gallery: [
+        { src: "/work/saaco-global.webp", alt: "SAACO Global home page", url: "saacoglobal.com", caption: "SAACO Global: English/Arabic export site" },
+        { src: "/work/viraz.webp", alt: "VIRAZ perfume shop home page", url: "viraz.in", caption: "VIRAZ: perfume and soap shop" },
+        { src: "/work/vira-coffee.webp", alt: "VIRA Coffee brand page", url: "viracoffee.com", caption: "VIRA Coffee: brand page" },
+        { src: "/work/saaco-tech.webp", alt: "SAACO IT & Security Solutions landing page", url: "saaco.tech", caption: "SAACO, Jeddah: company profile" },
+      ],
       links: [
         { href: "https://saacoglobal.com", label: "saacoglobal.com" },
         { href: "https://viraz.in", label: "viraz.in" },

@@ -49,7 +49,7 @@ const paletteItems: PaletteItem[] = [
   { id: "cv", label: "Download CV (PDF)", group: "Actions", href: CV_PATH, download: true, shortcut: "c" },
   { id: "linkedin", label: "Open LinkedIn", group: "Actions", hint: p.contact.linkedin, href: `https://${p.contact.linkedin}`, shortcut: "l" },
   { id: "github", label: "Open GitHub", group: "Actions", hint: GITHUB, href: `https://${GITHUB}`, shortcut: "g" },
-  { id: "open-rivlo", label: "Open Rivlo", group: "Actions", hint: "rivlo.live", href: "https://rivlo.live" },
+  { id: "open-saaco", label: "Open SAACO Global", group: "Actions", hint: "saacoglobal.com", href: "https://saacoglobal.com" },
   { id: "theme", label: "Toggle dark mode", group: "Actions", action: "theme", shortcut: "t" },
 ];
 

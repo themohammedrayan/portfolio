@@ -638,6 +638,85 @@
   font-size: 13.5px;
   color: var(--ink-3);
 }
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #15803d;
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+.live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #22c55e 25%, transparent);
+}
+.cardInline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.cardInline span {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.cardInline b {
+  color: var(--ink);
+}
+/* Screenshot in a light browser frame */
+.shot {
+  align-self: center;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.35);
+  transform: rotate(-1deg) translateY(4px);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card:hover .shot {
+  transform: rotate(0deg) translateY(0) scale(1.02);
+}
+.shotBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-raised);
+}
+.shotBar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.shotBar em {
+  margin-left: 10px;
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
 .more {
   margin-top: auto;
   padding-top: 8px;
@@ -680,6 +759,9 @@
   }
   .cardStats dt {
     font-size: 26px;
+  }
+  .shot {
+    transform: none;
   }
 }
 /* Short screens: a pinned card would hide its own bottom, so let them scroll normally */
