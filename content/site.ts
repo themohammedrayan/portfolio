@@ -23,6 +23,8 @@ export type CaseStudy = {
   role: string;
   stack: string[];
   link?: { href: string; label: string };
+  /** More than one link (shown instead of `link`). */
+  links?: { href: string; label: string }[];
   stats: Stat[];
   problem: string[];
   did: string[];
@@ -223,6 +225,34 @@ export function caseStudies(): CaseStudy[] {
         bullet("rv_question_quality", 0),
       ],
       outcome: [bullet("rv_build", 1)],
+    },
+    {
+      slug: "freelance",
+      short: "Freelance",
+      kicker: "Client work · Freelance",
+      title: "Four live websites for one group of companies",
+      summary: bullet("sg_sites", 0),
+      period: "2026",
+      role: "Freelance builder, solo",
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "HTML/CSS", "Vercel"],
+      links: [
+        { href: "https://saacoglobal.com", label: "saacoglobal.com" },
+        { href: "https://viraz.in", label: "viraz.in" },
+        { href: "https://www.viracoffee.com", label: "viracoffee.com" },
+        { href: "https://www.saaco.tech", label: "saaco.tech" },
+      ],
+      stats: [
+        { value: metric("sg_sites", "sites"), label: "live websites, one client group" },
+        { value: metric("sg_export", "products"), label: `export products across ${metric("sg_export", "categories")} categories` },
+        { value: metric("sg_viraz", "products"), label: "products in the VIRAZ shop" },
+      ],
+      problem: [
+        "SAACO runs a spice export business in Kerala, a perfume and beauty brand, a coffee brand and an IT company in Jeddah. Buyers in the Gulf read Arabic, orders come in on WhatsApp, and none of the businesses had a site that matched how they actually sell.",
+      ],
+      did: [bullet("sg_export", 0), bullet("sg_viraz", 0), bullet("sg_small_sites", 0)],
+      outcome: [
+        "All four sites are live. Enquiries and orders arrive on WhatsApp or email with a reference ID already attached, so the client can follow up without retyping anything.",
+      ],
     },
     {
       slug: "side-builds",
