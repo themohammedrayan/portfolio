@@ -12,6 +12,7 @@ import { usePathname } from "next/navigation";
 //   [data-progress]   gets --p (0..1): how far the viewport has travelled through it, and
 //                     data-step (0..n-1) when it has data-steps="n"
 //   [data-spy="id"]   gets aria-current while section #id is in view
+//   [data-stack]      sticky stacked cards: each gets --cover (0..1), how much the next sibling covers it
 // Plus the root's --scroll (page progress) and data-nav="hidden" while scrolling down.
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,6 +86,7 @@ export default function Effects() {
 
     // Scroll-linked values
     const progressEls = Array.from(document.querySelectorAll<HTMLElement>("[data-progress]"));
+    const stackEls = Array.from(document.querySelectorAll<HTMLElement>("[data-stack]"));
     let lastY = scrollY;
     let ticking = false;
     const onScroll = () => {
@@ -108,6 +110,17 @@ export default function Effects() {
           el.style.setProperty("--p", p.toFixed(3));
           const n = Number(el.dataset.steps);
           if (n) el.dataset.step = String(Math.min(n - 1, Math.floor(p * n)));
+        }
+        for (let i = 0; i < stackEls.length; i++) {
+          const el = stackEls[i];
+          const next = stackEls[i + 1];
+          let cover = 0;
+          if (next && next.parentElement === el.parentElement) {
+            const r = el.getBoundingClientRect();
+            const nr = next.getBoundingClientRect();
+            cover = Math.min(1, Math.max(0, (r.bottom - nr.top) / r.height));
+          }
+          el.style.setProperty("--cover", cover.toFixed(3));
         }
       });
     };
