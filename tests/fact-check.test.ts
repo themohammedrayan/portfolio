@@ -5,8 +5,8 @@ import { allowedNumbers, unknownNumbers, visibleText } from "../lib/fact-check";
 
 const OUT = path.join(process.cwd(), "out");
 const yamlText = readFileSync(path.join(process.cwd(), "content", "master-profile.yaml"), "utf8");
-// Section numbers on the "How I work" strip.
-const allowed = new Set([...allowedNumbers(yamlText), "01", "02", "03", "04"]);
+// Section numbers on the "How I work" strip and the work cards (01-09).
+const allowed = new Set([...allowedNumbers(yamlText), ...Array.from({ length: 9 }, (_, i) => `0${i + 1}`)]);
 
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

@@ -501,31 +501,51 @@
   font-size: 15px;
 }
 
-/* ---------- Work grid ---------- */
-.workGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+/* ---------- Work: sticky stacked cards ---------- */
+/* Each card pins near the top; the next one slides over it while it shrinks and dims.
+   Effects.tsx sets --cover (0..1): how much of the card the next one now covers. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.stackItem {
+  --cover: 0;
+  position: sticky;
+  top: calc(88px + var(--i) * 14px);
+  transform-origin: 50% 0;
+  transform: scale(calc(1 - var(--cover) * 0.05));
+  will-change: transform;
 }
 .card {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: clamp(24px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  min-height: min(66vh, 430px);
+  padding: clamp(26px, 3.4vw, 44px);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 24px;
   background: var(--bg-raised);
   text-decoration: none;
-  transform-style: preserve-3d;
-}
-.workGrid .card:global(.in) {
+  box-shadow:
+    0 -12px 40px -28px rgb(0 0 0 / 0.25),
+    var(--shadow);
   transition:
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
     box-shadow 0.35s,
     border-color 0.35s,
-    opacity 0.8s;
+    opacity 0.8s,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Dims the card as the next one covers it */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: calc(var(--cover) * 0.55);
+  pointer-events: none;
 }
 .card:hover {
   box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--accent) 35%, transparent), var(--shadow);
@@ -536,7 +556,7 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 0%),
+    420px circle at var(--mx, 50%) var(--my, 0%),
     color-mix(in srgb, var(--accent) 14%, transparent),
     transparent 65%
   );
@@ -546,8 +566,22 @@
 .card:hover .cardGlow {
   opacity: 1;
 }
-.cardWide .cardTitle {
-  font-size: clamp(24px, 2.6vw, 32px);
+.cardMain {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cardTop {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+}
+.cardIndex {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
 }
 .kicker {
   margin: 0;
@@ -558,9 +592,9 @@
 .cardTitle {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(21px, 2.1vw, 25px);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   margin: 0;
   transition: color 0.3s;
 }
@@ -570,39 +604,43 @@
 .cardText {
   margin: 0;
   color: var(--ink-2);
-  font-size: 15.5px;
+  font-size: 16px;
+  max-width: 54ch;
 }
 .cardStats {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 14px;
-  font-size: 13.5px;
-  color: var(--ink-2);
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  margin: 0;
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 3vw, 40px);
 }
-.cardStats span {
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    background 0.3s,
-    border-color 0.3s;
+.cardStats div {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
 }
-.cardStats span:nth-child(2) {
-  transition-delay: 60ms;
+.cardStats div:last-child {
+  border-bottom: 0;
 }
-.card:hover .cardStats span {
-  transform: translateY(-3px);
-  background: var(--accent-soft);
-  border-color: transparent;
-}
-.cardStats b {
+.cardStats dt {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1;
   color: var(--ink);
+  transition: color 0.3s;
+}
+.card:hover .cardStats dt {
+  color: var(--accent);
+}
+.cardStats dd {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-3);
 }
 .more {
+  margin-top: auto;
+  padding-top: 8px;
   font-size: 14px;
   font-weight: 600;
   color: var(--accent);
@@ -615,8 +653,44 @@
   transform: translateX(6px);
 }
 @media (max-width: 760px) {
-  .workGrid {
+  .stack {
+    gap: 20px;
+  }
+  .stackItem {
+    top: calc(72px + var(--i) * 10px);
+  }
+  .card {
     grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 20px;
+    border-radius: 20px;
+  }
+  .cardStats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 16px 0 0;
+  }
+  .cardStats div {
+    padding: 0;
+    border: 0;
+    flex: 1 1 40%;
+  }
+  .cardStats dt {
+    font-size: 26px;
+  }
+}
+/* Short screens: a pinned card would hide its own bottom, so let them scroll normally */
+@media (max-height: 620px) {
+  .stackItem {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stackItem {
+    transform: none;
   }
 }
 

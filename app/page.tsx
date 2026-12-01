@@ -177,31 +177,32 @@ export default function Home() {
             Each card opens a case study. Press <kbd>⌘K</kbd> to jump anywhere.
           </p>
         </div>
-        <div className={s.workGrid}>
+        <div className={s.stack}>
           {work.map((w, i) => (
-            <Link
-              key={w.slug}
-              href={`/work/${w.slug}/`}
-              className={`${s.card} ${i < 2 ? s.cardWide : ""}`}
-              data-reveal
-              data-tilt
-              style={delay((i % 2) * 120)}
-            >
-              <span className={s.cardGlow} aria-hidden="true" />
-              <p className={s.kicker}>{w.kicker}</p>
-              <h3 className={s.cardTitle}>{w.title}</h3>
-              <p className={s.cardText}>{w.summary}</p>
-              <div className={s.cardStats}>
-                {w.stats.slice(0, 2).map((st) => (
-                  <span key={st.label}>
-                    <b className="num">{st.value}</b> {st.label}
+            <div key={w.slug} className={s.stackItem} data-stack style={{ "--i": i } as React.CSSProperties}>
+              <Link href={`/work/${w.slug}/`} className={s.card} data-reveal data-spotlight>
+                <span className={s.cardGlow} aria-hidden="true" />
+                <div className={s.cardMain}>
+                  <p className={s.cardTop}>
+                    <span className={`num ${s.cardIndex}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={s.kicker}>{w.kicker}</span>
+                  </p>
+                  <h3 className={s.cardTitle}>{w.title}</h3>
+                  <p className={s.cardText}>{w.summary}</p>
+                  <span className={s.more}>
+                    Read the case study <span className={s.arrow}>→</span>
                   </span>
-                ))}
-              </div>
-              <span className={s.more}>
-                Read the case study <span className={s.arrow}>→</span>
-              </span>
-            </Link>
+                </div>
+                <dl className={s.cardStats}>
+                  {w.stats.slice(0, 3).map((st) => (
+                    <div key={st.label}>
+                      <dt className="num">{st.value}</dt>
+                      <dd>{st.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Link>
+            </div>
           ))}
         </div>
       </section>
