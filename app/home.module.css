@@ -787,15 +787,16 @@
      each card fits on one screen. The next card peeks in from the right; WorkNav shows
      where you are. The sticky stack stays on desktop. */
   .stack {
+    --card-w: min(80vw, 400px);
     flex-direction: row;
     align-items: stretch;
     gap: 12px;
     margin-inline: calc(-1 * var(--gutter));
-    padding: 4px var(--gutter) 12px;
+    /* Side padding lets the first and last cards sit in the centre too. */
+    padding: 8px calc((100vw - var(--card-w)) / 2) 18px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
   .stack::-webkit-scrollbar {
@@ -804,19 +805,42 @@
   .stackItem {
     position: relative;
     top: auto;
-    flex: 0 0 min(86%, 420px);
-    scroll-snap-align: start;
+    flex: 0 0 var(--card-w);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
     transform: none;
     will-change: auto;
   }
-  /* Cards beside the screen never cross the vertical reveal line, so show them as they are. */
+  /* A 3D deck: WorkNav sets --o (signed distance from the centre, in cards) and --a (that
+     distance, 0 to 1) on each item as it scrolls. The centred card sits flat and forward;
+     its neighbours tilt away, shrink and dim. Cards beside the screen never cross the
+     vertical reveal line, so the reveal styles are overridden here. */
   .stack [data-reveal] {
     opacity: 1 !important;
-    transform: none !important;
     filter: none !important;
+    transform: perspective(900px) rotateY(calc(var(--o, 0) * -24deg)) scale(calc(1 - var(--a, 0) * 0.12)) !important;
+    transform-origin: calc(50% - var(--o, 0) * 50%) 50%;
+    transition: box-shadow 0.3s, border-color 0.3s !important;
+    will-change: transform;
+  }
+  .card {
+    box-shadow:
+      0 22px 50px -26px color-mix(in srgb, var(--accent) calc((1 - var(--a, 0)) * 55%), transparent),
+      var(--shadow);
+    border-color: color-mix(in srgb, var(--accent) calc((1 - var(--a, 0)) * 30%), var(--line));
   }
   .card::after {
-    display: none;
+    opacity: calc(var(--a, 0) * 0.5);
+    z-index: 2;
+  }
+  /* Parallax: the screenshot drifts against the swipe. */
+  .shot img {
+    transform: translateX(calc(var(--o, 0) * -22px)) scale(1.1);
+    transform-origin: 50% 0;
+  }
+  /* One nudge the first time the carousel comes into view, to show it swipes. */
+  .stack[data-nudge] .stackItem {
+    animation: nudge 1.1s cubic-bezier(0.3, 0.7, 0.3, 1) 0.2s;
   }
   /* Compact card: every card fits one phone screen (below the nav, above the CTA bar). */
   .card {
@@ -1447,4 +1471,21 @@
   background: #1d1e23;
   color: #eeece6;
   border-color: #2a2b31;
+}
+
+@keyframes nudge {
+  35% {
+    transform: translateX(-44px);
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .stack [data-reveal] {
+    transform: none !important;
+  }
+  .shot img {
+    transform: none;
+  }
+  .stack[data-nudge] .stackItem {
+    animation: none;
+  }
 }

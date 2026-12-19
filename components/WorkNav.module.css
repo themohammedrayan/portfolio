@@ -7,45 +7,83 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 6px;
     font-size: 13px;
     color: var(--ink-3);
   }
 }
 .count {
-  min-width: 56px;
-  font-weight: 600;
-  color: var(--ink-2);
+  min-width: 64px;
+  font-weight: 500;
+}
+.count b {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
 }
 .dots {
   display: flex;
-  gap: 2px;
+  align-items: center;
 }
-/* 24px tap target around an 8px dot */
+/* 24px-tall tap target around a dot that stretches into a pill when active */
 .dot {
   position: relative;
-  width: 24px;
+  width: 18px;
   height: 24px;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
+  transition: width 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
 }
 .dot::before {
   content: "";
   position: absolute;
-  inset: 8px;
+  inset: 9px 5px;
   border-radius: 999px;
   background: var(--line);
-  transition:
-    background 0.2s,
-    transform 0.2s;
+  transition: background 0.3s;
+}
+.dot[aria-current] {
+  width: 32px;
 }
 .dot[aria-current]::before {
   background: var(--accent);
-  transform: scale(1.25);
 }
-.hint {
-  min-width: 56px;
-  text-align: right;
+.arrows {
+  display: flex;
+  gap: 6px;
+  min-width: 64px;
+  justify-content: flex-end;
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.arrow:not(:disabled):active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.arrow:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition: none;
+  }
 }
