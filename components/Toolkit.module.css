@@ -208,58 +208,52 @@
     transform: translateX(-100%);
   }
 }
+/* Plain ticker items: no boxes, just mark + name, divided by a small accent tick */
 .tool,
 .skill {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 14px 0 5px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  font-size: 13.5px;
+  height: 30px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
+  color: var(--ink);
+}
+.run {
+  gap: 0;
+  padding: 0;
+}
+.tool::before,
+.skill::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin: 0 18px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .mark {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--bg-2, var(--bg));
+  width: 18px;
+  height: 18px;
 }
 .mark svg {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
 }
 .mark .mono {
-  font-size: 9.5px;
-}
-/* Used in a case study: accent ring and a dot; the title attribute names where */
-.tool[data-used] {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-}
-.tool[data-used]::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin-left: 2px;
-  border-radius: 50%;
-  background: var(--accent);
+  font-size: 10px;
 }
 .skill {
-  padding: 0 14px;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
   color: var(--ink-2);
-}
-.skill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
 }
 
 @media (max-width: 768px) {
@@ -302,10 +296,11 @@
   .strips {
     gap: 14px;
   }
-  .tool,
+  .tool {
+    font-size: 13.5px;
+  }
   .skill {
-    height: 32px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

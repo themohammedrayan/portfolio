@@ -348,7 +348,7 @@ export default function Home() {
             <p className={s.label}>Toolkit</p>
             <h2 className={s.h2}>What I reach for.</h2>
             <p className={s.headNote}>
-              <span className="hover-only">Hover a line to pause it. </span>A dot marks a tool used in a case study.
+              What I work with day to day.<span className="hover-only"> Hover a line to pause it.</span>
             </p>
           </div>
           <Toolkit skills={p.skills} featured={p.default_skills} certificates={p.certificates} />
