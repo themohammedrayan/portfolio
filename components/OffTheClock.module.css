@@ -1,6 +1,23 @@
+/* The workbench: this section is dark in both themes, like a desk at night under a lamp.
+   It re-scopes the site's colour variables, so every card, button and control inside (and
+   the 3D dialog, which is a descendant) follows without extra rules. */
 .band {
-  background: var(--bg-raised);
-  border-block: 1px solid var(--line);
+  --bg: #17181c;
+  --bg-raised: #1f2025;
+  --ink: #eeece6;
+  --ink-2: #b9b8b2;
+  --ink-3: #8f8f89;
+  --line: #2f3036;
+  --accent: #ff7d4d;
+  --accent-soft: #2c1b14;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  color-scheme: dark;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 60% 420px at 50% 0, rgb(255 168 96 / 0.11), transparent 75%),
+    radial-gradient(circle, rgb(255 255 255 / 0.055) 1.3px, transparent 1.8px) 0 0 / 22px 22px,
+    #0e0f12;
+  border-block: 1px solid #000;
 }
 .section {
   padding-block: clamp(72px, 10vw, 128px);
@@ -125,28 +142,12 @@
   text-transform: uppercase;
 }
 .status[data-status="Built"] {
-  color: #15803d;
+  color: #4ade80;
   background: color-mix(in srgb, #22c55e 14%, transparent);
 }
-:global([data-theme="dark"]) .status[data-status="Built"] {
-  color: #4ade80;
-}
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .status[data-status="Built"] {
-    color: #4ade80;
-  }
-}
 .status[data-status="In progress"] {
-  color: #b45309;
-  background: color-mix(in srgb, #f59e0b 16%, transparent);
-}
-:global([data-theme="dark"]) .status[data-status="In progress"] {
   color: #fbbf24;
-}
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme="light"])) .status[data-status="In progress"] {
-    color: #fbbf24;
-  }
+  background: color-mix(in srgb, #f59e0b 16%, transparent);
 }
 /* In progress: a pulsing dot, like something on the bench right now */
 .status[data-status="In progress"]::before {

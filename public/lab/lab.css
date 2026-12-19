@@ -1,3 +1,5 @@
+@font-face{font-family:"Inter Variable";font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(/lab/inter.woff2) format("woff2-variations"),url(/lab/inter.woff2) format("woff2")}
 /* Shared look for the 3D showcase pages in /lab: the site's colours, a full-bleed stage,
    a name chip and segmented toggles. These pages open in an iframe from "Off the clock". */
 :root{--bg:#fffdf8;--ink:#16171b;--ink-2:#4a4c55;--line:#e2ddd2;--accent:#c2451a;--soft:#f6e3d9;
@@ -24,13 +26,13 @@ body{background:var(--bg);color:var(--ink);font:15px/1.4 "Inter Variable",system
 @media (min-width:640px){.ctl,.parts{flex-wrap:wrap;justify-content:center}}
 .seg{display:inline-flex;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{all:unset;cursor:pointer;min-height:40px;padding:0 15px;display:flex;align-items:center;
-  font:500 14px/1 inherit;font-family:inherit;color:var(--ink-2);white-space:nowrap}
+  font-family:inherit;font-weight:500;font-size:14px;line-height:1;color:var(--ink-2);white-space:nowrap}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .parts{flex:0 0 auto;display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;background:var(--bg);scrollbar-width:none}
 .parts::-webkit-scrollbar{display:none}
-.parts button{all:unset;cursor:pointer;flex:0 0 auto;font:500 13px/1 inherit;font-family:inherit;color:var(--ink-2);
+.parts button{all:unset;cursor:pointer;flex:0 0 auto;font-family:inherit;font-weight:500;font-size:13px;line-height:1;color:var(--ink-2);
   border:1px solid var(--line);border-radius:999px;padding:8px 12px}
 .parts button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--ink)}
 .parts button:focus-visible{outline:2px solid var(--accent)}

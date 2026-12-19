@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Slider cyberdeck in 3D</title>
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/lab/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/lab/lab.css">
 <script>addEventListener("keydown",function(e){if(e.key==="Escape"&&parent!==window)parent.postMessage("lab:close",location.origin)})</script>
 </head>
@@ -97,7 +98,7 @@ add(top,box(1.6,3.2,20),mk.key,"Volume rocker",W/2+.3,PY,zF+54,0);
 add(bot,rbox(W,H,6.3,R),shellB,"Keyboard slab",0,0,0,0);
 [-1,1].forEach(s=>add(bot,box(4,1.2,H-4),mk.rail,"Slide rail",s*(W/2-3.2),6.9,0,0));
 add(bot,box(150,.8,72),mk.pcb,"Keyboard board",0,2.0,0,0);
-add(bot,box(22,.15,46),mk.flex,"Flex cable across the slide",20,7.62,-4,0);
+add(bot,box(22,.15,46),mk.flex,"Flex cable across the slide",20,6.1,-4,0);
 add(bot,new THREE.CylinderGeometry(2.5,2.5,1.2,20),mk.chipb,"Slide magnet",-72,6.6,-34,0);
 const kz=y=>y-H/2-SL;
 KB.forEach(k=>add(bot,box(k.w,1.1,k.h),mk.key,k.t==="Space"?"Space bar":"Key: "+k.t,k.x+k.w/2-W/2,6.85,kz(k.y+k.h/2),0));

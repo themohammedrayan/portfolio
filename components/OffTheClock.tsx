@@ -135,7 +135,7 @@ function Card({ t, feature, i }: { t: Tinker; feature?: boolean; i: number }) {
               ) : null}
               {t.model ? (
                 <View3D
-                  src={t.model}
+                  src={`${t.model}?theme=dark`}
                   title={t.name}
                   note={
                     t.status === "Built"
