@@ -19,6 +19,41 @@ const BulletSchema = z.object({
   variants: z.array(z.string()).min(1),
 });
 
+const YmOrPresent = z.union([YearMonth, z.literal("present")]);
+
+/** One title held at a company: a promotion shows as stacked titles under one employer. */
+const PositionSchema = z.object({ title: z.string(), start: YearMonth, end: YmOrPresent });
+
+// Same rule as job-portal: with `positions`, title/start/end may be left out and default to the
+// latest title and the overall span. Positions are sorted newest first.
+const ExperienceSchema = z.preprocess(
+  (raw) => {
+    if (!raw || typeof raw !== "object") return raw;
+    const e = raw as Record<string, unknown>;
+    const pos = Array.isArray(e.positions) ? (e.positions as Record<string, unknown>[]) : [];
+    if (!pos.length) return raw;
+    const sorted = [...pos].sort((a, b) => String(b.start).localeCompare(String(a.start)));
+    const ends = pos.map((x) => String(x.end));
+    return {
+      ...e,
+      positions: sorted,
+      title: e.title ?? sorted[0].title,
+      start: e.start ?? sorted[sorted.length - 1].start,
+      end: e.end ?? (ends.includes("present") ? "present" : ends.sort().at(-1)),
+    };
+  },
+  z.object({
+    id: z.string(),
+    title: z.string(),
+    company: z.string(),
+    start: YearMonth,
+    end: YmOrPresent,
+    location: z.string(),
+    positions: z.array(PositionSchema).optional(),
+    bullets: z.array(BulletSchema),
+  }),
+);
+
 const SkillsSchema = z.object({ product: z.array(z.string()), technical: z.array(z.string()) });
 
 const ProfileSchema = z.object({
@@ -34,17 +69,7 @@ const ProfileSchema = z.object({
     website: z.string().optional(),
   }),
   summaries: z.array(z.object({ id: z.string(), angle: z.string().optional(), text: z.string() })),
-  experience: z.array(
-    z.object({
-      id: z.string(),
-      title: z.string(),
-      company: z.string(),
-      start: YearMonth,
-      end: z.union([YearMonth, z.literal("present")]),
-      location: z.string(),
-      bullets: z.array(BulletSchema),
-    }),
-  ),
+  experience: z.array(ExperienceSchema),
   projects: z.array(
     z.object({
       id: z.string(),
@@ -74,6 +99,12 @@ const ProfileSchema = z.object({
 
 export type Profile = z.infer<typeof ProfileSchema>;
 export type Bullet = z.infer<typeof BulletSchema>;
+export type Experience = Profile["experience"][number];
+
+/** Titles held at a company, newest first (one entry when there was no promotion). */
+export function positionsOf(e: Experience): { title: string; start: string; end: string }[] {
+  return e.positions?.length ? e.positions : [{ title: e.title, start: e.start, end: e.end }];
+}
 
 let cached: Profile | undefined;
 

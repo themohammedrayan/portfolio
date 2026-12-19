@@ -33,7 +33,8 @@ export default function RoleTicker({ roles }: { roles: string[] }) {
     return () => clearTimeout(timer);
   }, [roles]);
   return (
-    <span className="ticker" aria-label={roles.join(", ")}>
+    <span className="ticker">
+      <span className="sr-only">{roles[0]}</span>
       <span aria-hidden="true">{text}</span>
       <span className="caret" aria-hidden="true" />
     </span>

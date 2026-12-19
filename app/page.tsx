@@ -1,12 +1,15 @@
 import Link from "next/link";
 import CopyEmail from "@/components/CopyEmail";
 import RoleTicker from "@/components/RoleTicker";
+import BuildLog from "@/components/BuildLog";
+import MobileCta from "@/components/MobileCta";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import {
   CV_PATH,
   GITHUB,
   SITE_URL,
   TIMELINE_BULLETS,
+  awards,
   caseStudies,
   heroStats,
   howIWork,
@@ -14,7 +17,8 @@ import {
   roles,
   usedIn,
 } from "@/content/site";
-import { bullet, formatMonth, loadProfile } from "@/lib/profile";
+import { imageSize } from "@/lib/image-size";
+import { bullet, formatMonth, loadProfile, positionsOf } from "@/lib/profile";
 import s from "./home.module.css";
 
 const HEADLINE = ["I", "find", "the", "problem", "in", "the", "data,", "write", "the", "spec,"];
@@ -45,7 +49,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
-      <header className={s.heroShell} data-spotlight>
+      <header className={s.heroShell} data-spotlight data-hero>
         <div className={s.bg} aria-hidden="true">
           <div className={s.dots} />
           <div className={`${s.blob} ${s.blobA}`} />
@@ -56,11 +60,7 @@ export default function Home() {
 
         <div className={`wrap ${s.hero}`}>
           <div>
-            <p className={s.eyebrow} data-reveal>
-              <span className={s.dot} aria-hidden="true" />
-              Open to product roles in Bangalore &amp; Delhi NCR<span className={s.hideSm}>&nbsp;· {c.availability}</span>
-            </p>
-            <p className={s.whoami} data-reveal style={delay(80)}>
+            <p className={`${s.whoami} ${s.heroIn}`} style={delay(80)}>
               {c.name} <span className={s.slash}>/</span> <RoleTicker roles={roles()} />
             </p>
             <h1 className={s.title}>
@@ -88,12 +88,12 @@ export default function Home() {
                 it.
               </span>
             </h1>
-            <p className={s.lede} data-reveal style={delay(700)}>
+            <p className={`${s.lede} ${s.heroIn}`} style={delay(700)}>
               I&rsquo;m an associate product manager at {p.experience[0].company}. I own the ERP platform that runs
               admissions, fees and hostels across its Kerala centres, and I take problems from the first SQL query to
               the number that proves the fix worked.
             </p>
-            <div className={s.ctas} data-reveal style={delay(850)}>
+            <div className={`${s.ctas} ${s.heroIn}`} style={delay(850)}>
               <a className={s.primary} href={CV_PATH} download data-magnetic>
                 <span>Download CV</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -133,7 +133,7 @@ export default function Home() {
 
           <dl className={s.stats}>
             {heroStats().map((st, i) => (
-              <div key={st.label} className={s.stat} data-reveal style={delay(900 + i * 140)}>
+              <div key={st.label} className={`${s.stat} ${s.heroIn}`} style={delay(900 + i * 140)}>
                 <dt className={`${s.statValue} num`} data-count>
                   {st.value}
                 </dt>
@@ -174,13 +174,17 @@ export default function Home() {
           <p className={s.label}>Selected work</p>
           <h2 className={s.h2}>Things I&rsquo;ve shipped, and what they changed.</h2>
           <p className={s.headNote}>
-            Each card opens a case study. Press <kbd>⌘K</kbd> to jump anywhere.
+            Each card opens a case study.
+            <span className="desktop-only">
+              {" "}
+              Press <kbd>⌘K</kbd> to jump anywhere.
+            </span>
           </p>
         </div>
         <div className={s.stack}>
           {work.map((w, i) => (
             <div key={w.slug} className={s.stackItem} data-stack style={{ "--i": i } as React.CSSProperties}>
-              <Link href={`/work/${w.slug}/`} className={s.card} data-reveal data-spotlight>
+              <div className={s.card} data-reveal data-spotlight>
                 <span className={s.cardGlow} aria-hidden="true" />
                 <div className={s.cardMain}>
                   <p className={s.cardTop}>
@@ -188,7 +192,11 @@ export default function Home() {
                     <span className={s.kicker}>{w.kicker}</span>
                     {w.live ? <span className={s.live}>Live</span> : null}
                   </p>
-                  <h3 className={s.cardTitle}>{w.title}</h3>
+                  <h3 className={s.cardTitle}>
+                    <Link href={`/work/${w.slug}/`} className={s.cardLink}>
+                      {w.title}
+                    </Link>
+                  </h3>
                   <p className={s.cardText}>{w.summary}</p>
                   {w.image ? (
                     <p className={s.cardInline}>
@@ -199,9 +207,14 @@ export default function Home() {
                       ))}
                     </p>
                   ) : null}
-                  <span className={s.more}>
+                  <span className={s.more} aria-hidden="true">
                     Read the case study <span className={s.arrow}>→</span>
                   </span>
+                  {w.cardLink ? (
+                    <a className={s.cardExt} href={w.cardLink.href} target="_blank" rel="noopener">
+                      {w.cardLink.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : null}
                 </div>
                 {w.image ? (
                   <figure className={s.shot}>
@@ -211,7 +224,7 @@ export default function Home() {
                       <i />
                       {w.image.url ? <em>{w.image.url}</em> : null}
                     </span>
-                    <img src={w.image.src} alt={w.image.alt} loading="lazy" decoding="async" />
+                    <img src={w.image.src} alt={w.image.alt} {...imageSize(w.image.src)} loading="lazy" decoding="async" />
                   </figure>
                 ) : (
                   <dl className={s.cardStats}>
@@ -223,7 +236,7 @@ export default function Home() {
                     ))}
                   </dl>
                 )}
-              </Link>
+              </div>
             </div>
           ))}
         </div>
@@ -271,8 +284,19 @@ export default function Home() {
                 <span>{e.location}</span>
               </div>
               <div>
-                <h3 className={s.roleTitle}>{e.title}</h3>
-                <p className={s.company}>{e.company}</p>
+                <h3 className={s.roleTitle}>{e.company}</h3>
+                <ol className={s.positions}>
+                  {positionsOf(e).map((x, n, all) => (
+                    <li key={x.title} className={n === 0 ? s.posCurrent : undefined}>
+                      <span className={s.posTitle}>{x.title}</span>
+                      {all.length > 1 ? (
+                        <span className="num">
+                          {formatMonth(x.start)} – {formatMonth(x.end)}
+                        </span>
+                      ) : null}
+                    </li>
+                  ))}
+                </ol>
                 <ul className={s.bullets}>
                   {(TIMELINE_BULLETS[e.id] ?? []).map((id) => (
                     <li key={id}>{bullet(id)}</li>
@@ -290,7 +314,10 @@ export default function Home() {
           <div className={s.head} data-reveal>
             <p className={s.label}>Toolkit</p>
             <h2 className={s.h2}>What I reach for.</h2>
-            <p className={s.headNote}>Hover or tap a highlighted tool to see where I used it.</p>
+            <p className={s.headNote}>
+              <span className="hover-only">Hover or tap</span>
+              <span className="touch-only">Tap</span> a highlighted tool to see where I used it.
+            </p>
           </div>
           <div className={s.tools}>
             <div data-reveal>
@@ -323,6 +350,15 @@ export default function Home() {
                   <li key={k.id}>
                     {k.name}
                     {k.issuer ? <span> · {k.issuer}</span> : null}
+                  </li>
+                ))}
+              </ul>
+              <h3 className={s.awardsHead}>Awards</h3>
+              <ul className={s.certs}>
+                {awards().map((a) => (
+                  <li key={a.label}>
+                    <b>{a.value}</b>
+                    <span> · {a.label}</span>
                   </li>
                 ))}
               </ul>
@@ -365,6 +401,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Build log: GitHub contributions, fetched at build time (hidden if unavailable) */}
+      <BuildLog />
+
       {/* Contact */}
       <footer id="contact" className={s.contact} data-spotlight>
         <div className={s.contactSpot} aria-hidden="true" />
@@ -376,6 +415,9 @@ export default function Home() {
               Let&rsquo;s talk.
             </a>
           </h2>
+          <p className={s.openTo} data-reveal>
+            Open to product roles in Bangalore &amp; Delhi NCR · {c.availability}
+          </p>
           <ul className={s.contactList}>
             <li data-reveal>
               <span>Email</span>
@@ -408,12 +450,14 @@ export default function Home() {
             Every number on this site comes from the same hand-verified fact bank as my CV, and a test fails the build if
             one doesn&rsquo;t.
           </p>
-          <p className={`${s.fine} ${s.keys}`}>
+          <p className={`${s.fine} ${s.keys} desktop-only`}>
             Shortcuts: <kbd>L</kbd> LinkedIn · <kbd>G</kbd> GitHub · <kbd>E</kbd> copy email · <kbd>C</kbd> CV ·{" "}
             <kbd>T</kbd> theme · <kbd>⌘K</kbd> everything
           </p>
         </div>
       </footer>
+
+      <MobileCta cv={CV_PATH} email={c.email} />
     </>
   );
 }

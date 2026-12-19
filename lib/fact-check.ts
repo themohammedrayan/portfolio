@@ -21,9 +21,14 @@ export function allowedNumbers(yamlText: string): Set<string> {
   return out;
 }
 
-/** Visible text of an HTML page: drops scripts, styles and tags. */
+/** Sections holding live third-party data (the GitHub contribution count), not fact-bank
+ * figures. Only <section data-live-data="..."> elements qualify; the test caps how many. */
+export const LIVE_DATA = /<section\b[^>]*\bdata-live-data="[^"]*"[^>]*>[\s\S]*?<\/section>/gi;
+
+/** Visible text of an HTML page: drops scripts, styles, tags and live-data sections. */
 export function visibleText(html: string): string {
   return html
+    .replace(LIVE_DATA, " ")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")

@@ -15,7 +15,7 @@ export default function Nav() {
           Rayan<span>.</span>
         </Link>
         <div className={s.links}>
-          <Link href="/#work" data-spy="work" className={s.hideXs}>
+          <Link href="/#work" data-spy="work" className={s.hideSm}>
             Work
           </Link>
           <Link href="/#process" data-spy="process" className={s.hideMd}>
@@ -31,7 +31,7 @@ export default function Nav() {
             href={`https://${linkedin}`}
             target="_blank"
             rel="noopener"
-            className={s.social}
+            className={`${s.social} ${s.hideSm}`}
             aria-label="LinkedIn (shortcut L)"
             data-tip="LinkedIn · L"
             data-magnetic
@@ -42,7 +42,7 @@ export default function Nav() {
             href={`https://${GITHUB}`}
             target="_blank"
             rel="noopener"
-            className={s.social}
+            className={`${s.social} ${s.hideSm}`}
             aria-label="GitHub (shortcut G)"
             data-tip="GitHub · G"
             data-magnetic

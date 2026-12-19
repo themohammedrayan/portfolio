@@ -1,0 +1,114 @@
+.section {
+  padding-block: clamp(56px, 8vw, 96px);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 28px;
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+.label::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.total {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.total b {
+  color: var(--ink);
+  font-size: 18px;
+}
+.total a {
+  color: var(--accent);
+}
+
+/* Scrolls sideways when the year doesn't fit. direction: rtl makes the scroll start at the
+   right edge, so phones open on the latest weeks without any JS. */
+.scroller {
+  overflow-x: auto;
+  direction: rtl;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-raised);
+  scrollbar-width: thin;
+}
+.inner {
+  direction: ltr;
+  width: max-content;
+  margin-left: auto;
+}
+.grid {
+  display: block;
+}
+.axis {
+  font: 500 10px var(--sans);
+  fill: var(--ink-3);
+}
+
+.l0 {
+  fill: color-mix(in srgb, var(--ink) 7%, transparent);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.l1 {
+  fill: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.l2 {
+  fill: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.l3 {
+  fill: color-mix(in srgb, var(--accent) 78%, transparent);
+  background: color-mix(in srgb, var(--accent) 78%, transparent);
+}
+.l4 {
+  fill: var(--accent);
+  background: var(--accent);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 2.5px;
+}
+.legend i:first-of-type {
+  margin-left: 4px;
+}
+.legend i:last-of-type {
+  margin-right: 4px;
+}

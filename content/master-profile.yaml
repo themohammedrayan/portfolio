@@ -158,11 +158,11 @@ summaries:
 
 experience:
   - id: xylem_lead
-    title: Associate Product Manager (prev. Product Analyst, Team Lead)
-    company: Xylem Learning (a Physics Wallah company)
-    start: 2024-11
-    end: present
+    company: Xylem Learning (Physics Wallah)
     location: Calicut, Kerala
+    positions:
+      - { title: Associate Product Manager, start: 2026-04, end: present }
+      - { title: Product Analyst, start: 2024-11, end: 2026-03 }
     bullets:
       - id: xl_platform_revenue
         tags: [product-ownership, platform, scale, payments, finance, fintech]
@@ -573,12 +573,12 @@ experience:
           - "Ran day-to-day ERP operations: scheme setup for new batches, course and batch changes, offered-amount and scholarship corrections across centres."
 
   - id: outlier
-    title: SDE AI Trainer
+    title: SDE AI Trainer (part-time)
     company: Outlier
     start: 2024-01
     end: 2024-09
     location: Remote
-    optional: false  # summaries say 2.5 years; dropping this would contradict them
+    optional: true  # keep for AI/LLM roles; drop elsewhere (the summary must then not count it)
     bullets:
       - id: ol_training
         tags: [ai, llm, coding]

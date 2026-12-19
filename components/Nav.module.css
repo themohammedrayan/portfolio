@@ -122,10 +122,10 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
-@media (max-width: 400px) {
-  .social {
-    width: 30px;
-    height: 30px;
+/* Touch: no hover, so no tooltips (they'd stick after a tap) and no shortcut hints. */
+@media (hover: none), (pointer: coarse) {
+  .social::after {
+    display: none;
   }
 }
 
@@ -149,13 +149,9 @@
     display: none;
   }
 }
-@media (max-width: 400px) {
-  .hideXs {
-    display: none;
-  }
-}
+/* Phones keep the logo, theme toggle and CV; Work, LinkedIn and GitHub are in the hero and contact. */
 @media (max-width: 560px) {
   .hideSm {
-    display: none;
+    display: none !important;
   }
 }

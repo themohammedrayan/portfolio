@@ -26,6 +26,8 @@ export type CaseStudy = {
   link?: { href: string; label: string };
   /** More than one link (shown instead of `link`). */
   links?: { href: string; label: string }[];
+  /** A live product link shown on the home-page card itself. */
+  cardLink?: { href: string; label: string };
   /** Shows a "Live" badge on the card and the case study. */
   live?: boolean;
   /** Screenshot on the card (and atop the case study). `url` is shown in the browser-frame bar. */
@@ -38,11 +40,20 @@ export type CaseStudy = {
   outcome: string[];
 };
 
-/** Roles for the hero ticker: the default headline, then each angle's headline from the profile. */
+/** Roles for the hero ticker: the default headline, then only the APM variants among the
+ * profile's headlines (the site is pinned to APM; analyst and ops headlines are CV-only). */
 export function roles(): string[] {
   const c = loadProfile().contact;
-  return [c.headline_default, ...Object.values(c.headlines)];
+  const apm = Object.values(c.headlines).filter((h) => h.startsWith("Associate Product Manager"));
+  return [...new Set([c.headline_default, ...apm])];
 }
+
+/** Awards, worded exactly as the fact bank states them (a placement, not a win). */
+export function awards(): Stat[] {
+  return [{ value: metric("at_build", "placement"), label: "Kochi round, Startup Buildathon India 2026" }];
+}
+
+export const JOB_PORTAL_URL = "https://jobs.rivlo.live";
 
 /** Case studies whose stack uses a skill (matched on the skill's name before any brackets). */
 export function usedIn(skill: string): string[] {
@@ -75,6 +86,7 @@ export function proofStrip(): Stat[] {
     { value: rupees(metric("xl_collection_rates", "collected_online")), label: "collected online in the first two months of the payment apps" },
     { value: metric("xl_platform_revenue", "brds"), label: "product specs written" },
     { value: metric("xl_platform_revenue", "team"), label: "people on the team I lead" },
+    ...awards(),
   ];
 }
 
@@ -296,7 +308,11 @@ export function caseStudies(): CaseStudy[] {
         { src: "/work/akshaya-followups.webp", alt: "Staff follow-up queue in Malayalam", url: "Akshaya staff app", caption: "Follow-up queue fed by the WhatsApp bot (customer details blurred)" },
         { src: "/work/akshaya-billing.webp", alt: "Counter billing screen in Malayalam", url: "Akshaya staff app", caption: "Counter billing: tap a service, take cash, UPI or card" },
       ],
-      link: { href: "https://github.com/themohammedrayan/job-portal", label: "Job Portal on GitHub" },
+      cardLink: { href: JOB_PORTAL_URL, label: "Try the job portal: jobs.rivlo.live" },
+      links: [
+        { href: JOB_PORTAL_URL, label: "jobs.rivlo.live (live)" },
+        { href: "https://github.com/themohammedrayan/job-portal", label: "Job Portal on GitHub" },
+      ],
       stats: [
         { value: "Live", label: "WhatsApp bot in production" },
         { value: "Fact-checked", label: "every CV number validated in code" },
