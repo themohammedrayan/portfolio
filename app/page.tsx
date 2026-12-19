@@ -93,7 +93,7 @@ export default function Home() {
             </h1>
             <blockquote className={`${s.quote} ${s.heroIn}`} style={delay(700)}>
               <p>&ldquo;Jack of all trades, master of none, though oftentimes better than a master of one.&rdquo;</p>
-              <footer>Still working on the <em>none</em>.</footer>
+              <footer>Still working on the <em>none</em>. 🙂</footer>
             </blockquote>
             <div className={`${s.ctas} ${s.heroIn}`} style={delay(850)}>
               <a className={s.primary} href={CV_PATH} download data-magnetic>

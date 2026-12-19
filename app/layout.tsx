@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import Effects from "@/components/Effects";
 import CommandPalette, { type PaletteItem } from "@/components/CommandPalette";
 import Toaster from "@/components/Toast";
+import ToTop from "@/components/ToTop";
 import "./globals.css";
 
 const p = loadProfile();
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Effects />
         <CommandPalette items={paletteItems} email={p.contact.email} />
         <Toaster />
+        <ToTop />
         <Analytics />
       </body>
     </html>

@@ -22,6 +22,7 @@ import {
 import { awards, usedIn } from "@/content/site";
 import type { Profile } from "@/lib/profile";
 import CertLogo, { certBrand } from "./CertLogo";
+import SkillStrip from "./SkillStrip";
 import s from "./Toolkit.module.css";
 
 /** Brand marks for tools, by the name before any "(...)" detail. Drawn at build time. */
@@ -108,22 +109,6 @@ const TROPHY = (
   </svg>
 );
 
-/** One running line. The list is rendered twice so the loop is seamless; the copy is hidden
- * from screen readers. Hover or focus pauses it; reduced motion turns it into a scroll row. */
-function Strip({ label, reverse, children }: { label: string; reverse?: boolean; children: React.ReactNode[] }) {
-  return (
-    <div className={`${s.strip} ${reverse ? s.reverse : ""}`} role="region" aria-label={label} tabIndex={0}>
-      <span className={s.stripLabel}>{label}</span>
-      <div className={s.track}>
-        <ul className={s.run}>{children}</ul>
-        <ul className={`${s.run} ${s.copy}`} aria-hidden="true">
-          {children}
-        </ul>
-      </div>
-    </div>
-  );
-}
-
 /** Toolkit: credentials first, then two running lines, tech and product. Each line leads with
  * what the CV leads with (`default_skills`), then the rest of the fact bank. */
 export default function Toolkit({
@@ -178,7 +163,7 @@ export default function Toolkit({
       </div>
 
       <div className={s.strips} data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
-        <Strip label="Tech">
+        <SkillStrip label="Tech">
           {tech.map((t) => {
             const used = usedIn(t);
             return (
@@ -190,14 +175,14 @@ export default function Toolkit({
               </li>
             );
           })}
-        </Strip>
-        <Strip label="Product" reverse>
+        </SkillStrip>
+        <SkillStrip label="Product" reverse>
           {product.map((k) => (
             <li key={k} className={s.skill}>
               {k}
             </li>
           ))}
-        </Strip>
+        </SkillStrip>
       </div>
     </div>
   );
