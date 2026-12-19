@@ -111,6 +111,33 @@
   color: var(--ink-2);
 }
 
+.awardBy {
+  grid-area: by;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.awardLogo {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+}
+.awardLogo svg {
+  width: 15px;
+  height: 15px;
+}
 /* The award reads as one row: trophy, number, label */
 @media all {
   .award {
@@ -119,7 +146,8 @@
     grid-template-areas:
       "trophy kicker"
       "trophy value"
-      "label label";
+      "label label"
+      "by by";
     column-gap: 16px;
     align-items: center;
   }
@@ -271,7 +299,8 @@
     grid-template-areas:
       "trophy kicker"
       "trophy value"
-      "label label";
+      "label label"
+      "by by";
     column-gap: 14px;
   }
   .awardValue {

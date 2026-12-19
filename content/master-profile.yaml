@@ -615,7 +615,7 @@ projects:
       - id: at_build
         tags: [ai, llm, zero-to-one, product-ownership, edtech, startup]
         metrics:
-          placement: "Top 15"   # STATED by Rayan: Kochi city round, Startup Buildathon India 2026 (Nov 21 2026); no denominator by his choice
+          placement: "Top 15"   # STATED by Rayan: Kochi city round, Startup Buildathon India 2026 (Nov 21 2026); no denominator by his choice. Organiser: Google AI with Hack2Skill (startupgrantsindia.com listing, checked 2026-12-19)
         rank: 62
         default: true
         variants:

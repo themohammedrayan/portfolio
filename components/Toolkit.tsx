@@ -150,6 +150,12 @@ export default function Toolkit({
             <p className={s.awardKicker}>Award</p>
             <p className={`${s.awardValue} num`}>{a.value}</p>
             <p className={s.awardLabel}>{a.label}</p>
+            <p className={s.awardBy}>
+              <span className={s.awardLogo}>
+                <CertLogo brand="google" />
+              </span>
+              Powered by Google AI
+            </p>
           </article>
         ))}
         <article className={`${s.card} ${s.certs}`} data-reveal style={{ "--d": "100ms" } as React.CSSProperties}>
