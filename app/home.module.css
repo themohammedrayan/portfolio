@@ -759,33 +759,98 @@
   transform: translateX(6px);
 }
 @media (max-width: 768px) {
-  /* Phones: cards are taller than the viewport, so a sticky stack would slide the next card
-     over this one's screenshot. Plain vertical list instead; the stack stays on desktop. */
+  /* Phones: a swipeable carousel instead of the sticky stack, so the page stays short and
+     each card fits on one screen. The next card peeks in from the right; WorkNav shows
+     where you are. The sticky stack stays on desktop. */
   .stack {
-    gap: 20px;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .stack::-webkit-scrollbar {
+    display: none;
   }
   .stackItem {
     position: relative;
     top: auto;
+    flex: 0 0 min(86%, 420px);
+    scroll-snap-align: start;
     transform: none;
     will-change: auto;
+  }
+  /* Cards beside the screen never cross the vertical reveal line, so show them as they are. */
+  .stack [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
   .card::after {
     display: none;
   }
+  /* Compact card: every card fits one phone screen (below the nav, above the CTA bar). */
   .card {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     min-height: 0;
-    gap: 20px;
+    gap: 14px;
+    padding: 20px;
     border-radius: 20px;
   }
+  .cardMain {
+    gap: 10px;
+  }
+  .cardTop {
+    gap: 10px;
+  }
+  .kicker {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .cardTitle {
+    font-size: 22px;
+    line-height: 1.18;
+  }
+  .cardText {
+    font-size: 14.5px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  .cardInline {
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .cardInline span {
+    padding: 3px 9px;
+  }
+  .more {
+    margin-top: 2px;
+    padding-top: 0;
+    font-size: 13.5px;
+  }
+  .cardExt {
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
   .cardStats {
+    margin-top: auto;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 14px;
     border-left: 0;
     border-top: 1px solid var(--line);
-    padding: 16px 0 0;
+    padding: 14px 0 0;
   }
   .cardStats div {
     padding: 0;
@@ -793,10 +858,41 @@
     flex: 1 1 40%;
   }
   .cardStats dt {
-    font-size: 26px;
+    font-size: 24px;
+  }
+  .cardStats dd {
+    font-size: 12.5px;
+  }
+  /* The screenshot takes whatever height is left, so cards of equal height have no gaps. */
+  .shot {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    /* Size from the card, never from the image, so the text sets the carousel's height. */
+    contain: size;
+    min-height: 182px;
+    align-self: stretch;
+    transform: none;
+    border-radius: 12px;
+  }
+  .shotBar {
+    flex: none;
+    height: 22px;
+  }
+  .shot img {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: auto;
+  }
+}
+/* Short phones: drop the summary so the card still fits without scrolling. */
+@media (max-width: 768px) and (max-height: 740px) {
+  .cardText {
+    display: none;
   }
   .shot {
-    transform: none;
+    min-height: 152px;
   }
 }
 /* Short screens: a pinned card would hide its own bottom, so let them scroll normally */

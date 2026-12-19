@@ -3,6 +3,7 @@ import CopyEmail from "@/components/CopyEmail";
 import RoleTicker from "@/components/RoleTicker";
 import BuildLog from "@/components/BuildLog";
 import MobileCta from "@/components/MobileCta";
+import WorkNav from "@/components/WorkNav";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import {
   CV_PATH,
@@ -168,6 +169,9 @@ export default function Home() {
         ))}
       </section>
 
+      {/* Build log: GitHub contributions, fetched at build time (hidden if unavailable) */}
+      <BuildLog />
+
       {/* Work */}
       <section id="work" className={`wrap ${s.section}`}>
         <div className={s.head} data-reveal>
@@ -181,7 +185,7 @@ export default function Home() {
             </span>
           </p>
         </div>
-        <div className={s.stack}>
+        <div className={s.stack} id="work-cards">
           {work.map((w, i) => (
             <div key={w.slug} className={s.stackItem} data-stack style={{ "--i": i } as React.CSSProperties}>
               <div className={s.card} data-reveal data-spotlight>
@@ -240,6 +244,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <WorkNav target="work-cards" count={work.length} />
       </section>
 
       {/* How I work: scroll-driven pipeline */}
@@ -400,9 +405,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Build log: GitHub contributions, fetched at build time (hidden if unavailable) */}
-      <BuildLog />
 
       {/* Contact */}
       <footer id="contact" className={s.contact} data-spotlight>
