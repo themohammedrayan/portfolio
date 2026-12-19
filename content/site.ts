@@ -343,3 +343,73 @@ export const TIMELINE_BULLETS: Record<string, string[]> = {
   xylem_lead: ["xl_platform_revenue", "xl_collection_rates", "xl_infinity", "xl_portal", "xl_approvals", "xa_reconciliation"],
   outlier: ["ol_training"],
 };
+
+export type Tinker = {
+  name: string;
+  /** Built and running, or planned (designed and modelled in 3D, not built yet). */
+  status: "Built" | "In planning";
+  tagline: string;
+  points: string[];
+  stack: string[];
+  link?: { href: string; label: string };
+};
+
+const MAKER_REPO = "https://github.com/themohammedrayan/esp32-maker-projects";
+
+/** "Off the clock": hardware builds. Built items come from the esp32-maker-projects README;
+ * planned ones from Rayan's own build plans (cyberdeck Rev D, Desk Rover blueprint). No
+ * figures or dates here, so there is nothing to check against the fact bank. */
+export function offTheClock(): { feature: Tinker; more: Tinker[] } {
+  return {
+    feature: {
+      name: "Pixel the DJ",
+      status: "Built",
+      tagline: "A Wi-Fi desk robot that dances to my music and talks to me on Telegram.",
+      points: [
+        "Animated eyes that blink, look around and change mood, and a servo head that sways on every beat.",
+        "When a song starts on my phone, it shows the album art, scrolls the title and pulses an LED strip to the beat in the cover's colour.",
+        "A Telegram bot runs it from anywhere: what's playing, room conditions, reminders, a focus timer, a desk alarm and games.",
+        "Network work runs on one core and the pet on the other, so the eyes never freeze mid-download.",
+      ],
+      stack: ["ESP32", "Arduino", "FreeRTOS", "Telegram Bot API", "Last.fm"],
+      link: { href: MAKER_REPO, label: "Code and build notes" },
+    },
+    more: [
+      {
+        name: "Slider cyberdeck",
+        status: "In planning",
+        tagline: "A pocket Linux computer that slides open like an old phone",
+        points: [
+          "A Raspberry Pi CM5 in a screen slab, with a split keyboard that slides out from underneath, a circle pad for a mouse, and modules that snap onto the back, starting with a 5G backpack.",
+          "Modelled in 3D down to the thickness budget, ports and pinouts before a single part is bought.",
+        ],
+        stack: ["Raspberry Pi CM5", "KiCad", "3D printing", "Linux"],
+      },
+      {
+        name: "WALL-E desk rover",
+        status: "In planning",
+        tagline: "Pixel's bigger sibling, on tracks",
+        points: [
+          "Tracks, arms, a camera and OLED eyes. It listens, looks and answers: the robot streams its mic and camera to a small server where an LLM decides what to say and how to move.",
+        ],
+        stack: ["ESP32-S3", "FastAPI", "Whisper", "LLM tool calls"],
+      },
+      {
+        name: "Now Playing",
+        status: "Built",
+        tagline: "Album art on a thumbnail-sized OLED",
+        points: [
+          "Downloads the cover of whatever I'm playing, dithers it to black and white, and lights an LED strip in its main colour. A second version adds a beat-synced equaliser.",
+        ],
+        stack: ["ESP32", "Last.fm API"],
+      },
+      {
+        name: "Red Light, Green Light",
+        status: "Built",
+        tagline: "A statue game you can't cheat",
+        points: ["A motion sensor catches you moving on red. The high score survives a power cut."],
+        stack: ["ESP32", "PIR sensor"],
+      },
+    ],
+  };
+}

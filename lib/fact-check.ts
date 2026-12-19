@@ -1,7 +1,9 @@
 // Fact check for the built site: every number shown must exist in the master profile.
 import { parse } from "yaml";
 
-const NUM = /\d[\d,.]*/g;
+// A figure is a number not glued to letters before it: "ESP32", "SSD1306" or "L1" are names
+// and codes, not metrics. "₹350", "~30%" and "Top 15" are all still checked.
+const NUM = /(?<![A-Za-z0-9])\d[\d,.]*/g;
 
 /** "1,212,958" -> "1212958", "4." -> "4". */
 function norm(n: string): string {

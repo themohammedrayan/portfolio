@@ -1,0 +1,285 @@
+.band {
+  background: var(--bg-raised);
+  border-block: 1px solid var(--line);
+}
+.section {
+  padding-block: clamp(72px, 10vw, 128px);
+}
+.head {
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+.label::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.note {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+/* Feature: Pixel the DJ */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(22px, 3.4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg);
+}
+.name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 0;
+}
+.tagline {
+  margin: 6px 0 16px;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+.points {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+.points li {
+  margin-bottom: 6px;
+}
+.points li::marker {
+  color: var(--accent);
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+.stack span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+/* The device: OLED eyes, LCD line and LED strip, roughly as on the desk */
+.device {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 20px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #1c1d22, #101114);
+  box-shadow: inset 0 0 0 1px #2a2b31, 0 24px 48px -28px rgb(0 0 0 / 0.5);
+}
+.oled {
+  display: grid;
+  place-items: center;
+  width: min(100%, 240px);
+  aspect-ratio: 2 / 1;
+  border-radius: 8px;
+  background: #050506;
+  box-shadow: inset 0 0 0 2px #23242a;
+}
+.eyes {
+  display: flex;
+  gap: 18%;
+  width: 70%;
+  justify-content: center;
+  animation: glance 7s ease-in-out infinite;
+}
+.eyes i {
+  width: 30%;
+  aspect-ratio: 1 / 1.1;
+  border-radius: 22%;
+  background: #8ad8ff;
+  box-shadow: 0 0 12px rgb(138 216 255 / 0.55);
+  animation: blink 4.5s infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes glance {
+  0%,
+  30%,
+  100% {
+    transform: translateX(0);
+  }
+  38%,
+  52% {
+    transform: translateX(-14%);
+  }
+  60%,
+  74% {
+    transform: translateX(14%);
+  }
+}
+.lcd {
+  width: min(100%, 240px);
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #3b6fd6;
+  color: #e6f0ff;
+  font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.lcd span {
+  display: inline-block;
+  animation: scroll 9s linear infinite;
+}
+@keyframes scroll {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+.strip {
+  display: flex;
+  gap: 8px;
+}
+.strip b {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.35;
+  animation: beat 0.9s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 70ms);
+}
+@keyframes beat {
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--accent);
+  }
+}
+
+/* Smaller builds */
+.grid {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+}
+/* Planned builds look like blueprints: dashed outline on a faint grid */
+.card[data-status="In planning"] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.status {
+  align-self: flex-start;
+  margin: 0 0 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.status[data-status="Built"] {
+  color: #15803d;
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+.status[data-status="In planning"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.feature .status {
+  display: inline-block;
+}
+.card h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0;
+}
+.cardTag {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.cardText {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.card .stack {
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .feature {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,6 +4,7 @@ import RoleTicker from "@/components/RoleTicker";
 import BuildLog from "@/components/BuildLog";
 import MobileCta from "@/components/MobileCta";
 import WorkNav from "@/components/WorkNav";
+import OffTheClock from "@/components/OffTheClock";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import {
   CV_PATH,
@@ -89,11 +90,10 @@ export default function Home() {
                 it.
               </span>
             </h1>
-            <p className={`${s.lede} ${s.heroIn}`} style={delay(700)}>
-              I&rsquo;m an associate product manager at {p.experience[0].company}. I own the ERP platform that runs
-              admissions, fees and hostels across its Kerala centres, and I take problems from the first SQL query to
-              the number that proves the fix worked.
-            </p>
+            <blockquote className={`${s.quote} ${s.heroIn}`} style={delay(700)}>
+              <p>&ldquo;Jack of all trades, master of none, though oftentimes better than a master of one.&rdquo;</p>
+              <footer>Still working on the <em>none</em>.</footer>
+            </blockquote>
             <div className={`${s.ctas} ${s.heroIn}`} style={delay(850)}>
               <a className={s.primary} href={CV_PATH} download data-magnetic>
                 <span>Download CV</span>
@@ -405,6 +405,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Off the clock: hardware and side builds */}
+      <OffTheClock />
 
       {/* Contact */}
       <footer id="contact" className={s.contact} data-spotlight>
