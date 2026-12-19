@@ -92,6 +92,15 @@ export default function Effects() {
     // The stack is only sticky on desktop (home.module.css); elsewhere --cover stays 0.
     const stackMq = matchMedia("(min-width: 769px) and (min-height: 621px)");
     let lastY = scrollY;
+    let lastInput = 0;
+    const markInput = () => {
+      lastInput = performance.now();
+    };
+    const inputEvents = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+    for (const ev of inputEvents) addEventListener(ev, markInput, { passive: true });
+    cleanups.push(() => {
+      for (const ev of inputEvents) removeEventListener(ev, markInput);
+    });
     let ticking = false;
     const onScroll = () => {
       if (ticking) return;
@@ -102,10 +111,17 @@ export default function Effects() {
         const max = root.scrollHeight - innerHeight;
         root.style.setProperty("--scroll", String(max > 0 ? y / max : 0));
         root.style.setProperty("--sy", `${y}px`);
-        if (Math.abs(y - lastY) > 6) {
-          root.dataset.nav = y > lastY && y > 240 ? "hidden" : "shown";
+        // Hide or show the nav only for the reader's own scrolling, with some slack. Layout shifts
+        // (scroll anchoring) and scrolls inside a modal move scrollY a little without a gesture,
+        // and used to flip the nav back and forth every few seconds.
+        if (Math.abs(y - lastY) > 24) {
+          const userScroll = performance.now() - lastInput < 800;
+          if (userScroll && !document.querySelector("dialog[open]")) {
+            root.dataset.nav = y > lastY && y > 240 ? "hidden" : "shown";
+          }
           lastY = y;
         }
+        if (y < 240) root.dataset.nav = "shown";
         for (const el of progressEls) {
           const r = el.getBoundingClientRect();
           // 0 when its top reaches 85% down the viewport; 1 after a further max(height, half a viewport).

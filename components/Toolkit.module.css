@@ -50,16 +50,17 @@
   padding-left: 16px;
   border-left: 1px solid var(--line);
 }
+/* Certificate logos stand on their own, no tile behind them */
 .badge {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 25%);
+  width: 30px;
+  height: 30px;
+}
+.badge svg {
+  width: 26px;
+  height: 26px;
 }
 .certName {
   display: block;
@@ -179,13 +180,18 @@
 
 
 /* ---- Running lines ---- */
+/* The strip is its own tinted band so the lines read as one block */
 .strips {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  gap: 10px;
-  padding: 14px 0;
-  border-block: 1px solid var(--line);
+  gap: 12px;
+  padding: 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 40%),
+    color-mix(in srgb, var(--ink) 4%, var(--bg));
 }
 .strip {
   position: relative;
@@ -285,15 +291,20 @@
   transform: rotate(45deg);
   background: color-mix(in srgb, var(--accent) 70%, transparent);
 }
+/* White tile behind every logo: brand colours stay legible in light and dark */
 .mark {
   display: grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 8%);
+  box-shadow: 0 2px 6px -3px rgb(0 0 0 / 30%);
 }
 .mark svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 .mark .mono {
   font-size: 10px;
@@ -333,6 +344,9 @@
 }
 .sheetInner {
   padding: 22px 24px 26px;
+}
+.sheet {
+  overscroll-behavior: contain;
 }
 .sheetHead {
   display: flex;

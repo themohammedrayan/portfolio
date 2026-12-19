@@ -408,3 +408,8 @@ kbd {
     transition: none;
   }
 }
+
+/* While a modal (skills panel, 3D viewer) is open the page behind it stays put */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

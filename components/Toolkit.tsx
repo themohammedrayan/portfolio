@@ -48,18 +48,13 @@ const ICONS: Record<string, SimpleIcon> = {
 };
 
 const base = (k: string) => k.split(" (")[0].toLowerCase();
-const isDark = (hex: string) => {
-  const n = parseInt(hex, 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 60;
-};
 
 function Mark({ tool }: { tool: string }) {
   const key = base(tool);
   const icon = ICONS[key];
   if (icon) {
-    // Near-black brand colours (Notion, Razorpay) use the ink colour so they show in dark mode.
-    const color = isDark(icon.hex) ? "var(--ink)" : `#${icon.hex}`;
+    // Marks sit on a white tile, so every brand keeps its own colour in both themes.
+    const color = `#${icon.hex}`;
     return (
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style={{ color }}>
         <path d={icon.path} fill="currentColor" />
@@ -72,6 +67,21 @@ function Mark({ tool }: { tool: string }) {
         <rect x="14" y="2" width="6" height="20" rx="1.6" fill="#F2C811" />
         <rect x="8.5" y="7" width="6" height="15" rx="1.6" fill="#E8B10E" />
         <rect x="3" y="12" width="6" height="10" rx="1.6" fill="#C99A0A" />
+      </svg>
+    );
+  if (key === "antigravity")
+    // Antigravity's arch, in Google's four colours (no published icon in simple-icons)
+    return (
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <defs>
+          <linearGradient id="ag-g" x1="0" y1="1" x2="1" y2="1">
+            <stop offset="0" stopColor="#4285F4" />
+            <stop offset="0.38" stopColor="#34A853" />
+            <stop offset="0.66" stopColor="#FBBC05" />
+            <stop offset="1" stopColor="#EA4335" />
+          </linearGradient>
+        </defs>
+        <path d="M4 20.5C4 11 7.6 3.5 12 3.5S20 11 20 20.5" fill="none" stroke="url(#ag-g)" strokeWidth="3.6" strokeLinecap="round" />
       </svg>
     );
   if (key === "rest apis")
