@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CV_PATH, GITHUB } from "@/content/site";
 import { loadProfile } from "@/lib/profile";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
+import MobileMenu from "./MobileMenu";
 import PaletteButton from "./PaletteButton";
 import ThemeToggle from "./ThemeToggle";
 import s from "./Nav.module.css";
@@ -54,6 +55,7 @@ export default function Nav() {
           <a href={CV_PATH} className={s.cv} download data-magnetic>
             CV
           </a>
+          <MobileMenu linkedin={linkedin} github={GITHUB} />
         </div>
       </div>
       <div className={s.progress} aria-hidden="true" />

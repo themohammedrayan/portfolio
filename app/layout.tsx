@@ -46,6 +46,7 @@ const paletteItems: PaletteItem[] = [
   { id: "go-process", label: "How I work", group: "Go to", href: "/#process" },
   { id: "go-experience", label: "Experience", group: "Go to", href: "/#experience" },
   { id: "go-toolkit", label: "Toolkit", group: "Go to", href: "/#toolkit" },
+  { id: "go-off-the-clock", label: "Off the clock (Pixel the DJ)", group: "Go to", href: "/#off-the-clock" },
   { id: "go-contact", label: "Contact", group: "Go to", href: "/#contact" },
   { id: "email", label: "Copy email address", group: "Actions", hint: p.contact.email, action: "copy-email", shortcut: "e" },
   { id: "cv", label: "Download CV (PDF)", group: "Actions", href: CV_PATH, download: true, shortcut: "c" },

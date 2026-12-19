@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pixel the DJ in 3D</title>
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/lab/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lab/lab.css">
+<script>addEventListener("keydown",function(e){if(e.key==="Escape"&&parent!==window)parent.postMessage("lab:close",location.origin)})</script>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="cv" aria-label="3D model of Pixel the DJ. Drag to rotate, pinch to zoom, tap a part to name it."></canvas>
+  <div class="chip" id="chip">Drag to turn it, tap a part to name it</div>
+</div>
+<div class="ctl">
+  <div class="seg" role="group" aria-label="Mode"><button id="bIdle" aria-pressed="true">Hanging out</button><button id="bMusic" aria-pressed="false">Music on</button></div>
+  <div class="seg" role="group" aria-label="Action"><button id="bPet">Pet it</button></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const chip=document.getElementById('chip'),cv=document.getElementById('cv'),fig=document.getElementById('stage');
+if(!window.THREE||!THREE.OrbitControls){const f=document.createElement('div');f.className='fail';f.textContent="The 3D viewer couldn't load. Check your connection and try again.";fig.append(f);chip.remove();}
+else{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,1,3000);
+const RD=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+RD.setPixelRatio(Math.min(devicePixelRatio,2));RD.outputEncoding=THREE.sRGBEncoding;
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=140;ctl.maxDistance=700;ctl.maxPolarAngle=Math.PI*.49;
+S.add(new THREE.HemisphereLight(0xffffff,0x3a3e44,.85));
+const d1=new THREE.DirectionalLight(0xffffff,.85);d1.position.set(120,260,200);S.add(d1);
+const d2=new THREE.DirectionalLight(0xffd2b0,.3);d2.position.set(-200,80,-160);S.add(d2);
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.08},o||{}));
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+const parts=[];
+function add(g,geo,m,name,x,y,z){const me=new THREE.Mesh(geo,m);me.position.set(x,y,z);me.userData.name=name;g.add(me);parts.push(me);return me}
+const root=new THREE.Group();S.add(root);
+
+/* base: a wooden desk plank with the breadboard on it */
+add(root,box(190,8,120),M(0xc89a68,{roughness:.8}),"Base",0,4,0);
+const bb=M(0xf1efe8,{roughness:.9});
+add(root,box(165,9,55),bb,"Breadboard",0,12.5,-22);
+for(let r=0;r<2;r++)add(root,box(160,.3,2),M(r?0x2a62c9:0xd23b2f),"Breadboard",0,17.2,-22+(r?24:-24));
+/* ESP32 dev board */
+add(root,box(52,1.6,28),M(0x1d1f22),"ESP32 board",-45,18,-22);
+add(root,box(18,3,25),M(0xb7bcc2,{metalness:.8,roughness:.3}),"ESP32 module",-58,20.2,-22);
+add(root,box(7,3,8),M(0x9aa0a6,{metalness:.7}),"USB port",-74,19.5,-22);
+const led=add(root,box(2,1,2),M(0x3080ff,{emissive:0x3080ff,emissiveIntensity:.9}),"Status light",-30,19.2,-14);
+/* sensors on the breadboard */
+add(root,box(16,7,12),M(0x2c7fd8),"Temperature and humidity sensor",8,20.5,-34);
+const pir=add(root,new THREE.SphereGeometry(10,24,16,0,Math.PI*2,0,Math.PI/2),M(0xf5f5f2,{roughness:.35,transparent:true,opacity:.9}),"Motion sensor",34,17,-22);
+add(root,box(24,2,24),M(0x2a7a44),"Motion sensor",34,16.8,-22);
+add(root,new THREE.CylinderGeometry(2.5,2.5,1.5,16),M(0xd88a4a),"Light sensor",56,18,-34);
+add(root,new THREE.CylinderGeometry(6,6,6,24),M(0x151515),"Buzzer",58,20,-12);
+add(root,new THREE.CylinderGeometry(9,9,1.4,32),M(0xc9a24a,{metalness:.85,roughness:.3}),"Touch pad (tap, double-tap, hold to pet)",70,8.8,38);
+/* jumper wires */
+const wireC=[0xe8590c,0x2f6fd6,0x2aa15a,0xd8b52c,0x8a4fd0];
+[[-26,-28,8,-34,30],[-26,-24,34,-30,34],[-26,-20,56,-34,38],[-26,-16,58,-12,30],[-26,-12,40,18,40],[-34,-10,-30,24,36],[-20,-10,-62,50,30]].forEach(([x,z,tx,tz,hy],i)=>{
+  const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(x,18,z),new THREE.Vector3(x+(tx-x)*.3,hy,z+(tz-z)*.3),new THREE.Vector3(x+(tx-x)*.7,hy,z+(tz-z)*.7),new THREE.Vector3(tx,tz>40?9:18,tz)]);
+  add(root,new THREE.TubeGeometry(curve,24,.8,6),M(wireC[i%5]),"Jumper wire",0,0,0)});
+/* LED strip along the front edge */
+const leds=[];
+add(root,box(150,1.2,8),M(0xf4f4f0),"LED strip",0,8.6,54);
+for(let i=0;i<10;i++){const m=new THREE.MeshStandardMaterial({color:0x222222,emissive:0xff7d4d,emissiveIntensity:.6});leds.push(add(root,box(5,1.6,5),m,"LED strip",-67.5+i*15,9.6,54))}
+/* LCD on a stand */
+const lcdG=new THREE.Group();lcdG.position.set(-30,8,30);lcdG.rotation.x=-.32;root.add(lcdG);
+add(lcdG,box(80,36,2),M(0x2a7a44),"Character LCD",0,22,0);
+add(lcdG,box(72,26,3),M(0x2b3440),"Character LCD",0,22,.6);
+const lc=document.createElement('canvas');lc.width=512;lc.height=160;const lx=lc.getContext('2d');
+const ltex=new THREE.CanvasTexture(lc);ltex.encoding=THREE.sRGBEncoding;
+const lcdScr=add(lcdG,new THREE.PlaneGeometry(64,20),new THREE.MeshBasicMaterial({map:ltex}),"Character LCD",0,22,2.2);
+add(lcdG,box(6,22,6),M(0x8b8f94,{metalness:.6}),"Stand",0,6,-4);
+/* servo + neck + OLED head */
+add(root,box(23,13,23),M(0x2f6fd6),"Servo (turns the head)",40,23,24);
+add(root,new THREE.CylinderGeometry(3,3,4,16),M(0xffffff),"Servo (turns the head)",40,31.5,24);
+const head=new THREE.Group();head.position.set(40,33,24);root.add(head);
+add(head,box(6,18,6),M(0xc3cbc4),"Neck",0,9,0);
+add(head,box(40,30,14),M(0xe9e6de,{roughness:.6}),"Head",0,33,0);
+add(head,box(34,22,1),M(0x0d0f12,{roughness:.2,metalness:.2}),"OLED face",0,33,7.2);
+const oc=document.createElement('canvas');oc.width=256;oc.height=128;const ox=oc.getContext('2d');
+const otex=new THREE.CanvasTexture(oc);otex.magFilter=THREE.NearestFilter;
+const face=add(head,new THREE.PlaneGeometry(30,15),new THREE.MeshBasicMaterial({map:otex}),"OLED face",0,33,7.8);
+[-1,1].forEach(s=>add(head,box(4,8,8),M(0xe8590c),"Ear",s*21.5,38,0));
+
+/* state */
+let music=false,petT=-1e9,lastTouch=-1e9,lookX=0,lookY=0,nextLook=0,beat=0;
+const $=id=>document.getElementById(id);
+const setP=on=>{music=on;$('bMusic').setAttribute('aria-pressed',on);$('bIdle').setAttribute('aria-pressed',!on)};
+$('bIdle').onclick=()=>setP(false);$('bMusic').onclick=()=>setP(true);
+$('bPet').onclick=()=>{petT=performance.now();chip.textContent="";const b=document.createElement('b');b.textContent="Purr";chip.append(b)};
+
+/* art for music mode: a small dithered "album cover" */
+const art=document.createElement('canvas');art.width=64;art.height=64;const ax=art.getContext('2d');
+(()=>{const g=ax.createRadialGradient(22,24,4,32,32,40);g.addColorStop(0,'#fff');g.addColorStop(.5,'#777');g.addColorStop(1,'#000');ax.fillStyle=g;ax.fillRect(0,0,64,64);
+const d=ax.getImageData(0,0,64,64),B=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+for(let y=0;y<64;y++)for(let x=0;x<64;x++){const i=(y*64+x)*4,v=d.data[i]>(B[y%4][x%4]+.5)*16?255:0;d.data[i]=d.data[i+1]=d.data[i+2]=v}ax.putImageData(d,0,0)})();
+
+function drawFace(now){
+  ox.fillStyle='#000';ox.fillRect(0,0,256,128);ox.fillStyle='#ffb36b';
+  if(music){ox.imageSmoothingEnabled=false;ox.drawImage(art,96,32,64,64);
+    for(let i=0;i<4;i++){const h=10+Math.abs(Math.sin(now/180+i*1.3))*36*(.5+beat*.5);ox.fillRect(18+i*14,110-h,9,h);ox.fillRect(186+i*14,110-h,9,h)}return}
+  const pet=now-petT<2200;
+  if(now>nextLook){lookX=(Math.random()-.5)*36;lookY=(Math.random()-.5)*16;nextLook=now+900+Math.random()*1800}
+  const blink=(now%3800)<130;
+  [72,184].forEach(cx=>{const x=cx+lookX,y=64+lookY;
+    if(pet){ox.lineWidth=10;ox.strokeStyle='#ffb36b';ox.beginPath();ox.arc(x,y+10,22,Math.PI*1.1,Math.PI*1.9);ox.stroke();return}
+    const h=blink?6:58;ox.beginPath();if(ox.roundRect)ox.roundRect(x-24,y-h/2,48,h,14);else ox.rect(x-24,y-h/2,48,h);ox.fill()});
+}
+function drawLcd(now){
+  lx.fillStyle='#7fb3e6';lx.fillRect(0,0,512,160);lx.fillStyle='#0d2a4a';lx.font='bold 46px ui-monospace,Menlo,monospace';
+  if(music){lx.fillText('\u266A now playing',18,64);lx.fillText((now/400|0)%2?'dancing...':'dancing.',18,128)}
+  else if(now-petT<2200){lx.fillText('purr...',18,64);lx.fillText('more pets pls',18,128)}
+  else{lx.fillText('hi rayan!',18,64);lx.fillText('mood: happy',18,128)}
+}
+const home=()=>{const n=cam.aspect<.9?1.6:1;cam.position.set(170*n,150*n,260*n);ctl.target.set(0,30,10);ctl.update()};
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];lastTouch=performance.now()});
+cv.addEventListener('pointerup',e=>{lastTouch=performance.now();if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam);const hit=ray.intersectObjects(parts)[0];chip.textContent="";if(hit){const b=document.createElement('b');b.textContent=hit.object.userData.name;chip.append(b);if(/Touch|Head|OLED/.test(hit.object.userData.name))petT=performance.now()}else chip.textContent="Drag to turn it, tap a part to name it"});
+let homed=false;
+const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;RD.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!homed){homed=true;home()}};
+new ResizeObserver(size).observe(fig);size();
+let frameN=0,yaw=0;
+const loop=now=>{
+  const bpm=118,ph=(now/60000*bpm)%1;beat=music?Math.pow(1-ph,3):0;
+  let target=music?Math.sin(now/60000*bpm*Math.PI)*.45:(now-petT<2200?Math.sin(now/90)*.12:lookX/36*.5);
+  if(reduce)target=0;
+  yaw+=(target-yaw)*.12;head.rotation.y=yaw;head.rotation.z=music&&!reduce?Math.sin(now/60000*bpm*Math.PI*2)*.05:0;
+  const col=new THREE.Color(music?0xff3fa4:0xff7d4d);
+  leds.forEach((l,i)=>{l.material.emissive.copy(music?col.clone().offsetHSL((i/10)*.4,0,0):col);l.material.emissiveIntensity=music?.25+beat*1.2:.35+.15*Math.sin(now/900+i*.5)});
+  led.material.emissiveIntensity=(now%1000)<500?1:.2;
+  if(frameN++%2===0){drawFace(now);otex.needsUpdate=true;drawLcd(now);ltex.needsUpdate=true}
+  ctl.autoRotate=!reduce&&now-lastTouch>4000;ctl.autoRotateSpeed=.5;
+  ctl.update();RD.render(S,cam);requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

@@ -42,6 +42,11 @@ describe("built site", () => {
 });
 
 describe("fact-check helpers", () => {
+  it("ignores digits that are part of a name, not a figure", () => {
+    expect(unknownNumbers("Built on an ESP32 with an SSD1306 OLED", new Set())).toEqual([]);
+    expect(unknownNumbers("₹9 Cr+ and ~7% and Top 8", new Set())).toEqual(["9", "7", "8"]);
+  });
+
   it("skips live-data sections but nothing else", () => {
     const html = `<p>Rs 4 Cr+</p><section data-live-data="github-contributions"><b>1,234</b> contributions</section><p>9 days</p>`;
     expect(visibleText(html)).not.toContain("1,234");

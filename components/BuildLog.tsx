@@ -47,7 +47,7 @@ export default async function BuildLog() {
         <div>
           <p className={s.label}>Build log</p>
           <h2 id="build-log-title" className={s.h2}>
-            I ship outside work hours too.
+            A year of building, on GitHub.
           </h2>
         </div>
         <p className={s.total}>

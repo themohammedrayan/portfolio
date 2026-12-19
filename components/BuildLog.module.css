@@ -1,5 +1,7 @@
+/* Sits right above Selected work, whose own top padding provides the gap. */
 .section {
-  padding-block: clamp(56px, 8vw, 96px);
+  padding-top: clamp(56px, 8vw, 96px);
+  padding-bottom: 0;
 }
 .head {
   display: flex;

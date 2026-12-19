@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Slider cyberdeck in 3D</title>
+<script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/lab/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lab/lab.css">
+<script>addEventListener("keydown",function(e){if(e.key==="Escape"&&parent!==window)parent.postMessage("lab:close",location.origin)})</script>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="cv" aria-label="3D model of the slider cyberdeck. Drag to rotate, pinch to zoom, tap a part to name it."></canvas>
+  <div class="chip" id="chip">Drag to turn it, tap a part to name it</div>
+</div>
+<div class="ctl">
+  <div class="seg" role="group" aria-label="Slider"><button id="bClosed" aria-pressed="false">Closed</button><button id="bOpen" aria-pressed="true">Open</button></div>
+  <div class="seg" role="group" aria-label="Assembly"><button id="bAsm" aria-pressed="true">Assembled</button><button id="bExp" aria-pressed="false">Exploded</button></div>
+  <div class="seg" role="group" aria-label="Shell"><button id="bSolid" aria-pressed="true">Solid</button><button id="bXray" aria-pressed="false">X-ray</button></div>
+  <div class="seg" role="group" aria-label="Backpack module"><button id="bNoMod" aria-pressed="true">Bare</button><button id="bMod" aria-pressed="false">With backpack</button></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const chip=document.getElementById('chip'),cv=document.getElementById('cv'),fig=document.getElementById('stage');
+if(!window.THREE||!THREE.OrbitControls){const f=document.createElement('div');f.className='fail';f.textContent="The 3D viewer couldn't load. Check your connection and try again.";fig.append(f);chip.remove();}
+else{
+const W=163.4,H=78.1,TT=14.2,TB=7.5,GAP=0.3,SL=45,R=6,T=22;
+const SCR={w:144.1,h:66.5},PAN={w:148,h:70.5};
+const PY=TB+GAP+TT/2;
+const KB=[];
+const rowsL=[["Q","W","E","R","T"],["A","S","D","F","G"],["Z","X","C","V","B"],["Shift","Ctrl","Alt",["Space",2]]];
+const rowsR=[["Y","U","I","O","P"],["H","J","K","L","Backspace"],["N","M","Comma","Period","Enter"],[["Space",2],"Fn","Tab","Esc"]];
+const kp=(rows,x0)=>rows.forEach((r,ri)=>{let c=0;r.forEach(k=>{const [t,w]=Array.isArray(k)?k:[k,1];KB.push({t,x:x0+c*10.4,y:81.5+ri*9.6,w:w*10.4-1,h:8.2});c+=w})});
+kp(rowsL,26);kp(rowsR,86);
+const PAD={x:13,y:100.3,r:7.5},FB={x:150.4,y:100.3};
+const FBP=[[0,-6],[6,0],[0,6],[-6,0]];
+const PORTS=[{x:36,w:8.9,h:3.2,n:"USB-C port"},{x:50.8,w:8.9,h:3.2,n:"USB-C port"},{x:70,w:8.9,h:3.2,n:"USB-C port"},{x:88,w:13.1,h:5.1,n:"USB-A port"}];
+
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,1,4000);
+const RD=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+RD.setPixelRatio(Math.min(devicePixelRatio,2));RD.outputEncoding=THREE.sRGBEncoding;
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=120;ctl.maxDistance=800;
+S.add(new THREE.HemisphereLight(0xffffff,0x3a3e44,.85));
+const d1=new THREE.DirectionalLight(0xffffff,.9);d1.position.set(120,260,180);S.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,.35);d2.position.set(-200,60,-160);S.add(d2);
+const d3=new THREE.DirectionalLight(0xffffff,.3);d3.position.set(0,-200,60);S.add(d3);
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.1},o||{}));
+const shellT=M(0x2b2e33,{roughness:.45,metalness:.35,transparent:true}),shellB=M(0x3a3e44,{roughness:.5,metalness:.3,transparent:true});
+const mk={key:M(0x1b1d20,{roughness:.75}),acc:M(0xe0533d,{roughness:.4}),alu:M(0xbfc4ca,{metalness:.8,roughness:.32}),pcb:M(0x1f5a4c),cm5:M(0x2f7a5e),soc:M(0xc9ccd0,{metalness:.7,roughness:.3}),chipb:M(0x111214),batt:M(0x8fa3b8,{metalness:.45,roughness:.4}),port:M(0x050506),glass:M(0x0b0d10,{roughness:.12,metalness:.25}),spk:M(0x5a6068),pad:M(0x7b8794),gold:M(0xc9a24a,{metalness:.85,roughness:.3}),flex:M(0xc98a2b,{roughness:.6}),rail:M(0xd7dbe0,{metalness:.9,roughness:.25})};
+const parts=[];
+function add(g,geo,m,name,x,y,z,ex){const me=new THREE.Mesh(geo,m);me.position.set(x,y,z);me.userData={name,y0:y,ex:ex||0};g.add(me);parts.push(me);return me}
+const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+function rbox(w,d,h,r){const b=.8,s=new THREE.Shape(),x=w/2-b,y=d/2-b,rr=r-b;s.moveTo(-x+rr,-y);s.lineTo(x-rr,-y);s.quadraticCurveTo(x,-y,x,-y+rr);s.lineTo(x,y-rr);s.quadraticCurveTo(x,y,x-rr,y);s.lineTo(-x+rr,y);s.quadraticCurveTo(-x,y,-x,y-rr);s.lineTo(-x,-y+rr);s.quadraticCurveTo(-x,-y,-x+rr,-y);const g=new THREE.ExtrudeGeometry(s,{depth:h-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,b,0);return g}
+const top=new THREE.Group(),bot=new THREE.Group();S.add(top,bot);
+const Y0=TB+GAP,zF=-H/2;
+/* screen slab */
+add(top,rbox(W,H,TT,R),shellT,"Screen slab",0,Y0,0,0);
+add(top,box(PAN.w,2.5,PAN.h),mk.glass,"Display",0,T-1.22,0,46);
+const tc=document.createElement('canvas');tc.width=1024;tc.height=472;const c=tc.getContext('2d');
+c.fillStyle="#0b0d10";c.fillRect(0,0,1024,472);c.font="34px ui-monospace,Menlo,monospace";
+[["rayan@deck:~$ ","whoami"],["","jack of all trades"],["","master of none (yet)"],["",""],["rayan@deck:~$ ","_"]].forEach(([p,t],i)=>{c.fillStyle="#ff7a63";c.fillText(p,40,80+i*72);c.fillStyle="#dfe6e2";c.fillText(t,40+c.measureText(p).width,80+i*72)});
+const tex=new THREE.CanvasTexture(tc);tex.encoding=THREE.sRGBEncoding;
+const scr=add(top,new THREE.PlaneGeometry(SCR.w,SCR.h),new THREE.MeshBasicMaterial({map:tex}),"Display",0,T+.04,0,46);scr.rotation.x=-Math.PI/2;
+add(top,box(150,1.8,70),mk.alu,"Aluminium heat spreader",0,17.9,0,36);
+add(top,box(24,.5,24),mk.pad,"Thermal pad",39,16.75,1,26);
+add(top,box(20,3.5,20),M(0x3c4148),"Blower fan",62,13.55,-26,18);
+add(top,new THREE.CylinderGeometry(7,7,.4,28),M(0x23262a),"Blower fan",62,15.45,-26,18);
+add(top,box(78,1,10),mk.pcb,"Port board",-8.7,PY-3.2,zF+6.5,6);
+add(top,box(6,1,6),mk.chipb,"USB hub chip",10,PY-2.2,zF+7,6);
+[[64,20],[64,25]].forEach(([x,z])=>add(top,box(3,1,3),mk.chipb,"Speaker amp",x,11.95,z,8));
+add(top,new THREE.CylinderGeometry(4,4,2.7,24),M(0x9aa3ad,{metalness:.6}),"Vibration motor",74,10.2,31,10);
+add(top,box(3,1,3),mk.chipb,"Open/closed sensor",-66,8.3,-34,4);
+[[-72,-34],[-72,11]].forEach(([x,z])=>add(top,box(5,.6,5),mk.alu,"Magnetic detent",x,8.1,z,4));
+add(top,box(68,1,52),mk.pcb,"Carrier board",35,11.3,3,8);
+add(top,box(22,1.5,30),M(0x22303d),"NVMe SSD",48,10,8,3);
+[-9,15].forEach(z=>add(top,box(35,1.5,5),mk.chipb,"Board-to-board connector",35,12.55,z,14));
+add(top,box(55,1.2,40),mk.cm5,"Raspberry Pi Compute Module",35,13.9,3,14);
+add(top,box(15,2,15),mk.soc,"Processor",39,15.5,1,14);
+add(top,box(12,1,10),mk.chipb,"Memory",22,15,11,14);
+add(top,box(11,1,9),mk.chipb,"Storage chip",22,15,-7,14);
+add(top,box(80,7.5,60),mk.batt,"Battery",-40,12.55,0,10);
+[-1,1].forEach(s=>add(top,box(10,4,16),mk.spk,"Speaker",s*75.5,Y0+3.5,14,10));
+PORTS.forEach(p=>add(top,box(p.w,p.h,2),mk.port,p.n,p.x+p.w/2-W/2,PY,zF+.7,0));
+[18,W-18].forEach((x,i)=>add(top,box(24,3.8,6),mk.key,i?"Right shoulder button":"Left shoulder button",x-W/2,T-3.1,zF+1.6,0));
+for(let i=0;i<5;i++)add(top,box(1.2,3,1.6),mk.port,"Fan exhaust",W/2-.4,PY,zF+6+i*3.2+1.6,0);
+const camM=add(top,new THREE.CylinderGeometry(2.2,2.2,1.4,24),M(0x0d1220,{roughness:.1,metalness:.4}),"Camera",114-W/2,PY,zF+.4,0);camM.rotation.x=Math.PI/2;
+add(top,box(11,5,.5),M(0xd9dde2,{roughness:.8}),"Antenna window",124.5-W/2,PY,zF+.05,0);
+add(top,box(10,4,.3),M(0xc98a2b),"Wi-Fi and Bluetooth antenna",124.5-W/2,PY,zF+1.2,6);
+for(let i=0;i<6;i++)add(top,box(1.2,3,1.4),mk.port,"Air intake",-W/2+.4,PY,zF+40+i*3.33+1.6,0);
+add(top,box(1.6,3.2,10),mk.key,"Power button",W/2+.3,PY,zF+33,0);
+add(top,box(1.6,3.2,20),mk.key,"Volume rocker",W/2+.3,PY,zF+54,0);
+/* keyboard slab */
+add(bot,rbox(W,H,6.3,R),shellB,"Keyboard slab",0,0,0,0);
+[-1,1].forEach(s=>add(bot,box(4,1.2,H-4),mk.rail,"Slide rail",s*(W/2-3.2),6.9,0,0));
+add(bot,box(150,.8,72),mk.pcb,"Keyboard board",0,2.0,0,0);
+add(bot,box(22,.15,46),mk.flex,"Flex cable across the slide",20,6.1,-4,0);
+add(bot,new THREE.CylinderGeometry(2.5,2.5,1.2,20),mk.chipb,"Slide magnet",-72,6.6,-34,0);
+const kz=y=>y-H/2-SL;
+KB.forEach(k=>add(bot,box(k.w,1.1,k.h),mk.key,k.t==="Space"?"Space bar":"Key: "+k.t,k.x+k.w/2-W/2,6.85,kz(k.y+k.h/2),0));
+add(bot,new THREE.CylinderGeometry(PAD.r,PAD.r,.5,40),mk.key,"Circle pad",PAD.x-W/2,6.55,kz(PAD.y),0);
+add(bot,new THREE.CylinderGeometry(PAD.r*.62,PAD.r*.62,1,40),mk.spk,"Circle pad",PAD.x-W/2,6.9,kz(PAD.y),0);
+FBP.forEach(([dx,dy])=>add(bot,new THREE.CylinderGeometry(2.6,2.6,1,24),mk.acc,"Face button",FB.x+dx-W/2,6.8,kz(FB.y+dy),0));
+add(bot,box(34,.6,7),mk.gold,"Module connector",0,-.25,zF+14,0);
+[-24,24].forEach(x=>add(bot,new THREE.CylinderGeometry(3,3,.4,24),mk.chipb,"Alignment magnet",x,-.15,zF+14,0));
+[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>add(bot,box(12,.6,4),mk.key,"Rubber foot",a*(W/2-12),-.25,b*(H/2-8),0));
+/* backpack module */
+const bp=new THREE.Group();bot.add(bp);bp.visible=false;
+const bpShell=M(0x4d5560,{roughness:.5,metalness:.2,transparent:true});
+add(bp,rbox(W,H,10,R),bpShell,"Backpack module",0,-10.6,0,-16);
+add(bp,box(30,2.4,52),M(0x2b6f8f),"Cellular modem",30,-4.6,0,-16);
+add(bp,box(34,1,56),mk.alu,"Modem heat plate",30,-6.3,0,-16);
+add(bp,box(80,5.5,60),mk.batt,"Backpack battery",-38,-6.3,0,-16);
+add(bp,box(15,1.2,12),mk.gold,"SIM slot",62,-3.4,-26,-16);
+[[-W/2+2,-30],[-W/2+2,30],[W/2-2,-30],[W/2-2,30]].forEach(([x,z])=>add(bp,box(1,6,22),M(0xc98a2b),"Antenna",x,-5.6,z,-16));
+/* state */
+let slide=SL,slideT=SL,ex=0,exT=0,xray=false,lastTouch=-1e9;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const setP=(a,b,on)=>{a.setAttribute('aria-pressed',on);b.setAttribute('aria-pressed',!on)};
+$('bOpen').onclick=()=>{slideT=SL;setP($('bOpen'),$('bClosed'),true)};
+$('bClosed').onclick=()=>{slideT=0;setP($('bOpen'),$('bClosed'),false)};
+$('bExp').onclick=()=>{exT=1;setP($('bExp'),$('bAsm'),true)};
+$('bAsm').onclick=()=>{exT=0;setP($('bExp'),$('bAsm'),false)};
+$('bXray').onclick=()=>{xray=true;setP($('bXray'),$('bSolid'),true)};
+$('bSolid').onclick=()=>{xray=false;setP($('bXray'),$('bSolid'),false)};
+$('bMod').onclick=()=>{bp.visible=true;setP($('bMod'),$('bNoMod'),true)};
+$('bNoMod').onclick=()=>{bp.visible=false;setP($('bMod'),$('bNoMod'),false)};
+const home=()=>{const narrow=cam.aspect<.9?1.55:1;cam.position.set(160*narrow,170*narrow,240*narrow);ctl.target.set(0,6,22);ctl.update()};
+/* tap to identify */
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];lastTouch=performance.now()});
+cv.addEventListener('pointerup',e=>{lastTouch=performance.now();if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=cv.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,cam);const ghost=xray||ex>.05;const hit=ray.intersectObjects(parts).find(h=>h.object.parent.visible&&!(ghost&&[shellT,shellB,bpShell].includes(h.object.material)));chip.textContent="";if(hit){const b=document.createElement('b');b.textContent=hit.object.userData.name;chip.append(b)}else chip.textContent="Drag to turn it, tap a part to name it"});
+let homed=false;
+const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;RD.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!homed){homed=true;home()}};
+new ResizeObserver(size).observe(fig);size();
+const loop=now=>{slide+=reduce?(slideT-slide):(slideT-slide)*.12;ex+=reduce?(exT-ex):(exT-ex)*.1;bot.position.z=slide;
+  parts.forEach(p=>{if(p.userData.ex)p.position.y=p.userData.y0+p.userData.ex*ex});
+  const g=xray||ex>.05;[shellT,shellB,bpShell].forEach(m=>{m.opacity=g?.14:1;m.depthWrite=!g});
+  ctl.autoRotate=!reduce&&now-lastTouch>4000;ctl.autoRotateSpeed=.6;
+  ctl.update();RD.render(S,cam);requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
