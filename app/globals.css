@@ -88,11 +88,21 @@ a {
 .wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--gutter);
+  padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left));
 }
 
 .num {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .skip {
@@ -108,22 +118,30 @@ a {
   padding: 8px 12px;
 }
 
-/* Scroll reveal: content is visible by default; JS opts the page in. */
+/* Scroll reveal: content is visible by default; JS opts the page in.
+   Phones get a short fade with no blur (blur is costly and reads as empty space to a fast
+   scroller); larger screens keep the slower blur-in. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  filter: blur(4px);
+  transform: translateY(12px);
   transition:
-    opacity 0.8s ease var(--d, 0ms),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
-    filter 0.8s ease var(--d, 0ms);
+    opacity 0.3s ease min(var(--d, 0ms), 150ms),
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) min(var(--d, 0ms), 150ms);
 }
-.js [data-reveal].in {
-  filter: none;
+@media (min-width: 769px) {
+  .js [data-reveal] {
+    transform: translateY(22px);
+    filter: blur(4px);
+    transition:
+      opacity 0.8s ease var(--d, 0ms),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+      filter 0.8s ease var(--d, 0ms);
+  }
 }
 .js [data-reveal].in {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 kbd {
@@ -160,9 +178,66 @@ kbd {
 .kbdBtn kbd {
   cursor: pointer;
 }
-@media (hover: none) {
-  .kbdBtn {
-    display: none;
+/* Keyboard-only affordances (⌘K, shortcut hints) are hidden on touch devices. */
+.touch-only {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .kbdBtn,
+  .desktop-only,
+  .hover-only {
+    display: none !important;
+  }
+  .touch-only {
+    display: inline;
+  }
+}
+
+/* Phone-only bottom bar (MobileCta) */
+.mobile-cta {
+  display: none;
+}
+@media (max-width: 768px) {
+  .mobile-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    gap: 10px;
+    padding: 10px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-top: 1px solid var(--line);
+    transform: translateY(110%);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .mobile-cta[data-show="true"] {
+    transform: none;
+  }
+  .mobile-cta a {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .mobile-cta-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .mobile-cta-secondary {
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  html[data-cta] .toast {
+    bottom: calc(84px + env(safe-area-inset-bottom));
   }
 }
 

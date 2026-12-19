@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { imageSize } from "@/lib/image-size";
 import { notFound } from "next/navigation";
 import { CV_PATH, GITHUB, caseStudies } from "@/content/site";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
@@ -97,7 +98,7 @@ export default async function CaseStudyPage({ params }: Params) {
                 <i />
                 {g.url ? <em>{g.url}</em> : null}
               </span>
-              <img src={g.src} alt={g.alt} loading="lazy" decoding="async" />
+              <img src={g.src} alt={g.alt} {...imageSize(g.src)} loading="lazy" decoding="async" />
               {g.caption ? <figcaption>{g.caption}</figcaption> : null}
             </figure>
           ))}

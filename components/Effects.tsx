@@ -58,7 +58,9 @@ export default function Effects() {
           io.unobserve(el);
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+      // threshold 0: a card taller than the screen reveals as soon as its top edge is in,
+      // not once 10% of its height is (which left blank space for fast scrollers).
+      { rootMargin: "0px 0px -5% 0px", threshold: 0 },
     );
     document.querySelectorAll("[data-reveal]:not(.in), [data-count]").forEach((el) => io.observe(el));
     cleanups.push(() => io.disconnect());
@@ -87,6 +89,8 @@ export default function Effects() {
     // Scroll-linked values
     const progressEls = Array.from(document.querySelectorAll<HTMLElement>("[data-progress]"));
     const stackEls = Array.from(document.querySelectorAll<HTMLElement>("[data-stack]"));
+    // The stack is only sticky on desktop (home.module.css); elsewhere --cover stays 0.
+    const stackMq = matchMedia("(min-width: 769px) and (min-height: 621px)");
     let lastY = scrollY;
     let ticking = false;
     const onScroll = () => {
@@ -115,7 +119,7 @@ export default function Effects() {
           const el = stackEls[i];
           const next = stackEls[i + 1];
           let cover = 0;
-          if (next && next.parentElement === el.parentElement) {
+          if (stackMq.matches && next && next.parentElement === el.parentElement) {
             const r = el.getBoundingClientRect();
             const nr = next.getBoundingClientRect();
             cover = Math.min(1, Math.max(0, (r.bottom - nr.top) / r.height));

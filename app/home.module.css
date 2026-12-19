@@ -99,36 +99,6 @@
   }
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 20px;
-  padding: 6px 14px 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg-raised) 80%, transparent);
-  backdrop-filter: blur(8px);
-  font-size: 14px;
-  color: var(--ink-2);
-}
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22a35a;
-  animation: pulse 2.4s infinite;
-}
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(34 163 90 / 55%);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 9px rgb(34 163 90 / 0%);
-  }
-}
-
 .whoami {
   margin: 0 0 18px;
   font-size: 16px;
@@ -406,11 +376,22 @@
   }
 }
 
-.hideSm {
+/* Hero entrance: a CSS animation rather than the JS scroll reveal, so the intro paints with
+   the first frame instead of waiting for hydration (it is the page's LCP element). */
+.heroIn {
+  animation: heroIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
 }
-@media (max-width: 560px) {
-  .hideSm {
-    display: none;
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-width: 768px) {
+  .heroIn {
+    animation-duration: 0.4s;
+    animation-delay: min(var(--d, 0ms), 250ms);
   }
 }
 
@@ -601,6 +582,51 @@
 .card:hover .cardTitle {
   color: var(--accent);
 }
+/* The title link stretches over the whole card, so the card stays one big click target while
+   other links inside it (cardExt) remain separately clickable. */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+.cardLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.cardLink:focus-visible {
+  outline: none;
+}
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.cardExt {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.cardExt:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
 .cardText {
   margin: 0;
   color: var(--ink-2);
@@ -713,6 +739,7 @@
 .shot img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
@@ -731,12 +758,20 @@
 .card:hover .arrow {
   transform: translateX(6px);
 }
-@media (max-width: 760px) {
+@media (max-width: 768px) {
+  /* Phones: cards are taller than the viewport, so a sticky stack would slide the next card
+     over this one's screenshot. Plain vertical list instead; the stack stays on desktop. */
   .stack {
     gap: 20px;
   }
   .stackItem {
-    top: calc(72px + var(--i) * 10px);
+    position: relative;
+    top: auto;
+    transform: none;
+    will-change: auto;
+  }
+  .card::after {
+    display: none;
   }
   .card {
     grid-template-columns: 1fr;
@@ -977,9 +1012,56 @@
   margin: 0;
   letter-spacing: -0.01em;
 }
-.company {
-  margin: 4px 0 16px;
+/* Titles held at the company, newest first, joined by a short rail (a promotion). */
+.positions {
+  list-style: none;
+  margin: 10px 0 18px;
+  padding: 0;
+}
+.positions li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 4px 0 4px 18px;
   color: var(--ink-2);
+  font-size: 15px;
+}
+.positions li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.95em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-3);
+  background: var(--bg);
+}
+/* Rail from this dot down to the next one, whatever the row's height. */
+.positions li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: calc(0.95em + 8px);
+  bottom: -0.95em;
+  width: 2px;
+  background: var(--line);
+}
+.positions .posCurrent::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.posTitle {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 17px;
+}
+.positions li > .num {
+  font-size: 14px;
+  color: var(--ink-3);
 }
 .bullets {
   margin: 0;
@@ -1092,6 +1174,12 @@
 .certs span {
   color: var(--ink-3);
 }
+.certs b {
+  color: var(--accent);
+}
+.tools h3.awardsHead {
+  margin-top: 28px;
+}
 @media (max-width: 900px) {
   .tools {
     grid-template-columns: 1fr;
@@ -1179,6 +1267,12 @@
     background-position: 300% 0;
   }
 }
+/* Availability, moved here from the hero so it doesn't read as an "open to work" badge. */
+.openTo {
+  margin: -28px 0 40px;
+  font-size: 16px;
+  opacity: 0.75;
+}
 .contactList {
   list-style: none;
   padding: 0;
@@ -1223,6 +1317,11 @@
 }
 .keys {
   margin-top: 10px;
+}
+@media (hover: none), (pointer: coarse) {
+  .iconBtn::after {
+    display: none;
+  }
 }
 .fine kbd {
   background: #1d1e23;

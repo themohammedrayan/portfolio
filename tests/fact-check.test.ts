@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { allowedNumbers, unknownNumbers, visibleText } from "../lib/fact-check";
+import { LIVE_DATA, allowedNumbers, unknownNumbers, visibleText } from "../lib/fact-check";
 
 const OUT = path.join(process.cwd(), "out");
 const yamlText = readFileSync(path.join(process.cwd(), "content", "master-profile.yaml"), "utf8");
@@ -28,6 +28,12 @@ describe("built site", () => {
     expect(unknownNumbers(text, allowed)).toEqual([]);
   });
 
+  it.each(pages.map((p) => [path.relative(OUT, p), p]))("%s: live-data exemption only covers the GitHub build log", (_, file) => {
+    const sections = readFileSync(file, "utf8").match(LIVE_DATA) ?? [];
+    expect(sections.length).toBeLessThanOrEqual(1);
+    for (const sec of sections) expect(sec).toMatch(/^<section[^>]*data-live-data="github-contributions"/);
+  });
+
   it.each(pages.map((p) => [path.relative(OUT, p), p]))("%s: follows the wording rules", (_, file) => {
     const text = visibleText(readFileSync(file, "utf8")).toLowerCase();
     expect(text).not.toMatch(/1m\+ enrollments handled/);
@@ -36,6 +42,12 @@ describe("built site", () => {
 });
 
 describe("fact-check helpers", () => {
+  it("skips live-data sections but nothing else", () => {
+    const html = `<p>Rs 4 Cr+</p><section data-live-data="github-contributions"><b>1,234</b> contributions</section><p>9 days</p>`;
+    expect(visibleText(html)).not.toContain("1,234");
+    expect(visibleText(html)).toContain("9 days");
+  });
+
   it("flags a number not in the profile", () => {
     expect(unknownNumbers("Collected Rs 9 Cr+ from 4,321 payments", new Set(["4321"]))).toEqual(["9"]);
   });
