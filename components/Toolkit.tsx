@@ -1,13 +1,18 @@
 import {
+  siClaude,
   siFastapi,
   siFigma,
   siFrappe,
+  siGoogleanalytics,
   siGooglesheets,
+  siLinear,
   siJavascript,
   siLooker,
   siMetabase,
   siNotion,
+  siPosthog,
   siPostgresql,
+  siPostman,
   siPython,
   siRazorpay,
   siReact,
@@ -17,7 +22,6 @@ import {
 import { awards, usedIn } from "@/content/site";
 import type { Profile } from "@/lib/profile";
 import CertLogo, { certBrand } from "./CertLogo";
-import ToolFold from "./ToolFold";
 import s from "./Toolkit.module.css";
 
 /** Brand marks for tools, by the name before any "(...)" detail. Drawn at build time. */
@@ -35,30 +39,12 @@ const ICONS: Record<string, SimpleIcon> = {
   supabase: siSupabase,
   figma: siFigma,
   notion: siNotion,
+  linear: siLinear,
+  ga4: siGoogleanalytics,
+  posthog: siPosthog,
+  postman: siPostman,
+  claude: siClaude,
 };
-
-/** Groups for the stack card. Anything not listed lands in "More", so the fact bank stays the source. */
-const GROUPS: { title: string; tools: string[] }[] = [
-  { title: "Data & BI", tools: ["sql", "python", "power bi", "metabase", "looker studio", "excel / google sheets"] },
-  { title: "Platforms & payments", tools: ["frappe/erpnext", "leadsquared crm", "razorpay", "supabase"] },
-  { title: "Build & design", tools: ["javascript", "rest apis", "fastapi", "react native", "figma", "notion"] },
-];
-
-/** Product skills, sorted into the same find / spec / ship loop as "How I work". */
-const CRAFT: { title: string; skills: string[] }[] = [
-  {
-    title: "Discover",
-    skills: ["requirements gathering", "process mapping", "root-cause analysis", "data reconciliation & quality checks", "dashboard design"],
-  },
-  {
-    title: "Define",
-    skills: ["product specs & brds", "workflow & approval design", "payments, refunds & approval flows", "prioritisation & roadmapping", "sop design"],
-  },
-  {
-    title: "Deliver",
-    skills: ["uat & test cases", "launch & rollout", "stakeholder & vendor management", "team leadership", "process improvement"],
-  },
-];
 
 const base = (k: string) => k.split(" (")[0].toLowerCase();
 const isDark = (hex: string) => {
@@ -109,35 +95,6 @@ function Mark({ tool }: { tool: string }) {
   return <span className={s.mono}>{letters}</span>;
 }
 
-function Tile({ tool }: { tool: string }) {
-  const used = usedIn(tool);
-  const [name, detail] = tool.split(" (");
-  return (
-    <li
-      className={s.tile}
-      {...(used.length ? { "data-used": `Used in: ${used.join(", ")}`, tabIndex: 0 } : {})}
-    >
-      <span className={s.mark}>
-        <Mark tool={tool} />
-      </span>
-      <span className={s.tileText}>
-        <span className={s.tileName}>{name}</span>
-        {detail ? <span className={s.tileDetail}>{detail.replace(/\)$/, "")}</span> : null}
-      </span>
-    </li>
-  );
-}
-
-function Chip({ tool }: { tool: string }) {
-  const used = usedIn(tool);
-  return (
-    <li className={s.chip} {...(used.length ? { "data-used": `Used in: ${used.join(", ")}`, tabIndex: 0 } : {})}>
-      <Mark tool={tool} />
-      {tool.split(" (")[0]}
-    </li>
-  );
-}
-
 const TROPHY = (
   <svg className={s.trophy} viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
     <path
@@ -151,8 +108,24 @@ const TROPHY = (
   </svg>
 );
 
-/** The Toolkit leads with what the CV leads with (`default_skills`); the rest of the fact bank's
- * skills follow under "Also". Credentials sit first so they're seen, not buried in a last tab. */
+/** One running line. The list is rendered twice so the loop is seamless; the copy is hidden
+ * from screen readers. Hover or focus pauses it; reduced motion turns it into a scroll row. */
+function Strip({ label, reverse, children }: { label: string; reverse?: boolean; children: React.ReactNode[] }) {
+  return (
+    <div className={`${s.strip} ${reverse ? s.reverse : ""}`} role="region" aria-label={label} tabIndex={0}>
+      <span className={s.stripLabel}>{label}</span>
+      <div className={s.track}>
+        <ul className={s.run}>{children}</ul>
+        <ul className={`${s.run} ${s.copy}`} aria-hidden="true">
+          {children}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** Toolkit: credentials first, then two running lines, tech and product. Each line leads with
+ * what the CV leads with (`default_skills`), then the rest of the fact bank. */
 export default function Toolkit({
   skills,
   featured,
@@ -162,27 +135,14 @@ export default function Toolkit({
   featured: Profile["default_skills"];
   certificates: Profile["certificates"];
 }) {
-  const lead = new Set(featured.technical.map(base));
-  const byKey = new Map(featured.technical.map((t) => [base(t), t]));
-  const grouped = GROUPS.map((g) => ({ title: g.title, tools: g.tools.map((k) => byKey.get(k)).filter(Boolean) as string[] })).filter(
-    (g) => g.tools.length,
-  );
-  const placed = new Set(GROUPS.flatMap((g) => g.tools));
-  const unplaced = featured.technical.filter((t) => !placed.has(base(t)));
-  if (unplaced.length) grouped.push({ title: "More", tools: unplaced });
-  const alsoTools = skills.technical.filter((t) => !lead.has(base(t)));
-
-  const leadProduct = new Map(featured.product.map((k) => [k.toLowerCase(), k]));
-  const craft = CRAFT.map((c) => ({ title: c.title, skills: c.skills.map((k) => leadProduct.get(k)).filter(Boolean) as string[] }));
-  const inCraft = new Set(CRAFT.flatMap((c) => c.skills));
-  const craftExtra = featured.product.filter((k) => !inCraft.has(k.toLowerCase()));
-  if (craftExtra.length) craft[craft.length - 1].skills.push(...craftExtra);
-  const alsoProduct = skills.product.filter((k) => !leadProduct.has(k.toLowerCase()));
-
+  const lead = new Set(featured.technical);
+  const tech = [...featured.technical, ...skills.technical.filter((t) => !lead.has(t))];
+  const leadP = new Set(featured.product);
+  const product = [...featured.product, ...skills.product.filter((k) => !leadP.has(k))];
   const award = awards();
 
   return (
-    <div className={s.bento}>
+    <div className={s.toolkit}>
       <div className={s.creds}>
         {award.map((a) => (
           <article key={a.label} className={`${s.card} ${s.award}`} data-reveal>
@@ -211,61 +171,28 @@ export default function Toolkit({
         </article>
       </div>
 
-      <ToolFold title="Stack" meta={`${skills.technical.length} tools`} defaultOpen className={s.stack}>
-        <article className={`${s.card} ${s.foldCard}`} data-reveal style={{ "--d": "160ms" } as React.CSSProperties}>
-          <header className={s.cardHead}>
-            <h3>Stack</h3>
-            <p>
-              <span className={s.usedKey} aria-hidden="true" /> used in a case study
-            </p>
-          </header>
-          {grouped.map((g) => (
-            <div key={g.title} className={s.group}>
-              <h4>{g.title}</h4>
-              <ul className={s.tiles}>
-                {g.tools.map((t) => (
-                  <Tile key={t} tool={t} />
-                ))}
-              </ul>
-            </div>
+      <div className={s.strips} data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
+        <Strip label="Tech">
+          {tech.map((t) => {
+            const used = usedIn(t);
+            return (
+              <li key={t} className={s.tool} data-used={used.length ? "" : undefined} title={used.length ? `Used in: ${used.join(", ")}` : undefined}>
+                <span className={s.mark}>
+                  <Mark tool={t} />
+                </span>
+                {t.split(" (")[0]}
+              </li>
+            );
+          })}
+        </Strip>
+        <Strip label="Product" reverse>
+          {product.map((k) => (
+            <li key={k} className={s.skill}>
+              {k}
+            </li>
           ))}
-          {alsoTools.length ? (
-            <div className={s.group}>
-              <h4>Also</h4>
-              <ul className={s.chips}>
-                {alsoTools.map((t) => (
-                  <Chip key={t} tool={t} />
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </article>
-      </ToolFold>
-
-      <ToolFold title="Product craft" meta={`${skills.product.length} skills`} className={s.craft}>
-        <article className={`${s.card} ${s.foldCard}`} data-reveal style={{ "--d": "220ms" } as React.CSSProperties}>
-          <header className={s.cardHead}>
-            <h3>Product craft</h3>
-          </header>
-          <div className={s.loop}>
-            {craft.map((c) => (
-              <div key={c.title} className={s.phase}>
-                <h4>{c.title}</h4>
-                <ul>
-                  {c.skills.map((k) => (
-                    <li key={k}>{k}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          {alsoProduct.length ? (
-            <p className={s.alsoLine}>
-              <span>Also</span> {alsoProduct.join(" · ")}
-            </p>
-          ) : null}
-        </article>
-      </ToolFold>
+        </Strip>
+      </div>
     </div>
   );
 }

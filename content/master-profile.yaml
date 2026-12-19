@@ -754,7 +754,6 @@ education:
     extra: "Procurement Head, Ragam fest: ran vendor sourcing and guest travel on a ₹20 lakh budget (~500 people, 3 days)"
 
 skills:
-  # TODO: add GA4 only if a real funnel can be walked through in an interview.
   product:
     - Product specs & BRDs
     - Requirements gathering
@@ -788,6 +787,14 @@ skills:
     - Supabase
     - Figma
     - Notion
+    - Linear
+    - GA4
+    - PostHog
+    - Optimizely
+    - Postman
+    - Claude
+    - Antigravity
+    - PenPencil
 
 # Skills shown on the untailored default CV, in order (must be subsets of the pools above).
 default_skills:

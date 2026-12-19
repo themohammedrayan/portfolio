@@ -348,8 +348,7 @@ export default function Home() {
             <p className={s.label}>Toolkit</p>
             <h2 className={s.h2}>What I reach for.</h2>
             <p className={s.headNote}>
-              <span className="hover-only">Hover or tap</span>
-              <span className="touch-only">Tap</span> a highlighted tool to see where I used it.
+              <span className="hover-only">Hover a line to pause it. </span>A dot marks a tool used in a case study.
             </p>
           </div>
           <Toolkit skills={p.skills} featured={p.default_skills} certificates={p.certificates} />

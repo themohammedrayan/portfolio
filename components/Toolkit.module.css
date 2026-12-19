@@ -1,25 +1,14 @@
-/* Toolkit as a bento: credentials (award + certificates) across the top, then Stack and Product
-   craft side by side. On phones Stack and Product craft fold (ToolFold), credentials stay open. */
-.bento {
+/* Toolkit: credentials (award + certificates) on top, then two running lines (tech, product). */
+.toolkit {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  grid-template-areas:
-    "creds creds"
-    "stack craft";
+  /* minmax(0, …): the running lines are thousands of px wide and must not size the column */
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  align-items: start;
 }
 .creds {
-  grid-area: creds;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
   gap: 18px;
-}
-.stack {
-  grid-area: stack;
-}
-.craft {
-  grid-area: craft;
 }
 .card {
   position: relative;
@@ -29,282 +18,12 @@
   background: var(--bg);
   box-shadow: var(--shadow);
 }
-.cardHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-.cardHead h3 {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 22px;
-}
-.cardHead p {
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-  color: var(--ink-3);
-}
-.usedKey {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.card h4 {
-  margin: 0 0 10px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* ---- Stack: tool tiles ---- */
-.group + .group {
-  margin-top: 18px;
-}
-.tiles {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
-  gap: 8px;
-}
-.tile {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg-raised);
-  transition:
-    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
-    border-color 0.2s;
-}
-.mark {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-}
 .mono {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--accent);
 }
-.tileText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.tileName {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.tileDetail {
-  font-size: 11.5px;
-  line-height: 1.3;
-  color: var(--ink-3);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* Used in a case study: accent ring, a dot, and a popover naming where */
-.tile[data-used] {
-  cursor: help;
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-}
-.tile[data-used]::before {
-  content: "";
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.tile[data-used]::after {
-  content: attr(data-used);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  z-index: 6;
-  width: max-content;
-  max-width: 240px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 12.5px;
-  line-height: 1.4;
-  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 40%);
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 6px);
-  transition:
-    opacity 0.18s,
-    transform 0.22s,
-    visibility 0s 0.22s;
-}
-.tile[data-used]:hover::after,
-.tile[data-used]:focus-visible::after,
-.tile[data-used]:focus::after {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-  transition:
-    opacity 0.18s,
-    transform 0.22s;
-}
-@media (hover: hover) {
-  .tile:hover {
-    transform: translateY(-2px);
-    border-color: var(--ink-3);
-  }
-  .tile[data-used]:hover {
-    border-color: var(--accent);
-  }
-}
-.tile:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* ---- Product craft: discover -> define -> deliver ---- */
-.loop {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.phase h4 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-}
-.phase h4::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: var(--bg);
-}
-.phase:not(:last-child) h4::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  margin-right: -16px;
-  background: linear-gradient(90deg, var(--accent), var(--line));
-}
-.phase ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 7px;
-}
-.phase li {
-  font-size: 13.5px;
-  line-height: 1.35;
-  color: var(--ink-2);
-}
-
-/* ---- "Also": the rest of the fact bank, quieter than the CV's lead skills ---- */
-.chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-size: 13px;
-  color: var(--ink-2);
-}
-.chip svg,
-.chip .mono {
-  width: 15px;
-  height: 15px;
-  font-size: 8px;
-}
-.chip[data-used] {
-  cursor: help;
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-}
-.chip[data-used]::after {
-  content: attr(data-used);
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 8px);
-  z-index: 6;
-  width: max-content;
-  max-width: 240px;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 12.5px;
-  line-height: 1.4;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.18s,
-    visibility 0s 0.18s;
-}
-.chip[data-used]:is(:hover, :focus)::after {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.18s;
-}
-.chip:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.alsoLine {
-  margin: 18px 0 0;
-  padding-top: 14px;
-  border-top: 1px dashed var(--line);
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--ink-3);
-}
-.alsoLine span {
-  margin-right: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* ---- Certificates ---- */
 .certsHead {
   margin: 0 0 14px;
@@ -430,17 +149,120 @@
   }
 }
 
-@media (max-width: 1080px) and (min-width: 769px) {
-  .bento {
-    grid-template-columns: 1fr;
-    grid-template-areas: "creds" "stack" "craft";
+
+/* ---- Running lines ---- */
+.strips {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 10px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+.strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  outline: none;
+}
+.strip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.stripLabel {
+  flex: 0 0 72px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.track {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+  /* Soft edges so items fade in and out instead of being cut */
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.run {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0 10px 0 0;
+  list-style: none;
+  animation: run var(--speed, 48s) linear infinite;
+}
+.reverse .run {
+  --speed: 56s;
+  animation-direction: reverse;
+}
+.strip:is(:hover, :focus-within) .run {
+  animation-play-state: paused;
+}
+@keyframes run {
+  to {
+    transform: translateX(-100%);
   }
+}
+.tool,
+.skill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-2, var(--bg));
+}
+.mark svg {
+  width: 15px;
+  height: 15px;
+}
+.mark .mono {
+  font-size: 9.5px;
+}
+/* Used in a case study: accent ring and a dot; the title attribute names where */
+.tool[data-used] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.tool[data-used]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.skill {
+  padding: 0 14px;
+  color: var(--ink-2);
+}
+.skill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
 }
 
 @media (max-width: 768px) {
-  .bento {
-    display: block;
-  }
   .card {
     padding: 16px;
     border-radius: 18px;
@@ -449,7 +271,6 @@
   .creds {
     grid-template-columns: 1fr;
     gap: 12px;
-    margin-bottom: 12px;
   }
   .award {
     grid-template-columns: auto minmax(0, 1fr);
@@ -462,12 +283,6 @@
   .awardValue {
     font-size: 32px;
   }
-  .awardLabel {
-    margin-top: 10px;
-    padding: 10px 0 0;
-    border-left: 0;
-    border-top: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
-  }
   .certs ul {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -476,77 +291,32 @@
     padding-left: 0;
     border-left: 0;
   }
-  /* Inside a fold the fold is the card, and its header names it */
-  .foldCard {
-    border: 0;
-    border-radius: 0;
-    background: none;
-    /* No bottom padding: padding can't collapse, so a closed fold would keep it */
-    padding: 0 16px;
+  /* Phones: the label sits above its line so the line gets the full width */
+  .strip {
+    display: block;
   }
-  .foldCard > :last-child {
-    margin-bottom: 16px;
+  .stripLabel {
+    display: block;
+    margin-bottom: 6px;
   }
-  .cardHead h3 {
-    display: none;
-  }
-  .cardHead {
-    margin-bottom: 12px;
-  }
-  .stack .cardHead {
-    justify-content: flex-end;
-  }
-  .craft .cardHead {
-    display: none;
-  }
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .tile {
-    padding: 7px 8px;
-    gap: 8px;
-  }
-  .mark {
-    width: 30px;
-    height: 30px;
-  }
-  .tileName {
-    font-size: 13px;
-  }
-  /* Phones: the three phases stack, joined by a rail on the left */
-  .loop {
-    grid-template-columns: 1fr;
+  .strips {
     gap: 14px;
   }
-  .phase:not(:last-child) h4::after {
-    display: none;
-  }
-  .phase {
-    position: relative;
-    padding-left: 2px;
-  }
-  .phase ul {
-    padding-left: 17px;
-    border-left: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-    margin-left: 4px;
-  }
-  /* Edge tiles: keep the popover on screen */
-  .tiles .tile:nth-child(odd)[data-used]::after {
-    left: 0;
-    transform: translate(0, 6px);
-  }
-  .tiles .tile:nth-child(even)[data-used]::after {
-    left: auto;
-    right: 0;
-    transform: translate(0, 6px);
-  }
-  .tiles .tile[data-used]:is(:hover, :focus)::after {
-    transform: translate(0, 0);
+  .tool,
+  .skill {
+    height: 32px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile,
-  .tile[data-used]::after {
-    transition: none;
+  .run {
+    animation: none;
+  }
+  .copy {
+    display: none;
+  }
+  .track {
+    overflow-x: auto;
+    mask-image: none;
   }
 }
