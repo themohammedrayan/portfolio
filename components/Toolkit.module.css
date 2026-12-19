@@ -50,17 +50,25 @@
   padding-left: 16px;
   border-left: 1px solid var(--line);
 }
-/* Certificate logos stand on their own, no tile behind them */
 .badge {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 25%);
 }
-.badge svg {
-  width: 26px;
-  height: 26px;
+/* Certificates sit straight on the page: no card behind them */
+.card.certs {
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  align-self: center;
 }
 .certName {
   display: block;
