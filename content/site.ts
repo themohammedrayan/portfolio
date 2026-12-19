@@ -346,14 +346,16 @@ export const TIMELINE_BULLETS: Record<string, string[]> = {
 
 export type Tinker = {
   name: string;
-  /** Built and running, or planned (designed and modelled in 3D, not built yet). */
-  status: "Built" | "In planning";
+  /** Built and running, being built now, or planned (designed and modelled in 3D, not built yet). */
+  status: "Built" | "In progress" | "In planning";
   tagline: string;
   points: string[];
   stack: string[];
   link?: { href: string; label: string };
   /** An interactive 3D model page in public/lab, opened in a dialog. Showcase only: no specs. */
   model?: string;
+  /** Which CSS-drawn preview to show on the card. */
+  art: "pixel" | "cyberdeck" | "rover" | "nowplaying" | "rlgl";
 };
 
 const MAKER_REPO = "https://github.com/themohammedrayan/esp32-maker-projects";
@@ -365,6 +367,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
   return {
     feature: {
       name: "Pixel the DJ",
+      art: "pixel",
       status: "Built",
       tagline: "A Wi-Fi desk robot that dances to my music and talks to me on Telegram.",
       points: [
@@ -380,6 +383,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
     more: [
       {
         name: "Slider cyberdeck",
+        art: "cyberdeck",
         status: "In planning",
         tagline: "A pocket Linux computer that slides open like an old phone",
         points: [
@@ -391,7 +395,8 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
       },
       {
         name: "WALL-E desk rover",
-        status: "In planning",
+        art: "rover",
+        status: "In progress",
         tagline: "Pixel's bigger sibling, on tracks",
         points: [
           "Tracks, arms, a camera and OLED eyes. It listens, looks and answers: the robot streams its mic and camera to a small server where an LLM decides what to say and how to move.",
@@ -401,6 +406,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
       },
       {
         name: "Now Playing",
+        art: "nowplaying",
         status: "Built",
         tagline: "Album art on a thumbnail-sized OLED",
         points: [
@@ -410,6 +416,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
       },
       {
         name: "Red Light, Green Light",
+        art: "rlgl",
         status: "Built",
         tagline: "A statue game you can't cheat",
         points: ["A motion sensor catches you moving on red. The high score survives a power cut."],

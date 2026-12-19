@@ -42,30 +42,161 @@
   font-size: 15px;
 }
 
-/* Feature: Pixel the DJ */
+/* All builds share one card. Desktop: a grid with Pixel across the top. Phones: the same
+   swipeable 3D deck as Selected work (WorkNav drives it). */
+.deck {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.item {
+  display: flex;
+  min-width: 0;
+}
+.featureItem {
+  grid-column: 1 / -1;
+}
+.card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--bg);
+  overflow: hidden;
+  transition:
+    box-shadow 0.35s,
+    border-color 0.35s,
+    opacity 0.8s,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (hover: hover) {
+  .card:hover {
+    box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--accent) 35%, transparent), var(--shadow);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  }
+}
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 4vw, 48px);
   align-items: center;
-  padding: clamp(22px, 3.4vw, 40px);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--bg);
+  padding: clamp(18px, 3vw, 32px);
+}
+/* Planned builds look like blueprints: dashed outline on a faint grid */
+.card[data-status="In planning"] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding-inline: 4px;
+}
+.status {
+  align-self: flex-start;
+  margin: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.status[data-status="Built"] {
+  color: #15803d;
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+:global([data-theme="dark"]) .status[data-status="Built"] {
+  color: #4ade80;
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .status[data-status="Built"] {
+    color: #4ade80;
+  }
+}
+.status[data-status="In progress"] {
+  color: #b45309;
+  background: color-mix(in srgb, #f59e0b 16%, transparent);
+}
+:global([data-theme="dark"]) .status[data-status="In progress"] {
+  color: #fbbf24;
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .status[data-status="In progress"] {
+    color: #fbbf24;
+  }
+}
+/* In progress: a pulsing dot, like something on the bench right now */
+.status[data-status="In progress"]::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 1px;
+  animation: live 1.6s ease-in-out infinite;
+}
+@keyframes live {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status::before {
+    animation: none !important;
+  }
+}
+.status[data-status="In planning"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .name {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(26px, 3vw, 36px);
-  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+  margin: 2px 0 0;
 }
-.tagline {
-  margin: 6px 0 16px;
+.feature .name {
+  font-size: clamp(26px, 3vw, 36px);
+}
+.cardTag {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.cardText {
+  margin: 0;
+  font-size: 15px;
   color: var(--ink-2);
-  font-size: 17px;
 }
 .points {
-  margin: 0 0 18px;
+  margin: 4px 0 6px;
   padding-left: 18px;
   color: var(--ink-2);
   font-size: 15.5px;
@@ -80,7 +211,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0;
+  margin: auto 0 0;
+  padding-top: 6px;
 }
 .stack span {
   padding: 3px 10px;
@@ -89,10 +221,18 @@
   font-size: 12.5px;
   color: var(--ink-2);
 }
+.actions {
+  display: flex;
+  margin: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin: 6px 0 0;
+}
+.actions > button {
+  margin-top: 0;
+}
 .link {
-  margin-right: 18px;
-  display: inline-block;
-  margin-top: 16px;
   font-size: 14px;
   font-weight: 600;
   color: var(--accent);
@@ -102,17 +242,26 @@
   text-decoration: underline;
 }
 
-/* The device: OLED eyes, LCD line and LED strip, roughly as on the desk */
+/* The preview panel: a dark desk-device backdrop every drawing sits on */
 .device {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  padding: 28px 20px;
-  border-radius: 20px;
+  height: 190px;
+  padding: 20px;
+  border-radius: 16px;
   background: linear-gradient(160deg, #1c1d22, #101114);
   box-shadow: inset 0 0 0 1px #2a2b31, 0 24px 48px -28px rgb(0 0 0 / 0.5);
+  overflow: hidden;
 }
+.feature .device {
+  height: auto;
+  padding: 32px 20px;
+}
+
+/* Pixel: OLED eyes, LCD line and LED strip */
 .oled {
   display: grid;
   place-items: center;
@@ -206,81 +355,530 @@
   }
 }
 
-/* Smaller builds */
-.grid {
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+
+/* Slider cyberdeck: the keyboard slab slides out from under the screen and back */
+.cdeck {
+  position: relative;
+  width: min(100%, 230px);
+  height: 150px;
 }
-.card {
+.cdScreen,
+.cdKeys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 96px;
+  border-radius: 12px;
+}
+.cdScreen {
+  top: 0;
+  z-index: 1;
+  padding: 9px;
+  background: #2b2e33;
+  box-shadow: inset 0 1px 0 #3a3e44, 0 10px 18px -8px rgb(0 0 0 / 0.6);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--bg);
+  justify-content: center;
+  gap: 4px;
+  font: 600 10.5px/1.25 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #dfe6e2;
 }
-/* Planned builds look like blueprints: dashed outline on a faint grid */
-.card[data-status="In planning"] {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px);
-  background-size: 18px 18px;
+.cdScreen::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 6px;
+  background: #0b0d10;
+  z-index: -1;
 }
-.status {
-  align-self: flex-start;
-  margin: 0 0 4px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.cdScreen p {
+  margin: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
 }
-.status[data-status="Built"] {
-  color: #15803d;
-  background: color-mix(in srgb, #22c55e 14%, transparent);
+.cdScreen em {
+  font-style: normal;
+  color: #ff7a63;
 }
-.status[data-status="In planning"] {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-}
-.feature .status {
+.cdScreen i {
   display: inline-block;
+  width: 6px;
+  height: 11px;
+  vertical-align: -2px;
+  background: #dfe6e2;
+  animation: cursor 1s steps(1) infinite;
 }
-.card h3 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 22px;
-  margin: 0;
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
 }
-.cardTag {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
+.cdKeys {
+  top: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4px, #1b1d20 4px 14px, transparent 14px 18px) 46px 52px / 120px 9px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 4px, #1b1d20 4px 14px, transparent 14px 18px) 46px 64px / 120px 9px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 4px, #1b1d20 4px 14px, transparent 14px 18px) 46px 76px / 120px 9px no-repeat,
+    #3a3e44;
+  /* Resting state is open, so the keyboard shows even with motion turned off. */
+  transform: translateY(52px);
+  animation: slide 5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
-.cardText {
-  margin: 0 0 6px;
-  font-size: 15px;
-  color: var(--ink-2);
+@keyframes slide {
+  0%,
+  40%,
+  100% {
+    transform: translateY(52px);
+  }
+  58%,
+  82% {
+    transform: translateY(0);
+  }
 }
-.card .stack {
-  margin-top: auto;
+.cdPad {
+  position: absolute;
+  left: 14px;
+  top: 58px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1b1d20;
+  box-shadow: inset 0 0 0 5px #2a2d31;
+}
+.cdBtns {
+  position: absolute;
+  right: 14px;
+  top: 56px;
+  width: 26px;
+  height: 26px;
+}
+.cdBtns b {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0533d;
+}
+.cdBtns b:nth-child(1) {
+  left: 9px;
+  top: 0;
+}
+.cdBtns b:nth-child(2) {
+  right: 0;
+  top: 9px;
+}
+.cdBtns b:nth-child(3) {
+  left: 9px;
+  bottom: 0;
+}
+.cdBtns b:nth-child(4) {
+  left: 0;
+  top: 9px;
 }
 
-@media (max-width: 900px) {
+/* WALL-E desk rover: front view, eyes blink, treads roll, the head looks around */
+.rover {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.rvHead {
+  position: absolute;
+  left: 30px;
+  top: 4px;
+  width: 90px;
+  height: 44px;
+  border-radius: 14px;
+  background: #dde2dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  animation: look 6s ease-in-out infinite;
+}
+.rvHead::before {
+  content: "";
+  position: absolute;
+  inset: 6px 8px;
+  border-radius: 10px;
+  background: #121514;
+}
+.rvHead i {
+  position: relative;
+  width: 14px;
+  height: 20px;
+  border-radius: 6px;
+  background: #ff8a3d;
+  box-shadow: 0 0 10px rgb(255 138 61 / 0.6);
+  animation: blink 4s infinite;
+}
+@keyframes look {
+  0%,
+  35%,
+  100% {
+    transform: rotate(0) translateX(0);
+  }
+  45%,
+  60% {
+    transform: rotate(-6deg) translateX(-4px);
+  }
+  70%,
+  85% {
+    transform: rotate(5deg) translateX(4px);
+  }
+}
+.rvNeck {
+  position: absolute;
+  left: 70px;
+  top: 46px;
+  width: 10px;
+  height: 14px;
+  background: #c3cbc4;
+}
+.rvBody {
+  position: absolute;
+  left: 38px;
+  top: 58px;
+  width: 74px;
+  height: 56px;
+  border-radius: 14px;
+  background: #dde2dc;
+  display: grid;
+  place-items: center;
+}
+.rvBody span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2b302e;
+  box-shadow: 0 0 0 3px #e8590c;
+}
+.rvArm {
+  position: absolute;
+  top: 70px;
+  width: 22px;
+  height: 12px;
+  border-radius: 6px;
+  background: #e8590c;
+  left: 18px;
+  transform-origin: 100% 50%;
+  animation: wave 3s ease-in-out infinite;
+}
+.rvArm + .rvArm {
+  left: auto;
+  right: 18px;
+  transform-origin: 0 50%;
+  animation-delay: 1.5s;
+}
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  75% {
+    transform: rotate(-18deg);
+  }
+  85% {
+    transform: rotate(10deg);
+  }
+}
+.rvTracks {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 112px;
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+.rvTracks span {
+  width: 52px;
+  border-radius: 15px;
+  background: repeating-linear-gradient(90deg, #2a2e2d 0 6px, #3c4241 6px 9px);
+  background-size: 9px 100%;
+  box-shadow: inset 0 0 0 3px #2a2e2d;
+  animation: tread 0.6s linear infinite;
+}
+@keyframes tread {
+  to {
+    background-position: 9px 0;
+  }
+}
+
+/* Now Playing: dithered album art on a tiny OLED, an equaliser and a colour-matched strip */
+.npScreen {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #050506;
+  box-shadow: inset 0 0 0 2px #23242a;
+}
+.npCover {
+  width: 74px;
+  height: 74px;
+  background:
+    repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 0 / 3px 3px,
+    radial-gradient(circle at 35% 35%, #fff 0 18%, #aaa 30%, #444 55%, #000 75%);
+  image-rendering: pixelated;
+}
+.npEq {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 60px;
+}
+.npEq b {
+  width: 8px;
+  height: 100%;
+  background: #f2f2f2;
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--k) * -170ms);
+}
+@keyframes eq {
+  from {
+    transform: scaleY(0.2);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.npStrip b {
+  animation:
+    beat 0.9s ease-in-out infinite,
+    hue 9s linear infinite;
+  animation-delay: calc(var(--k) * 70ms), 0s;
+}
+@keyframes hue {
+  0%,
+  100% {
+    background: #ff7d4d;
+    color: #ff7d4d;
+  }
+  33% {
+    background: #a78bfa;
+  }
+  66% {
+    background: #34d399;
+  }
+}
+
+/* Red Light, Green Light: the lamps swap and the LCD calls it */
+.rl {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.rlLamps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #050506;
+  box-shadow: inset 0 0 0 2px #23242a;
+}
+.rlLamps b {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #3a1513;
+  animation: lampRed 4s steps(1) infinite;
+}
+.rlLamps b + b {
+  background: #12301c;
+  animation-name: lampGreen;
+}
+@keyframes lampRed {
+  50% {
+    background: #ef4444;
+    box-shadow: 0 0 18px #ef4444;
+  }
+}
+@keyframes lampGreen {
+  0% {
+    background: #22c55e;
+    box-shadow: 0 0 18px #22c55e;
+  }
+  50% {
+    background: #12301c;
+    box-shadow: none;
+  }
+}
+.rlSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.rlLcd {
+  position: relative;
+  width: 124px;
+  height: 30px;
+  border-radius: 4px;
+  background: #3b6fd6;
+  font: 600 12px/30px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #e6f0ff;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+.rlLcd span {
+  position: absolute;
+  inset: 0;
+  animation: callGreen 4s steps(1) infinite;
+}
+.rlLcd span + span {
+  opacity: 0;
+  animation-name: callRed;
+}
+@keyframes callGreen {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes callRed {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.rlPir {
+  width: 46px;
+  height: 23px;
+  border-radius: 46px 46px 0 0;
+  background: radial-gradient(circle at 50% 100%, #fafaf6, #cfd2cc);
+  box-shadow: 0 6px 0 -2px #2a7a44;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device *,
+  .device {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
   .feature {
     grid-template-columns: 1fr;
   }
-  .grid {
-    grid-template-columns: 1fr;
+}
+
+/* Phones: the swipeable 3D deck, same as Selected work. Cards are compact so each fits a screen. */
+@media (max-width: 768px) {
+  .deck {
+    --card-w: min(80vw, 400px);
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 8px calc((100vw - var(--card-w)) / 2) 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .deck::-webkit-scrollbar {
+    display: none;
+  }
+  .item {
+    flex: 0 0 var(--card-w);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .deck [data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: perspective(900px) rotateY(calc(var(--o, 0) * -24deg)) scale(calc(1 - var(--a, 0) * 0.12)) !important;
+    transform-origin: calc(50% - var(--o, 0) * 50%) 50%;
+    transition: box-shadow 0.3s, border-color 0.3s !important;
+    will-change: transform;
+  }
+  .card,
+  .feature {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px 14px 18px;
+    box-shadow:
+      0 22px 50px -26px color-mix(in srgb, var(--accent) calc((1 - var(--a, 0)) * 55%), transparent),
+      var(--shadow);
+  }
+  .card:not([data-status="In planning"]) {
+    border-color: color-mix(in srgb, var(--accent) calc((1 - var(--a, 0)) * 30%), var(--line));
+  }
+  .card::after {
+    opacity: calc(var(--a, 0) * 0.5);
+  }
+  .device,
+  .feature .device {
+    height: 168px;
+    padding: 14px;
+    flex: 0 0 auto;
+  }
+  .feature .oled {
+    width: 180px;
+  }
+  .feature .lcd {
+    width: 180px;
+  }
+  .name,
+  .feature .name {
+    font-size: 22px;
+  }
+  /* The long version stays on desktop and in the repo; phones get the tagline and one line. */
+  .points {
+    display: none;
+  }
+  .cardText {
+    font-size: 14.5px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  .cardText + .cardText {
+    display: none;
+  }
+}
+
+/* Short phones: a smaller drawing and no body line, so the card still fits one screen. */
+@media (max-width: 768px) and (max-height: 740px) {
+  .device,
+  .feature .device {
+    height: 128px;
+    padding: 10px;
+    gap: 8px;
+  }
+  .feature .oled {
+    width: 116px;
+  }
+  .feature .lcd {
+    width: 150px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+  .cdeck,
+  .rover {
+    transform: scale(0.76);
+    margin-block: -22px;
+    flex: 0 0 auto;
+  }
+  .rover {
+    animation: none;
+  }
+  .cardText {
+    display: none;
   }
 }
