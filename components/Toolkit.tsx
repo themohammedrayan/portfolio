@@ -22,6 +22,7 @@ import {
 import { awards, usedIn } from "@/content/site";
 import type { Profile } from "@/lib/profile";
 import CertLogo, { certBrand } from "./CertLogo";
+import SkillStrip from "./SkillStrip";
 import s from "./Toolkit.module.css";
 
 /** Brand marks for tools, by the name before any "(...)" detail. Drawn at build time. */
@@ -47,18 +48,13 @@ const ICONS: Record<string, SimpleIcon> = {
 };
 
 const base = (k: string) => k.split(" (")[0].toLowerCase();
-const isDark = (hex: string) => {
-  const n = parseInt(hex, 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 60;
-};
 
 function Mark({ tool }: { tool: string }) {
   const key = base(tool);
   const icon = ICONS[key];
   if (icon) {
-    // Near-black brand colours (Notion, Razorpay) use the ink colour so they show in dark mode.
-    const color = isDark(icon.hex) ? "var(--ink)" : `#${icon.hex}`;
+    // Marks sit on a white tile, so every brand keeps its own colour in both themes.
+    const color = `#${icon.hex}`;
     return (
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style={{ color }}>
         <path d={icon.path} fill="currentColor" />
@@ -71,6 +67,21 @@ function Mark({ tool }: { tool: string }) {
         <rect x="14" y="2" width="6" height="20" rx="1.6" fill="#F2C811" />
         <rect x="8.5" y="7" width="6" height="15" rx="1.6" fill="#E8B10E" />
         <rect x="3" y="12" width="6" height="10" rx="1.6" fill="#C99A0A" />
+      </svg>
+    );
+  if (key === "antigravity")
+    // Antigravity's arch, in Google's four colours (no published icon in simple-icons)
+    return (
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <defs>
+          <linearGradient id="ag-g" x1="0" y1="1" x2="1" y2="1">
+            <stop offset="0" stopColor="#4285F4" />
+            <stop offset="0.38" stopColor="#34A853" />
+            <stop offset="0.66" stopColor="#FBBC05" />
+            <stop offset="1" stopColor="#EA4335" />
+          </linearGradient>
+        </defs>
+        <path d="M4 20.5C4 11 7.6 3.5 12 3.5S20 11 20 20.5" fill="none" stroke="url(#ag-g)" strokeWidth="3.6" strokeLinecap="round" />
       </svg>
     );
   if (key === "rest apis")
@@ -107,22 +118,6 @@ const TROPHY = (
     />
   </svg>
 );
-
-/** One running line. The list is rendered twice so the loop is seamless; the copy is hidden
- * from screen readers. Hover or focus pauses it; reduced motion turns it into a scroll row. */
-function Strip({ label, reverse, children }: { label: string; reverse?: boolean; children: React.ReactNode[] }) {
-  return (
-    <div className={`${s.strip} ${reverse ? s.reverse : ""}`} role="region" aria-label={label} tabIndex={0}>
-      <span className={s.stripLabel}>{label}</span>
-      <div className={s.track}>
-        <ul className={s.run}>{children}</ul>
-        <ul className={`${s.run} ${s.copy}`} aria-hidden="true">
-          {children}
-        </ul>
-      </div>
-    </div>
-  );
-}
 
 /** Toolkit: credentials first, then two running lines, tech and product. Each line leads with
  * what the CV leads with (`default_skills`), then the rest of the fact bank. */
@@ -178,7 +173,7 @@ export default function Toolkit({
       </div>
 
       <div className={s.strips} data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
-        <Strip label="Tech">
+        <SkillStrip label="Tech">
           {tech.map((t) => {
             const used = usedIn(t);
             return (
@@ -190,14 +185,14 @@ export default function Toolkit({
               </li>
             );
           })}
-        </Strip>
-        <Strip label="Product" reverse>
+        </SkillStrip>
+        <SkillStrip label="Product" reverse>
           {product.map((k) => (
             <li key={k} className={s.skill}>
               {k}
             </li>
           ))}
-        </Strip>
+        </SkillStrip>
       </div>
     </div>
   );

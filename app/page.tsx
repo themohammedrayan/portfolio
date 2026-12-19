@@ -93,7 +93,7 @@ export default function Home() {
             </h1>
             <blockquote className={`${s.quote} ${s.heroIn}`} style={delay(700)}>
               <p>&ldquo;Jack of all trades, master of none, though oftentimes better than a master of one.&rdquo;</p>
-              <footer>Still working on the <em>none</em>.</footer>
+              <footer>Still working on the <em>none</em>. 🙂</footer>
             </blockquote>
             <div className={`${s.ctas} ${s.heroIn}`} style={delay(850)}>
               <a className={s.primary} href={CV_PATH} download data-magnetic>
@@ -433,10 +433,6 @@ export default function Home() {
               {c.location} · {c.availability}
             </li>
           </ul>
-          <p className={s.fine}>
-            Every number on this site comes from the same hand-verified fact bank as my CV, and a test fails the build if
-            one doesn&rsquo;t.
-          </p>
           <p className={`${s.fine} ${s.keys} desktop-only`}>
             Shortcuts: <kbd>L</kbd> LinkedIn · <kbd>G</kbd> GitHub · <kbd>E</kbd> copy email · <kbd>C</kbd> CV ·{" "}
             <kbd>T</kbd> theme · <kbd>⌘K</kbd> everything
