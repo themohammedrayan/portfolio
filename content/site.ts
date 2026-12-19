@@ -63,6 +63,19 @@ export function usedIn(skill: string): string[] {
     .map((c) => c.short);
 }
 
+/** Big numbers shown on a role in Experience (same metrics as heroStats, shorter labels). */
+export const ROLE_STATS: Record<string, () => Stat[]> = {
+  xylem_lead: () => [
+    { value: rupees(metric("xl_platform_revenue", "revenue")), label: "annual fees through the ERP platform I own" },
+    {
+      value: metric("xl_collection_rates", "hostel_after"),
+      label: `hostel fee collection, up from ${metric("xl_collection_rates", "hostel_before")}`,
+    },
+    { value: metric("xl_infinity", "uplift"), label: "more online revenue per customer (Infinity)" },
+  ],
+};
+
+/** Used by the social share card (opengraph-image). */
 export function heroStats(): Stat[] {
   return [
     {
@@ -339,9 +352,21 @@ export function caseStudies(): CaseStudy[] {
 }
 
 /** Which bullets the experience timeline shows per role, in order (first variant each). */
+/** Points shown per role before "Show more". */
+export const TIMELINE_VISIBLE = 2;
+
 export const TIMELINE_BULLETS: Record<string, string[]> = {
-  xylem_lead: ["xl_platform_revenue", "xl_collection_rates", "xl_infinity", "xl_portal", "xl_approvals", "xa_reconciliation"],
-  outlier: ["ol_training"],
+  // Same points, in the same order, as the default CV (job-portal render:default).
+  xylem_lead: [
+    "xl_platform_revenue",
+    "xl_collection_rates",
+    "xl_infinity",
+    "xl_portal",
+    "xl_approvals",
+    "xl_trust_data",
+    "xa_reconciliation",
+  ],
+  outlier: ["ol_training", "ol_review", "ol_platforms"],
 };
 
 export type Tinker = {
@@ -378,7 +403,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
       ],
       stack: ["ESP32", "Arduino", "FreeRTOS", "Telegram Bot API", "Last.fm"],
       link: { href: MAKER_REPO, label: "Code and build notes" },
-      model: "/lab/pixel.html",
+      model: "/lab/pixel/",
     },
     more: [
       {
@@ -391,7 +416,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
           "Modelled in 3D before a single part is bought. Slide it open, explode it, X-ray it.",
         ],
         stack: ["Raspberry Pi CM5", "KiCad", "3D printing", "Linux"],
-        model: "/lab/cyberdeck.html",
+        model: "/lab/cyberdeck/",
       },
       {
         name: "WALL-E desk rover",
@@ -402,7 +427,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
           "Tracks, arms, a camera and OLED eyes. It listens, looks and answers: the robot streams its mic and camera to a small server where an LLM decides what to say and how to move.",
         ],
         stack: ["ESP32-S3", "FastAPI", "Whisper", "LLM tool calls"],
-        model: "/lab/desk-rover.html",
+        model: "/lab/desk-rover/",
       },
       {
         name: "Now Playing",

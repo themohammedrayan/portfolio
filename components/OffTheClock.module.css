@@ -779,6 +779,11 @@
 @media (max-width: 768px) {
   .deck {
     --card-w: min(80vw, 400px);
+    /* Horizontal only: with overflow-x set, overflow-y would compute to auto, and the tilted
+       cards stick out a little, so the row became vertically scrollable and swallowed
+       downward swipes on phones. */
+    overflow-y: hidden;
+    touch-action: pan-x pan-y;
     display: flex;
     gap: 12px;
     margin-inline: calc(-1 * var(--gutter));

@@ -4,6 +4,7 @@ import RoleTicker from "@/components/RoleTicker";
 import BuildLog from "@/components/BuildLog";
 import MobileCta from "@/components/MobileCta";
 import WorkNav from "@/components/WorkNav";
+import Toolkit from "@/components/Toolkit";
 import OffTheClock from "@/components/OffTheClock";
 import { GitHubIcon, LinkedInIcon } from "@/components/Icons";
 import {
@@ -11,13 +12,13 @@ import {
   GITHUB,
   SITE_URL,
   TIMELINE_BULLETS,
+  TIMELINE_VISIBLE,
   awards,
   caseStudies,
-  heroStats,
+  ROLE_STATS,
   howIWork,
   proofStrip,
   roles,
-  usedIn,
 } from "@/content/site";
 import { imageSize } from "@/lib/image-size";
 import { bullet, formatMonth, loadProfile, positionsOf } from "@/lib/profile";
@@ -132,16 +133,6 @@ export default function Home() {
             </div>
           </div>
 
-          <dl className={s.stats}>
-            {heroStats().map((st, i) => (
-              <div key={st.label} className={`${s.stat} ${s.heroIn}`} style={delay(900 + i * 140)}>
-                <dt className={`${s.statValue} num`} data-count>
-                  {st.value}
-                </dt>
-                <dd className={s.statLabel}>{st.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <a href="#work" className={s.scrollCue} aria-label="Scroll to work">
@@ -302,11 +293,46 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
-                <ul className={s.bullets}>
-                  {(TIMELINE_BULLETS[e.id] ?? []).map((id) => (
-                    <li key={id}>{bullet(id)}</li>
-                  ))}
-                </ul>
+                {ROLE_STATS[e.id] ? (
+                  <dl className={s.roleStats}>
+                    {ROLE_STATS[e.id]().map((st) => (
+                      <div key={st.label}>
+                        <dt className="num" data-count>
+                          {st.value}
+                        </dt>
+                        <dd>{st.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                {(() => {
+                  // Top points stay visible; the rest fold into "Show more" so long roles stay short.
+                  const ids = TIMELINE_BULLETS[e.id] ?? [];
+                  const shown = ids.slice(0, TIMELINE_VISIBLE);
+                  const rest = ids.slice(TIMELINE_VISIBLE);
+                  return (
+                    <>
+                      <ul className={s.bullets}>
+                        {shown.map((id) => (
+                          <li key={id}>{bullet(id)}</li>
+                        ))}
+                      </ul>
+                      {rest.length ? (
+                        <details className={s.moreRole}>
+                          <summary>
+                            <span className={s.showMore}>Show more</span>
+                            <span className={s.showLess}>Show less</span>
+                          </summary>
+                          <ul className={s.bullets}>
+                            {rest.map((id) => (
+                              <li key={id}>{bullet(id)}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      ) : null}
+                    </>
+                  );
+                })()}
               </div>
             </li>
           ))}
@@ -314,61 +340,18 @@ export default function Home() {
       </section>
 
       {/* Toolkit */}
+      <OffTheClock />
+
       <section id="toolkit" className={s.band}>
         <div className={`wrap ${s.section}`}>
           <div className={s.head} data-reveal>
             <p className={s.label}>Toolkit</p>
             <h2 className={s.h2}>What I reach for.</h2>
             <p className={s.headNote}>
-              <span className="hover-only">Hover or tap</span>
-              <span className="touch-only">Tap</span> a highlighted tool to see where I used it.
+              What I work with day to day.<span className="hover-only"> Hover a line to pause it.</span>
             </p>
           </div>
-          <div className={s.tools}>
-            <div data-reveal>
-              <h3>Product</h3>
-              <ul className={s.chips}>
-                {p.skills.product.map((k) => (
-                  <li key={k}>{k}</li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal style={delay(120)}>
-              <h3>Technical</h3>
-              <ul className={s.chips}>
-                {p.skills.technical.map((k) => {
-                  const used = usedIn(k);
-                  return used.length ? (
-                    <li key={k} className={s.usedChip} tabIndex={0} data-used={`Used in: ${used.join(", ")}`}>
-                      {k}
-                    </li>
-                  ) : (
-                    <li key={k}>{k}</li>
-                  );
-                })}
-              </ul>
-            </div>
-            <div data-reveal style={delay(240)}>
-              <h3>Certificates</h3>
-              <ul className={s.certs}>
-                {p.certificates.map((k) => (
-                  <li key={k.id}>
-                    {k.name}
-                    {k.issuer ? <span> · {k.issuer}</span> : null}
-                  </li>
-                ))}
-              </ul>
-              <h3 className={s.awardsHead}>Awards</h3>
-              <ul className={s.certs}>
-                {awards().map((a) => (
-                  <li key={a.label}>
-                    <b>{a.value}</b>
-                    <span> · {a.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <Toolkit skills={p.skills} featured={p.default_skills} certificates={p.certificates} />
         </div>
       </section>
 
@@ -407,7 +390,6 @@ export default function Home() {
       </section>
 
       {/* Off the clock: hardware and side builds */}
-      <OffTheClock />
 
       {/* Contact */}
       <footer id="contact" className={s.contact} data-spotlight>
