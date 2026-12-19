@@ -1,4 +1,7 @@
 .btn {
+  align-self: flex-start;
+  justify-self: start;
+  width: max-content;
   display: inline-flex;
   align-items: center;
   gap: 8px;
