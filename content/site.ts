@@ -366,7 +366,7 @@ export const TIMELINE_BULLETS: Record<string, string[]> = {
     "xl_trust_data",
     "xa_reconciliation",
   ],
-  outlier: ["ol_training"],
+  outlier: ["ol_training", "ol_review", "ol_platforms"],
 };
 
 export type Tinker = {

@@ -573,10 +573,13 @@ experience:
           - "Ran day-to-day ERP operations: scheme setup for new batches, course and batch changes, offered-amount and scholarship corrections across centres."
 
   - id: outlier
-    title: SDE AI Trainer (part-time)
-    company: Outlier
+    # VERIFIED by Rayan 2026-12-19. Freelance, on and off: Outlier Jan-Sep 2024, then a little
+    # in 2025 and 2026; Begun around Jun 2026; Mercor Sep-Dec 2026. Runs alongside Xylem, so it
+    # adds nothing to the 2.5 years in the summaries.
+    title: LLM Code Evaluator (freelance)
+    company: Outlier · Mercor · Begun
     start: 2024-01
-    end: 2024-09
+    end: present
     location: Remote
     optional: true  # keep for AI/LLM roles; drop elsewhere (the summary must then not count it)
     bullets:
@@ -587,6 +590,20 @@ experience:
         default: true
         variants:
           - "Wrote and evaluated code to train and improve large language models."
+      - id: ol_review
+        tags: [ai, llm, coding]
+        metrics: {}
+        rank: 52
+        default: true
+        variants:
+          - "Reviewed model-written code for correctness and rewrote weak answers into reference solutions used for training."
+      - id: ol_platforms
+        tags: [ai, llm]
+        metrics: {}
+        rank: 55
+        default: false
+        variants:
+          - "Trained LLMs part-time across three AI-training platforms since 2024, alongside full-time work."
 
 projects:
   - id: ai_tutor
