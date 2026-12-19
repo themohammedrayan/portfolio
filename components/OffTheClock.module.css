@@ -90,6 +90,7 @@
   color: var(--ink-2);
 }
 .link {
+  margin-right: 18px;
   display: inline-block;
   margin-top: 16px;
   font-size: 14px;

@@ -352,6 +352,8 @@ export type Tinker = {
   points: string[];
   stack: string[];
   link?: { href: string; label: string };
+  /** An interactive 3D model page in public/lab, opened in a dialog. Showcase only: no specs. */
+  model?: string;
 };
 
 const MAKER_REPO = "https://github.com/themohammedrayan/esp32-maker-projects";
@@ -373,6 +375,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
       ],
       stack: ["ESP32", "Arduino", "FreeRTOS", "Telegram Bot API", "Last.fm"],
       link: { href: MAKER_REPO, label: "Code and build notes" },
+      model: "/lab/pixel.html",
     },
     more: [
       {
@@ -381,9 +384,10 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
         tagline: "A pocket Linux computer that slides open like an old phone",
         points: [
           "A Raspberry Pi CM5 in a screen slab, with a split keyboard that slides out from underneath, a circle pad for a mouse, and modules that snap onto the back, starting with a 5G backpack.",
-          "Modelled in 3D down to the thickness budget, ports and pinouts before a single part is bought.",
+          "Modelled in 3D before a single part is bought. Slide it open, explode it, X-ray it.",
         ],
         stack: ["Raspberry Pi CM5", "KiCad", "3D printing", "Linux"],
+        model: "/lab/cyberdeck.html",
       },
       {
         name: "WALL-E desk rover",
@@ -393,6 +397,7 @@ export function offTheClock(): { feature: Tinker; more: Tinker[] } {
           "Tracks, arms, a camera and OLED eyes. It listens, looks and answers: the robot streams its mic and camera to a small server where an LLM decides what to say and how to move.",
         ],
         stack: ["ESP32-S3", "FastAPI", "Whisper", "LLM tool calls"],
+        model: "/lab/desk-rover.html",
       },
       {
         name: "Now Playing",

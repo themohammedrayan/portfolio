@@ -1,5 +1,6 @@
 import { offTheClock } from "@/content/site";
 import s from "./OffTheClock.module.css";
+import View3D from "./View3D";
 
 /** Pixel's face as drawn on its OLED: two rounded eyes that blink and glance around (CSS only). */
 function PixelFace() {
@@ -60,6 +61,7 @@ export default function OffTheClock() {
                 {feature.link.label} <span aria-hidden="true">↗</span>
               </a>
             ) : null}
+            {feature.model ? <View3D src={feature.model} title={feature.name} note="A 3D sketch of the desk build" /> : null}
           </div>
         </article>
 
@@ -87,6 +89,7 @@ export default function OffTheClock() {
                   <span key={x}>{x}</span>
                 ))}
               </p>
+              {t.model ? <View3D src={t.model} title={t.name} note="Designed, not built yet" /> : null}
             </li>
           ))}
         </ul>
